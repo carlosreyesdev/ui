@@ -1,15 +1,42 @@
 import type { Meta, StoryObj } from '@storybook/web-components-vite';
 import { html } from 'lit';
 import './logo.js';
+import type { LogoSize, LogoTone, LogoVariant } from './logo.js';
 
-const meta: Meta = {
+interface LogoArgs {
+  variant: LogoVariant;
+  tone: LogoTone;
+  size: LogoSize;
+  safeArea: boolean;
+  label: string;
+}
+
+const meta: Meta<LogoArgs> = {
   title: 'Brand/Logo',
   component: 'cr-logo',
   tags: ['autodocs'],
+  args: {
+    variant: 'horizontal',
+    tone: 'brand',
+    size: 'md',
+    safeArea: false,
+    label: 'Carlos Reyes',
+  },
+  render: (args) => html`
+    <cr-logo
+      variant=${args.variant}
+      tone=${args.tone}
+      size=${args.size}
+      ?safe-area=${args.safeArea}
+      label=${args.label}
+    ></cr-logo>
+  `,
 };
 
 export default meta;
-type Story = StoryObj;
+type Story = StoryObj<LogoArgs>;
+
+export const Default: Story = {};
 
 export const OfficialLockups: Story = {
   render: () => html`
@@ -32,6 +59,16 @@ export const OfficialLockups: Story = {
       <div style="background: #0a0a0a; padding: 16px; display: grid; place-items: center; border: 1px dashed #33dfbd;">
         <cr-logo variant="horizontal" tone="brand" size="sm" safe-area></cr-logo>
       </div>
+    </div>
+  `,
+};
+
+export const Sizes: Story = {
+  render: () => html`
+    <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: center;">
+      <cr-logo variant="horizontal" tone="brand" size="sm"></cr-logo>
+      <cr-logo variant="horizontal" tone="brand" size="md"></cr-logo>
+      <cr-logo variant="horizontal" tone="brand" size="lg"></cr-logo>
     </div>
   `,
 };

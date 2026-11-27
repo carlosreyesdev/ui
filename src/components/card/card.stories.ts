@@ -15,17 +15,6 @@ const meta: Meta<CardArgs> = {
   title: 'Components/Card',
   component: 'cr-card',
   tags: ['autodocs'],
-  argTypes: {
-    variant: {
-      control: 'select',
-      options: ['default', 'outlined', 'elevated'],
-    },
-    padding: {
-      control: 'inline-radio',
-      options: ['none', 'sm', 'md', 'lg'],
-    },
-    interactive: { control: 'boolean' },
-  },
   args: {
     variant: 'default',
     padding: 'md',
@@ -68,4 +57,29 @@ export const Interactive: Story = {
     interactive: true,
     variant: 'outlined',
   },
+};
+
+export const AllVariants: Story = {
+  render: () => html`
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; max-width: 760px;">
+      <cr-card variant="default">
+        <strong slot="header">Default</strong>
+        <p style="margin: 0; color: var(--cr-text-secondary); font-size: var(--cr-text-sm);">
+          Standard surface container with hairline border.
+        </p>
+      </cr-card>
+      <cr-card variant="outlined">
+        <strong slot="header">Outlined</strong>
+        <p style="margin: 0; color: var(--cr-text-secondary); font-size: var(--cr-text-sm);">
+          Transparent container with crisp border emphasis.
+        </p>
+      </cr-card>
+      <cr-card variant="elevated">
+        <strong slot="header">Elevated</strong>
+        <p style="margin: 0; color: var(--cr-text-secondary); font-size: var(--cr-text-sm);">
+          Raised surface for prominent panels and callouts.
+        </p>
+      </cr-card>
+    </div>
+  `,
 };

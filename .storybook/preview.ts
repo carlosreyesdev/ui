@@ -1,6 +1,11 @@
 import type { Preview } from '@storybook/web-components-vite';
+import { setCustomElementsManifest } from '@storybook/web-components-vite';
 import { withThemeByDataAttribute } from '@storybook/addon-themes';
+import customElements from '../custom-elements.json';
+import { extractCemArgTypes, extractCemComponentDescription } from './cem-arg-types';
 import '../src/tokens/index.css';
+
+setCustomElementsManifest(customElements);
 
 const preview: Preview = {
   decorators: [
@@ -14,6 +19,10 @@ const preview: Preview = {
     }),
   ],
   parameters: {
+    docs: {
+      extractArgTypes: extractCemArgTypes,
+      extractComponentDescription: extractCemComponentDescription,
+    },
     options: {
       storySort: {
         method: 'alphabetical',

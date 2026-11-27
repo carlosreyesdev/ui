@@ -15,13 +15,7 @@ const meta: Meta<AlertArgs> = {
   component: 'cr-alert',
   tags: ['autodocs'],
   argTypes: {
-    variant: {
-      control: 'select',
-      options: ['info', 'success', 'warning', 'danger'],
-    },
-    heading: { control: 'text' },
-    message: { control: 'text' },
-    dismissible: { control: 'boolean' },
+    message: { control: 'text', table: { category: 'slots' } },
   },
   args: {
     variant: 'success',

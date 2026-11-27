@@ -2,18 +2,25 @@ import type { Meta, StoryObj } from '@storybook/web-components-vite';
 import { html } from 'lit';
 import './tabs.js';
 
-const meta: Meta = {
+interface TabsArgs {
+  active: string;
+}
+
+const meta: Meta<TabsArgs> = {
   title: 'Components/Tabs',
   component: 'cr-tabs',
   tags: ['autodocs'],
-};
-
-export default meta;
-type Story = StoryObj;
-
-export const Default: Story = {
-  render: () => html`
-    <cr-tabs active="react" style="max-width: 560px;">
+  argTypes: {
+    active: {
+      control: 'select',
+      options: ['react', 'vue', 'astro'],
+    },
+  },
+  args: {
+    active: 'react',
+  },
+  render: (args) => html`
+    <cr-tabs active=${args.active} style="max-width: 560px;">
       <cr-tab slot="tab" panel="react">React</cr-tab>
       <cr-tab slot="tab" panel="vue">Vue</cr-tab>
       <cr-tab slot="tab" panel="astro">Astro</cr-tab>
@@ -31,4 +38,15 @@ export const Default: Story = {
       <cr-tab-panel name="legacy">Legacy content.</cr-tab-panel>
     </cr-tabs>
   `,
+};
+
+export default meta;
+type Story = StoryObj<TabsArgs>;
+
+export const Default: Story = {};
+
+export const SecondTabActive: Story = {
+  args: {
+    active: 'vue',
+  },
 };

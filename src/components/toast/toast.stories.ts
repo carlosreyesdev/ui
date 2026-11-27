@@ -2,16 +2,46 @@ import type { Meta, StoryObj } from '@storybook/web-components-vite';
 import { html } from 'lit';
 import './toast.js';
 import '../button/button.js';
-import type { CrToast } from './toast.js';
+import type { CrToast, ToastVariant } from './toast.js';
 
-const meta: Meta = {
+interface ToastArgs {
+  variant: ToastVariant;
+  message: string;
+  open: boolean;
+  duration: number;
+  dismissible: boolean;
+}
+
+const meta: Meta<ToastArgs> = {
   title: 'Components/Toast',
   component: 'cr-toast',
   tags: ['autodocs'],
+  argTypes: {
+    message: { control: 'text', table: { category: 'slots' } },
+  },
+  args: {
+    variant: 'success',
+    message: 'Copied to clipboard.',
+    open: true,
+    duration: 0,
+    dismissible: true,
+  },
+  render: (args) => html`
+    <cr-toast
+      variant=${args.variant}
+      ?open=${args.open}
+      .duration=${args.duration}
+      ?dismissible=${args.dismissible}
+    >
+      ${args.message}
+    </cr-toast>
+  `,
 };
 
 export default meta;
-type Story = StoryObj;
+type Story = StoryObj<ToastArgs>;
+
+export const Default: Story = {};
 
 export const AllVariants: Story = {
   render: () => html`

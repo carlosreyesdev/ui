@@ -143,9 +143,9 @@
     "./base.css": "./dist/base.css"
   },
   "scripts": {
-    "dev": "storybook dev -p 6006",
-    "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build",
+    "dev": "pnpm run build:cem && storybook dev -p 6006",
+    "storybook": "pnpm run build:cem && storybook dev -p 6006",
+    "build-storybook": "pnpm run build:cem && storybook build",
     "build": "vite build && pnpm run build:types && pnpm run build:cem",
     "build:types": "tsc -p tsconfig.build.json",
     "build:cem": "cem analyze --config custom-elements-manifest.config.mjs",

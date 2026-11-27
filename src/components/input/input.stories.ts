@@ -19,19 +19,6 @@ const meta: Meta<InputArgs> = {
   title: 'Components/Input',
   component: 'cr-input',
   tags: ['autodocs'],
-  argTypes: {
-    type: {
-      control: 'select',
-      options: ['text', 'email', 'password', 'search', 'number', 'url'],
-    },
-    size: {
-      control: 'inline-radio',
-      options: ['sm', 'md', 'lg'],
-    },
-    required: { control: 'boolean' },
-    disabled: { control: 'boolean' },
-    clearable: { control: 'boolean' },
-  },
   args: {
     label: 'Email address',
     placeholder: 'contact@carlosreyes.me',
@@ -75,6 +62,16 @@ export const States: Story = {
         error="Key must start with cr_live_"
       ></cr-input>
       <cr-input label="Disabled" value="Read-only value" disabled></cr-input>
+    </div>
+  `,
+};
+
+export const Sizes: Story = {
+  render: () => html`
+    <div style="display: flex; flex-direction: column; gap: 16px; max-width: 360px;">
+      <cr-input label="Small" size="sm" placeholder="Small input"></cr-input>
+      <cr-input label="Medium" size="md" placeholder="Medium input"></cr-input>
+      <cr-input label="Large" size="lg" placeholder="Large input"></cr-input>
     </div>
   `,
 };

@@ -17,18 +17,7 @@ const meta: Meta<ButtonArgs> = {
   component: 'cr-button',
   tags: ['autodocs'],
   argTypes: {
-    variant: {
-      control: 'select',
-      options: ['primary', 'secondary', 'outline', 'ghost', 'danger'],
-    },
-    size: {
-      control: 'inline-radio',
-      options: ['sm', 'md', 'lg'],
-    },
-    disabled: { control: 'boolean' },
-    loading: { control: 'boolean' },
-    fullWidth: { control: 'boolean' },
-    label: { control: 'text' },
+    label: { control: 'text', table: { category: 'slots' } },
   },
   args: {
     label: 'Run action',
@@ -84,6 +73,9 @@ export const States: Story = {
       <cr-button>Default</cr-button>
       <cr-button loading>Loading...</cr-button>
       <cr-button disabled>Disabled</cr-button>
+      <cr-button href="https://carlosreyes.me" target="_blank" variant="outline">
+        Anchor link ↗
+      </cr-button>
     </div>
   `,
 };

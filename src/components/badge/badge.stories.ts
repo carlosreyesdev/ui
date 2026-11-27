@@ -15,16 +15,7 @@ const meta: Meta<BadgeArgs> = {
   component: 'cr-badge',
   tags: ['autodocs'],
   argTypes: {
-    variant: {
-      control: 'select',
-      options: ['default', 'mint', 'violet', 'outline', 'warning', 'danger'],
-    },
-    size: {
-      control: 'inline-radio',
-      options: ['sm', 'md'],
-    },
-    dot: { control: 'boolean' },
-    label: { control: 'text' },
+    label: { control: 'text', table: { category: 'slots' } },
   },
   args: {
     label: 'v1.0.0',
@@ -63,6 +54,15 @@ export const WithStatusDot: Story = {
       <cr-badge variant="outline" dot>Online</cr-badge>
       <cr-badge variant="default" dot>Idle</cr-badge>
       <cr-badge variant="danger" dot>Offline</cr-badge>
+    </div>
+  `,
+};
+
+export const Sizes: Story = {
+  render: () => html`
+    <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+      <cr-badge variant="mint" size="sm">Small</cr-badge>
+      <cr-badge variant="mint" size="md">Medium</cr-badge>
     </div>
   `,
 };

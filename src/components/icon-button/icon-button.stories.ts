@@ -1,15 +1,14 @@
 import type { Meta, StoryObj } from '@storybook/web-components-vite';
 import { html } from 'lit';
 import './icon-button.js';
+import type { ButtonSize, ButtonVariant } from '../button/button.js';
 
-const meta: Meta = {
-  title: 'Components/IconButton',
-  component: 'cr-icon-button',
-  tags: ['autodocs'],
-};
-
-export default meta;
-type Story = StoryObj;
+interface IconButtonArgs {
+  label: string;
+  variant: ButtonVariant;
+  size: ButtonSize;
+  disabled: boolean;
+}
 
 const copyIcon = html`
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -18,13 +17,40 @@ const copyIcon = html`
   </svg>
 `;
 
-export const Variants: Story = {
+const meta: Meta<IconButtonArgs> = {
+  title: 'Components/IconButton',
+  component: 'cr-icon-button',
+  tags: ['autodocs'],
+  args: {
+    label: 'Copy code',
+    variant: 'outline',
+    size: 'md',
+    disabled: false,
+  },
+  render: (args) => html`
+    <cr-icon-button
+      label=${args.label}
+      variant=${args.variant}
+      size=${args.size}
+      ?disabled=${args.disabled}
+    >
+      ${copyIcon}
+    </cr-icon-button>
+  `,
+};
+
+export default meta;
+type Story = StoryObj<IconButtonArgs>;
+
+export const Default: Story = {};
+
+export const AllVariants: Story = {
   render: () => html`
-    <div style="display: flex; gap: 12px; align-items: center;">
-      <cr-icon-button variant="primary" label="Copy code">${copyIcon}</cr-icon-button>
-      <cr-icon-button variant="secondary" label="Copy code">${copyIcon}</cr-icon-button>
-      <cr-icon-button variant="outline" label="Copy code">${copyIcon}</cr-icon-button>
-      <cr-icon-button variant="ghost" label="Copy code">${copyIcon}</cr-icon-button>
+    <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+      <cr-icon-button variant="primary" label="Primary">${copyIcon}</cr-icon-button>
+      <cr-icon-button variant="secondary" label="Secondary">${copyIcon}</cr-icon-button>
+      <cr-icon-button variant="outline" label="Outline">${copyIcon}</cr-icon-button>
+      <cr-icon-button variant="ghost" label="Ghost">${copyIcon}</cr-icon-button>
       <cr-icon-button variant="danger" label="Delete item">${copyIcon}</cr-icon-button>
       <cr-icon-button variant="outline" disabled label="Disabled">${copyIcon}</cr-icon-button>
     </div>

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/web-components-vite';
-import { html } from 'lit';
+import { html, nothing } from 'lit';
 import './table.js';
-import type { TableColumn } from './table.js';
+import type { SortDirection, TableColumn } from './table.js';
 
 const columns: TableColumn[] = [
   { key: 'component', label: 'Component', sortable: true },
@@ -17,23 +17,67 @@ const rows = [
   { component: '<cr-dialog>', category: 'Overlays', gzip: 1.79 },
 ];
 
-const meta: Meta = {
+interface TableArgs {
+  striped: boolean;
+  hoverable: boolean;
+  compact: boolean;
+  sortKey: string;
+  sortDirection: SortDirection;
+  emptyText: string;
+}
+
+const meta: Meta<TableArgs> = {
   title: 'Components/Table',
   component: 'cr-table',
   tags: ['autodocs'],
-};
-
-export default meta;
-type Story = StoryObj;
-
-export const Sortable: Story = {
-  render: () => html`
+  argTypes: {
+    sortKey: {
+      control: 'select',
+      options: ['', 'component', 'category', 'gzip'],
+    },
+  },
+  args: {
+    striped: true,
+    hoverable: true,
+    compact: false,
+    sortKey: '',
+    sortDirection: 'asc',
+    emptyText: 'No records available.',
+  },
+  render: (args) => html`
     <cr-table
       style="max-width: 680px;"
       .columns=${columns}
       .rows=${rows}
-      striped
-      hoverable
+      sort-key=${args.sortKey || nothing}
+      sort-direction=${args.sortDirection}
+      empty-text=${args.emptyText}
+      ?striped=${args.striped}
+      ?hoverable=${args.hoverable}
+      ?compact=${args.compact}
+    ></cr-table>
+  `,
+};
+
+export default meta;
+type Story = StoryObj<TableArgs>;
+
+export const Default: Story = {};
+
+export const Compact: Story = {
+  args: {
+    compact: true,
+    striped: true,
+  },
+};
+
+export const EmptyState: Story = {
+  render: () => html`
+    <cr-table
+      style="max-width: 680px;"
+      .columns=${columns}
+      .rows=${[]}
+      empty-text="No matching components found."
     ></cr-table>
   `,
 };

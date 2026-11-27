@@ -1,28 +1,50 @@
 import type { Meta, StoryObj } from '@storybook/web-components-vite';
 import { html } from 'lit';
 import './code.js';
+import type { CodeVariant } from './code.js';
 
-const meta: Meta = {
+interface CodeArgs {
+  text: string;
+  variant: CodeVariant;
+}
+
+const meta: Meta<CodeArgs> = {
   title: 'Components/Code',
   component: 'cr-code',
   tags: ['autodocs'],
+  argTypes: {
+    text: { control: 'text', table: { category: 'slots' } },
+  },
+  args: {
+    text: 'pnpm add carlosreyesdev-ui',
+    variant: 'accent',
+  },
+  render: (args) => html`
+    <cr-code variant=${args.variant}>${args.text}</cr-code>
+  `,
 };
 
 export default meta;
-type Story = StoryObj;
+type Story = StoryObj<CodeArgs>;
+
+export const Default: Story = {};
+
+export const AllVariants: Story = {
+  render: () => html`
+    <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;">
+      <cr-code variant="accent">accent (default)</cr-code>
+      <cr-code variant="default">default</cr-code>
+      <cr-code variant="violet">violet</cr-code>
+    </div>
+  `,
+};
 
 export const InlineUsage: Story = {
   render: () => html`
-    <div style="display: flex; flex-direction: column; gap: 16px; max-width: 560px; line-height: 1.7;">
-      <p style="margin: 0;">
-        Install the package with <cr-code>pnpm add carlosreyesdev-ui</cr-code> and import
-        <cr-code variant="default">carlosreyesdev-ui/tokens.css</cr-code> once at your root.
-      </p>
-      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-        <cr-code variant="accent">accent (default)</cr-code>
-        <cr-code variant="default">default</cr-code>
-        <cr-code variant="violet">violet</cr-code>
-      </div>
-    </div>
+    <p style="margin: 0; max-width: 560px; line-height: 1.7;">
+      Install the package with <cr-code>pnpm add carlosreyesdev-ui</cr-code>, import
+      <cr-code variant="default">carlosreyesdev-ui/tokens.css</cr-code> once at your root,
+      and toggle light mode via <cr-code variant="violet">data-theme="light"</cr-code>.
+    </p>
   `,
 };

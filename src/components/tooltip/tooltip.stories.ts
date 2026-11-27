@@ -2,15 +2,40 @@ import type { Meta, StoryObj } from '@storybook/web-components-vite';
 import { html } from 'lit';
 import './tooltip.js';
 import '../button/button.js';
+import type { TooltipPlacement } from './tooltip.js';
 
-const meta: Meta = {
+interface TooltipArgs {
+  content: string;
+  placement: TooltipPlacement;
+  disabled: boolean;
+}
+
+const meta: Meta<TooltipArgs> = {
   title: 'Components/Tooltip',
   component: 'cr-tooltip',
   tags: ['autodocs'],
+  args: {
+    content: 'Copy snippet (⌘C)',
+    placement: 'top',
+    disabled: false,
+  },
+  render: (args) => html`
+    <div style="padding: 40px 80px; display: inline-block;">
+      <cr-tooltip
+        content=${args.content}
+        placement=${args.placement}
+        ?disabled=${args.disabled}
+      >
+        <cr-button variant="outline" size="sm">Hover or focus me</cr-button>
+      </cr-tooltip>
+    </div>
+  `,
 };
 
 export default meta;
-type Story = StoryObj;
+type Story = StoryObj<TooltipArgs>;
+
+export const Default: Story = {};
 
 export const Placements: Story = {
   render: () => html`
