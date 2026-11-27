@@ -93,6 +93,11 @@ export const inputStyles = css`
     outline: none;
   }
 
+  input:focus,
+  input:focus-visible {
+    outline: none;
+  }
+
   input::placeholder {
     color: var(--cr-text-muted, #8c98a4);
   }

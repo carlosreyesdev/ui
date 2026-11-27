@@ -68,7 +68,7 @@ export class CrRadio extends LitElement {
         @keydown=${this.handleKeydown}
       >
         <span part="control" class="control ${this.checked ? 'control--checked' : ''}">
-          ${this.checked ? html`<span class="dot"></span>` : nothing}
+          <span class="dot" aria-hidden="true"></span>
         </span>
         <slot></slot>
       </div>

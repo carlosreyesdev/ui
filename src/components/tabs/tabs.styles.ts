@@ -9,8 +9,9 @@ export const tabsStyles = css`
     display: flex;
     align-items: center;
     gap: var(--cr-space-1, 0.25rem);
-    border-bottom: var(--cr-border-width, 1px) solid var(--cr-border, #2b2b2b);
+    box-shadow: inset 0 -1px 0 0 var(--cr-border, #2b2b2b);
     overflow-x: auto;
+    overflow-y: hidden;
   }
 
   .panels {
@@ -29,7 +30,6 @@ export const tabStyles = css`
     background: transparent;
     border: none;
     border-bottom: 2px solid transparent;
-    margin-bottom: -1px;
     padding: var(--cr-space-2, 0.5rem) var(--cr-space-4, 1rem);
     font-family: var(--cr-font-display, 'Roboto Mono', monospace);
     font-size: var(--cr-text-sm, 0.875rem);

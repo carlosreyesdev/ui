@@ -62,7 +62,8 @@ export const textareaStyles = css`
     border-color: var(--cr-text-muted, #8c98a4);
   }
 
-  textarea:focus:not(:disabled) {
+  textarea:focus:not(:disabled),
+  textarea:focus-visible:not(:disabled) {
     outline: none;
     border-color: var(--cr-focus-ring, #33dfbd);
     box-shadow: 0 0 0 1px var(--cr-focus-ring, #33dfbd);

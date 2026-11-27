@@ -38,17 +38,19 @@ export const radioGroupStyles = css`
 
 export const radioStyles = css`
   :host {
-    display: inline-block;
+    display: inline-flex;
+    vertical-align: middle;
   }
 
   .radio {
-    display: inline-flex;
+    display: flex;
     align-items: center;
     gap: var(--cr-space-2, 0.5rem);
     cursor: pointer;
     user-select: none;
     font-family: var(--cr-font-sans, 'Roboto', sans-serif);
     font-size: var(--cr-text-sm, 0.875rem);
+    line-height: var(--cr-leading-tight, 1.25);
     color: var(--cr-text, #ffffff);
   }
 
@@ -58,9 +60,10 @@ export const radioStyles = css`
   }
 
   .control {
-    display: inline-flex;
+    display: flex;
     align-items: center;
     justify-content: center;
+    flex-shrink: 0;
     width: 1.125rem;
     height: 1.125rem;
     border-radius: 50%;
@@ -84,9 +87,20 @@ export const radioStyles = css`
   }
 
   .dot {
+    display: block;
     width: 0.5rem;
     height: 0.5rem;
     border-radius: 50%;
     background-color: var(--cr-accent, #33dfbd);
+    opacity: 0;
+    transform: scale(0.5);
+    transition:
+      opacity var(--cr-duration-fast, 120ms) var(--cr-ease-default, ease),
+      transform var(--cr-duration-fast, 120ms) var(--cr-ease-default, ease);
+  }
+
+  .control--checked .dot {
+    opacity: 1;
+    transform: scale(1);
   }
 `;

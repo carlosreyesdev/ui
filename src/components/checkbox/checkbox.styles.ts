@@ -2,18 +2,20 @@ import { css } from 'lit';
 
 export const checkboxStyles = css`
   :host {
-    display: inline-block;
+    display: inline-flex;
     vertical-align: middle;
   }
 
   .wrapper {
-    display: inline-flex;
+    position: relative;
+    display: flex;
     align-items: center;
     gap: var(--cr-space-2, 0.5rem);
     cursor: pointer;
     user-select: none;
     font-family: var(--cr-font-sans, 'Roboto', sans-serif);
     font-size: var(--cr-text-sm, 0.875rem);
+    line-height: var(--cr-leading-tight, 1.25);
     color: var(--cr-text, #ffffff);
   }
 
@@ -32,7 +34,7 @@ export const checkboxStyles = css`
   }
 
   .box {
-    display: inline-flex;
+    display: flex;
     align-items: center;
     justify-content: center;
     width: 1.125rem;
@@ -45,6 +47,11 @@ export const checkboxStyles = css`
     transition:
       background-color var(--cr-duration-fast, 120ms) var(--cr-ease-default, ease),
       border-color var(--cr-duration-fast, 120ms) var(--cr-ease-default, ease);
+  }
+
+  .box svg {
+    display: block;
+    flex-shrink: 0;
   }
 
   .wrapper:hover:not(.wrapper--disabled) .box {
