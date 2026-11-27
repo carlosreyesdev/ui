@@ -27,4 +27,11 @@ describe('cr-logo', () => {
     );
     expect(outline.shadowRoot!.querySelector('[part="svg"]')!.getAttribute('fill')).toBe('none');
   });
+
+  it('renders the official vector wordmark under the iso in vertical variant', async () => {
+    const el = await mount<CrLogo>('<cr-logo variant="vertical"></cr-logo>');
+    const wordmark = el.shadowRoot!.querySelector('[part="wordmark"]');
+    expect(wordmark?.tagName.toLowerCase()).toBe('svg');
+    expect(wordmark?.getAttribute('viewBox')).toBe('0 0 442 68');
+  });
 });

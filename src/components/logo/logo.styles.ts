@@ -10,33 +10,25 @@ export const logoStyles = css`
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-family: var(--cr-font-sans, 'Roboto', sans-serif);
-    font-weight: var(--cr-font-medium, 500);
-    line-height: 1.05;
-    letter-spacing: -0.02em;
     user-select: none;
   }
 
   .logo--vertical {
     flex-direction: column;
-    gap: 0.45em;
-    text-align: center;
+    gap: calc(var(--_mark-h) * 0.28);
   }
 
   /* Sizes (minimum mark height >= 30px per brand guidelines section 6.4) */
   .logo--sm {
     --_mark-h: 30px;
-    font-size: 0.9375rem;
   }
 
   .logo--md {
     --_mark-h: 44px;
-    font-size: 1.25rem;
   }
 
   .logo--lg {
     --_mark-h: 64px;
-    font-size: 1.75rem;
   }
 
   /* Safe area = h / 2 per brand guidelines section 6.5 */
@@ -68,21 +60,17 @@ export const logoStyles = css`
     flex-shrink: 0;
   }
 
+  .svg--wordmark {
+    display: block;
+    height: calc(var(--_mark-h) * 0.42);
+    width: auto;
+    flex-shrink: 0;
+  }
+
   .svg--outline {
     fill: none;
     stroke: currentColor;
     stroke-width: 4;
     vector-effect: non-scaling-stroke;
-  }
-
-  .wordmark {
-    display: inline-flex;
-    align-items: flex-start;
-  }
-
-  .tm {
-    font-size: 0.45em;
-    line-height: 1;
-    margin-left: 0.15em;
   }
 `;
