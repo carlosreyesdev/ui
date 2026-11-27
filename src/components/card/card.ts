@@ -40,6 +40,17 @@ export class CrCard extends LitElement {
   @state()
   private hasFooter = false;
 
+  protected override firstUpdated() {
+    this.syncSlots();
+  }
+
+  private syncSlots() {
+    const headerSlot = this.renderRoot.querySelector<HTMLSlotElement>('slot[name="header"]');
+    const footerSlot = this.renderRoot.querySelector<HTMLSlotElement>('slot[name="footer"]');
+    this.hasHeader = (headerSlot?.assignedNodes({ flatten: true }).length ?? 0) > 0;
+    this.hasFooter = (footerSlot?.assignedNodes({ flatten: true }).length ?? 0) > 0;
+  }
+
   private handleSlotChange(slotName: 'header' | 'footer', event: Event) {
     const slot = event.target as HTMLSlotElement;
     const hasContent = slot.assignedNodes({ flatten: true }).length > 0;

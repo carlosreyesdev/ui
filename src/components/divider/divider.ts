@@ -23,11 +23,21 @@ export class CrDivider extends LitElement {
   @state()
   private hasLabel = false;
 
+  protected override firstUpdated() {
+    const slot = this.renderRoot.querySelector<HTMLSlotElement>('slot');
+    if (slot) this.syncLabel(slot);
+  }
+
+  private syncLabel(slot: HTMLSlotElement) {
+    this.hasLabel = slot
+      .assignedNodes({ flatten: true })
+      .some(
+        (node) => node.nodeType === Node.ELEMENT_NODE || (node.textContent?.trim().length ?? 0) > 0,
+      );
+  }
+
   private handleSlotChange(event: Event) {
-    const slot = event.target as HTMLSlotElement;
-    this.hasLabel = slot.assignedNodes({ flatten: true }).some(
-      (node) => node.nodeType === Node.ELEMENT_NODE || (node.textContent?.trim().length ?? 0) > 0,
-    );
+    this.syncLabel(event.target as HTMLSlotElement);
   }
 
   override render() {

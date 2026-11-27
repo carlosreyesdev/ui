@@ -9,6 +9,7 @@
     "dist",
     "storybook-static",
     "src/**/*.test.ts",
-    "src/**/*.stories.ts"
+    "src/**/*.stories.ts",
+    "src/test/**"
   ]
 }

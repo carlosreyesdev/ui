@@ -1,0 +1,31 @@
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { cleanup, mount } from '../../test/fixture.js';
+import './checkbox.js';
+import type { CrCheckbox } from './checkbox.js';
+
+describe('cr-checkbox', () => {
+  afterEach(cleanup);
+
+  it('toggles checked, clears indeterminate, and emits composed cr-change', async () => {
+    const el = await mount<CrCheckbox>('<cr-checkbox indeterminate>Select all</cr-checkbox>');
+    const handler = vi.fn();
+    el.addEventListener('cr-change', handler);
+
+    const native = el.shadowRoot!.querySelector('input')!;
+    native.checked = true;
+    native.dispatchEvent(new Event('change', { bubbles: true }));
+    await el.updateComplete;
+
+    expect(el.checked).toBe(true);
+    expect(el.indeterminate).toBe(false);
+    expect(handler).toHaveBeenCalledTimes(1);
+    const event = handler.mock.calls[0][0] as CustomEvent;
+    expect(event.detail).toEqual({ checked: true });
+    expect(event.composed).toBe(true);
+  });
+
+  it('sets aria-invalid when invalid is true', async () => {
+    const el = await mount<CrCheckbox>('<cr-checkbox invalid>Accept</cr-checkbox>');
+    expect(el.shadowRoot!.querySelector('input')!.getAttribute('aria-invalid')).toBe('true');
+  });
+});
