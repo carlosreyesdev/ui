@@ -26,7 +26,7 @@ const preview: Preview = {
     options: {
       storySort: {
         method: 'alphabetical',
-        order: ['Foundations', 'Brand', 'Components', '*'],
+        order: ['Foundations', 'Brand', 'Components', 'Demos', '*'],
       },
     },
     controls: {

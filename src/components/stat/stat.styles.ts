@@ -9,6 +9,7 @@ export const statStyles = css`
     display: flex;
     flex-direction: column;
     gap: var(--cr-space-1, 0.25rem);
+    height: 100%;
     padding: var(--cr-space-4, 1rem) var(--cr-space-5, 1.25rem);
     background-color: var(--cr-surface, #121212);
     border: var(--cr-border-width, 1px) solid var(--cr-border, #2b2b2b);
@@ -25,8 +26,9 @@ export const statStyles = css`
 
   .value-row {
     display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
-    gap: var(--cr-space-3, 0.75rem);
+    gap: var(--cr-space-1, 0.25rem) var(--cr-space-3, 0.75rem);
   }
 
   .value {

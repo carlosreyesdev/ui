@@ -50,7 +50,7 @@ export const segmentedControlStyles = css`
   }
 
   .option--sm {
-    min-height: 1.75rem;
+    min-height: 1.625rem;
     padding: 0 var(--cr-space-2, 0.5rem);
     font-size: var(--cr-text-xs, 0.75rem);
   }
