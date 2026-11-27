@@ -45,8 +45,12 @@ The design system uses **Roboto Mono** (headings, highlights, controls, code) an
 Import the design tokens once in your app entry point, then import either the full library or only the components you need:
 
 ```ts
-// Tokens (required for theming)
+// Tokens (required for theming — zero global CSS side effects)
 import 'carlosreyesdev-ui/tokens.css';
+
+// Optional base layer (box-sizing, canvas background, brand typography, focus/selection)
+// Wrapped in `@layer cr-base` so host styles or Tailwind can override it cleanly
+import 'carlosreyesdev-ui/base.css';
 
 // Option A: Import individual components (recommended for optimal bundle size)
 import 'carlosreyesdev-ui/button';

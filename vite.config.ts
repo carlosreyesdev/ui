@@ -1,3 +1,4 @@
+import { copyFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
 
@@ -43,6 +44,17 @@ const componentEntries = Object.fromEntries(
 );
 
 export default defineConfig({
+  plugins: [
+    {
+      name: 'copy-base-css',
+      closeBundle() {
+        copyFileSync(
+          resolve(import.meta.dirname, 'src/styles/base.css'),
+          resolve(import.meta.dirname, 'dist/base.css'),
+        );
+      },
+    },
+  ],
   build: {
     lib: {
       entry: {

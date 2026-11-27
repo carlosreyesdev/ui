@@ -1,0 +1,81 @@
+/*
+ * Optional, opt-in base stylesheet — carlosreyesdev-ui
+ *
+ * Applies the Carlos Reyes canvas, typography defaults, and accessible focus/selection
+ * styles for greenfield apps. Wrapped in `@layer cr-base` so host application styles
+ * and utility frameworks (e.g. Tailwind) can override any rule without specificity conflicts.
+ *
+ * Requires `carlosreyesdev-ui/tokens.css` to be loaded first.
+ */
+@layer cr-base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    font-family: var(--cr-font-sans, 'Roboto', system-ui, sans-serif);
+    font-size: 100%;
+    line-height: var(--cr-leading-normal, 1.5);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--cr-bg, #0a0a0a);
+    color: var(--cr-text, #ffffff);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--cr-font-display, 'Roboto Mono', monospace);
+    font-weight: var(--cr-font-bold, 700);
+    line-height: var(--cr-leading-tight, 1.25);
+    letter-spacing: var(--cr-tracking-tight, -0.02em);
+    color: var(--cr-text, #ffffff);
+  }
+
+  code,
+  pre,
+  kbd,
+  samp {
+    font-family: var(--cr-font-mono, 'Roboto Mono', monospace);
+  }
+
+  img,
+  picture,
+  video,
+  canvas,
+  svg {
+    max-width: 100%;
+  }
+
+  ::selection {
+    background-color: var(--cr-accent, #33dfbd);
+    color: var(--cr-on-accent, #0a0a0a);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--cr-focus-ring, #33dfbd);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

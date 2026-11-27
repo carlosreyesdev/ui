@@ -139,7 +139,8 @@
       "types": "./dist/components/tooltip/tooltip.d.ts",
       "import": "./dist/components/tooltip.js"
     },
-    "./tokens.css": "./dist/tokens.css"
+    "./tokens.css": "./dist/tokens.css",
+    "./base.css": "./dist/base.css"
   },
   "scripts": {
     "dev": "storybook dev -p 6006",
