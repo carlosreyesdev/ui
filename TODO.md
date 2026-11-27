@@ -1,0 +1,72 @@
+# Component Roadmap & TODO
+
+Tracking implemented and planned components, foundations, and styling primitives for `carlosreyesdev-ui`.
+
+## Foundations & Styles
+
+- [x] Design Tokens (`carlosreyesdev-ui/tokens.css` — colors, typography, spacing, dark/light themes)
+- [x] Optional Base Layer (`carlosreyesdev-ui/base.css` — `@layer cr-base`)
+- [x] Storybook Foundations (Colors, Typography, Spacing)
+- [x] Custom Elements Manifest (`custom-elements.json`)
+
+## Brand
+
+- [x] `<cr-logo>` — Official brand lockups (`horizontal`, `vertical`, `mark`, `mark-outline`, `safe-area`)
+
+## Components — Implemented (31 modules / 36 elements)
+
+### Actions & Navigation
+- [x] `<cr-button>` — Primary, secondary, outline, ghost, danger, loading, and link modes
+- [x] `<cr-icon-button>` — Square accessible icon button
+- [x] `<cr-link>` — Brand link with underline and external indicator options
+- [x] `<cr-dropdown>` + `<cr-menu-item>` — Accessible menu dropdown with keyboard navigation
+- [x] `<cr-pagination>` — Ellipsis-aware pagination bar
+
+### Forms & Inputs
+- [x] `<cr-input>` — Text input with label, hint, error, clearable, and prefix/suffix slots
+- [x] `<cr-textarea>` — Multiline textarea with character counter and resize controls
+- [x] `<cr-select>` — Native select styled with brand tokens
+- [x] `<cr-checkbox>` — Geometric checkbox with `checked`, `indeterminate`, and `invalid` states
+- [x] `<cr-radio-group>` + `<cr-radio>` — Accessible radio group with roving tabindex and arrow keys
+- [x] `<cr-switch>` — Toggle switch (`role="switch"`)
+
+### Layout & Structure
+- [x] `<cr-card>` — Surface container with `header` and `footer` slots and `interactive` mode
+- [x] `<cr-divider>` — Horizontal (with optional label) and vertical divider
+- [x] `<cr-accordion>` + `<cr-accordion-item>` — Single or multi-expand disclosure panels
+- [x] `<cr-tabs>` + `<cr-tab>` + `<cr-tab-panel>` — WAI-ARIA tabs with keyboard navigation
+
+### Data Display & Code
+- [x] `<cr-avatar>` — Image/initials avatar with status indicator
+- [x] `<cr-badge>` — Status pill (`default`, `mint`, `violet`, `outline`, `warning`, `danger`, `dot`)
+- [x] `<cr-stat>` — Metric/KPI card with trend delta (`up`, `down`, `neutral`)
+- [x] `<cr-table>` — Sortable data table (`striped`, `hoverable`, `compact`)
+- [x] `<cr-code>` — Inline monospace code snippet (`accent`, `default`, `violet`)
+- [x] `<cr-code-block>` — Editor-styled code block with line numbers and copy button
+- [x] `<cr-kbd>` — Keyboard shortcut keycap
+
+### Feedback & Overlays
+- [x] `<cr-alert>` — Status banner (`info`, `success`, `warning`, `danger`, `dismissible`)
+- [x] `<cr-toast>` — Auto-dismissible status notification
+- [x] `<cr-dialog>` — Modal dialog with backdrop and Escape handling
+- [x] `<cr-drawer>` — Slide-over side panel (`left`, `right`)
+- [x] `<cr-tooltip>` — Hover/focus floating tooltip
+- [x] `<cr-progress>` — Determinate and indeterminate progress bar
+- [x] `<cr-spinner>` — Accessible loading spinner
+- [x] `<cr-skeleton>` — Animated loading placeholder (`text`, `rect`, `circle`)
+
+## Components — Planned
+
+### High Priority
+- [ ] `<cr-tag>` — Removable / selectable chip for active filters, categories, and attachments (`cr-remove`)
+- [ ] `<cr-breadcrumb>` + `<cr-breadcrumb-item>` — Hierarchical navigation trail
+- [ ] `<cr-empty-state>` — Standardized empty state container (icon, title, description, CTA)
+- [ ] `<cr-slider>` — Range slider input (`min`, `max`, `step`, value readout)
+- [ ] `<cr-popover>` — Interactive floating popover for rich content, filters, and mini-profiles
+
+### Medium Priority
+- [ ] `<cr-segmented-control>` — Compact geometric option switcher (`List | Board`, `7d | 30d | 90d`)
+- [ ] `<cr-copy-button>` — Reusable copy-to-clipboard button with copied feedback state
+- [ ] `<cr-file-upload>` — Drag-and-drop file upload dropzone
+- [ ] `<cr-command>` — Keyboard-driven command palette (`⌘K`)
+- [ ] `<cr-heading>` & `<cr-text>` — Optional typography primitives (`Roboto Mono` / `Roboto` scales and tones)
