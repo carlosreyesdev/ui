@@ -35,6 +35,10 @@
       "types": "./dist/components/checkbox/checkbox.d.ts",
       "import": "./dist/components/checkbox.js"
     },
+    "./dialog": {
+      "types": "./dist/components/dialog/dialog.d.ts",
+      "import": "./dist/components/dialog.js"
+    },
     "./divider": {
       "types": "./dist/components/divider/divider.d.ts",
       "import": "./dist/components/divider.js"
@@ -51,9 +55,33 @@
       "types": "./dist/components/link/link.d.ts",
       "import": "./dist/components/link.js"
     },
+    "./radio": {
+      "types": "./dist/components/radio/radio.d.ts",
+      "import": "./dist/components/radio.js"
+    },
+    "./select": {
+      "types": "./dist/components/select/select.d.ts",
+      "import": "./dist/components/select.js"
+    },
     "./switch": {
       "types": "./dist/components/switch/switch.d.ts",
       "import": "./dist/components/switch.js"
+    },
+    "./tabs": {
+      "types": "./dist/components/tabs/tabs.d.ts",
+      "import": "./dist/components/tabs.js"
+    },
+    "./textarea": {
+      "types": "./dist/components/textarea/textarea.d.ts",
+      "import": "./dist/components/textarea.js"
+    },
+    "./toast": {
+      "types": "./dist/components/toast/toast.d.ts",
+      "import": "./dist/components/toast.js"
+    },
+    "./tooltip": {
+      "types": "./dist/components/tooltip/tooltip.d.ts",
+      "import": "./dist/components/tooltip.js"
     },
     "./tokens.css": "./dist/tokens.css"
   },

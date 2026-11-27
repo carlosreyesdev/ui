@@ -7,11 +7,18 @@ const components = [
   'button',
   'card',
   'checkbox',
+  'dialog',
   'divider',
   'icon-button',
   'input',
   'link',
+  'radio',
+  'select',
   'switch',
+  'tabs',
+  'textarea',
+  'toast',
+  'tooltip',
 ];
 
 const componentEntries = Object.fromEntries(
