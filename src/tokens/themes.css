@@ -1,45 +1,45 @@
 /*
- * Tokens semánticos de tema (Dark por defecto / Light opcional)
- * Todos los pares fondo/texto garantizan contraste WCAG AA (y AAA en primarios).
+ * Semantic theme tokens (Dark by default / Light optional)
+ * All foreground/background pairs meet WCAG AA (and AAA for primary surfaces).
  */
 :root,
 [data-theme='dark'] {
   color-scheme: dark;
 
-  /* Superficies */
+  /* Surfaces */
   --cr-bg: var(--cr-brand-black);
   --cr-surface: var(--cr-neutral-900);
   --cr-surface-elevated: var(--cr-brand-charcoal);
   --cr-surface-hover: #353535;
 
-  /* Texto */
+  /* Text */
   --cr-text: var(--cr-neutral-0);
   --cr-text-secondary: var(--cr-brand-ice);
   --cr-text-muted: var(--cr-neutral-400);
 
-  /* Bordes */
+  /* Borders */
   --cr-border: var(--cr-brand-charcoal);
   --cr-border-strong: var(--cr-neutral-600);
 
-  /* Acento primario (Mint #33DFBD sobre #0A0A0A = 12.6:1 AAA) */
+  /* Primary accent (Mint #33DFBD on #0A0A0A = 12.6:1 AAA) */
   --cr-accent: var(--cr-brand-mint);
   --cr-accent-hover: var(--cr-mint-300);
   --cr-accent-active: var(--cr-mint-500);
   --cr-accent-text: var(--cr-brand-mint);
   --cr-on-accent: var(--cr-brand-black);
 
-  /* Acento secundario (Violet #7F65EF — solo apoyo/detalles) */
+  /* Secondary accent (Violet #7F65EF — support/details only) */
   --cr-secondary: var(--cr-brand-violet);
   --cr-secondary-hover: var(--cr-violet-300);
   --cr-secondary-text: var(--cr-violet-300);
   --cr-on-secondary: var(--cr-brand-black);
 
-  /* Peligro */
+  /* Danger */
   --cr-danger: var(--cr-status-danger);
   --cr-danger-hover: var(--cr-status-danger-hover);
   --cr-on-danger: var(--cr-neutral-0);
 
-  /* Foco accesible */
+  /* Accessible focus ring */
   --cr-focus-ring: var(--cr-brand-mint);
   --cr-focus-ring-offset: var(--cr-brand-black);
 }
@@ -47,40 +47,40 @@
 [data-theme='light'] {
   color-scheme: light;
 
-  /* Superficies */
+  /* Surfaces */
   --cr-bg: var(--cr-neutral-0);
   --cr-surface: var(--cr-neutral-50);
   --cr-surface-elevated: var(--cr-brand-ice);
   --cr-surface-hover: #cfd7de;
 
-  /* Texto */
+  /* Text */
   --cr-text: var(--cr-brand-black);
   --cr-text-secondary: var(--cr-brand-charcoal);
   --cr-text-muted: var(--cr-neutral-500);
 
-  /* Bordes */
+  /* Borders */
   --cr-border: var(--cr-brand-ice);
   --cr-border-strong: var(--cr-brand-black);
 
-  /* Acento primario (Botón Mint con texto #0A0A0A = 12.6:1 AAA; texto de acento oscurecido para AA sobre blanco) */
+  /* Primary accent (Mint button with #0A0A0A text = 12.6:1 AAA; darkened accent text for AA on white) */
   --cr-accent: var(--cr-brand-mint);
   --cr-accent-hover: var(--cr-mint-500);
   --cr-accent-active: var(--cr-mint-600);
   --cr-accent-text: var(--cr-mint-700);
   --cr-on-accent: var(--cr-brand-black);
 
-  /* Acento secundario (Violet oscurecido para contraste AA sobre blanco) */
+  /* Secondary accent (Darkened violet for AA contrast on white) */
   --cr-secondary: var(--cr-violet-600);
   --cr-secondary-hover: var(--cr-violet-500);
   --cr-secondary-text: var(--cr-violet-600);
   --cr-on-secondary: var(--cr-neutral-0);
 
-  /* Peligro */
+  /* Danger */
   --cr-danger: var(--cr-status-danger-dark);
   --cr-danger-hover: #a61616;
   --cr-on-danger: var(--cr-neutral-0);
 
-  /* Foco accesible */
+  /* Accessible focus ring */
   --cr-focus-ring: var(--cr-brand-black);
   --cr-focus-ring-offset: var(--cr-neutral-0);
 }

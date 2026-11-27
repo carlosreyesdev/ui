@@ -31,7 +31,7 @@ const meta: Meta<ButtonArgs> = {
     label: { control: 'text' },
   },
   args: {
-    label: 'Ejecutar acción',
+    label: 'Run action',
     variant: 'primary',
     size: 'md',
     disabled: false,
@@ -81,9 +81,9 @@ export const Sizes: Story = {
 export const States: Story = {
   render: () => html`
     <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center;">
-      <cr-button>Normal</cr-button>
-      <cr-button loading>Cargando...</cr-button>
-      <cr-button disabled>Deshabilitado</cr-button>
+      <cr-button>Default</cr-button>
+      <cr-button loading>Loading...</cr-button>
+      <cr-button disabled>Disabled</cr-button>
     </div>
   `,
 };

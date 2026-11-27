@@ -1,14 +1,14 @@
 /*
- * Tipografía oficial del Manual de Marca — Carlos Reyes
- * Títulos y destacados: Roboto Mono
- * Textos de apoyo y cuerpo: Roboto
+ * Official Brand Typography — Carlos Reyes
+ * Headings and highlights: Roboto Mono
+ * Body and supporting copy: Roboto
  */
 :root {
   --cr-font-display: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --cr-font-mono: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --cr-font-sans: 'Roboto', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
-  /* Escala tipográfica */
+  /* Type scale */
   --cr-text-xs: 0.75rem;     /* 12px */
   --cr-text-sm: 0.875rem;    /* 14px */
   --cr-text-base: 1rem;      /* 16px */
@@ -18,19 +18,19 @@
   --cr-text-3xl: 1.875rem;   /* 30px */
   --cr-text-4xl: 2.25rem;    /* 36px */
 
-  /* Pesos */
+  /* Font weights */
   --cr-font-light: 300;
   --cr-font-regular: 400;
   --cr-font-medium: 500;
   --cr-font-bold: 700;
 
-  /* Interlineado */
+  /* Line heights */
   --cr-leading-none: 1;
   --cr-leading-tight: 1.25;
   --cr-leading-normal: 1.5;
   --cr-leading-relaxed: 1.65;
 
-  /* Tracking */
+  /* Letter spacing */
   --cr-tracking-tight: -0.02em;
   --cr-tracking-normal: 0em;
   --cr-tracking-wide: 0.04em;

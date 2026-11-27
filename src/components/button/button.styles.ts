@@ -41,7 +41,7 @@ export const buttonStyles = css`
     transform: translateY(1px);
   }
 
-  /* Tamaños */
+  /* Sizes */
   .button--sm {
     min-height: 2rem;
     padding: 0 var(--cr-space-3, 0.75rem);
@@ -60,7 +60,7 @@ export const buttonStyles = css`
     font-size: var(--cr-text-base, 1rem);
   }
 
-  /* Variante Primary (Mint #33DFBD + texto #0A0A0A = AAA) */
+  /* Primary variant (Mint #33DFBD + #0A0A0A text = AAA) */
   .button--primary {
     background-color: var(--cr-accent, #33dfbd);
     border-color: var(--cr-accent, #33dfbd);
@@ -77,7 +77,7 @@ export const buttonStyles = css`
     border-color: var(--cr-accent-active, #24c9a8);
   }
 
-  /* Variante Secondary (Superficie elevada + borde nítido) */
+  /* Secondary variant (Elevated surface + crisp border) */
   .button--secondary {
     background-color: var(--cr-surface-elevated, #2b2b2b);
     border-color: var(--cr-border-strong, #464d54);
@@ -89,7 +89,7 @@ export const buttonStyles = css`
     border-color: var(--cr-accent-text, #33dfbd);
   }
 
-  /* Variante Outline (Estética minimalista de líneas finas del manual) */
+  /* Outline variant (Minimal thin-line aesthetic from brand guidelines) */
   .button--outline {
     background-color: transparent;
     border-color: var(--cr-border-strong, #464d54);
@@ -101,7 +101,7 @@ export const buttonStyles = css`
     color: var(--cr-accent-text, #33dfbd);
   }
 
-  /* Variante Ghost */
+  /* Ghost variant */
   .button--ghost {
     background-color: transparent;
     border-color: transparent;
@@ -112,7 +112,7 @@ export const buttonStyles = css`
     background-color: var(--cr-surface-elevated, #2b2b2b);
   }
 
-  /* Variante Danger */
+  /* Danger variant */
   .button--danger {
     background-color: var(--cr-danger, #f05252);
     border-color: var(--cr-danger, #f05252);
@@ -124,7 +124,7 @@ export const buttonStyles = css`
     border-color: var(--cr-danger-hover, #d93838);
   }
 
-  /* Estados Disabled & Loading */
+  /* Disabled & Loading states */
   .button:disabled,
   .button[aria-disabled='true'] {
     opacity: 0.45;

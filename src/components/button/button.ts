@@ -8,49 +8,49 @@ export type ButtonSize = 'sm' | 'md' | 'lg';
 export type ButtonType = 'button' | 'submit' | 'reset';
 
 /**
- * Botón principal del sistema de diseño de Carlos Reyes.
+ * Primary button component for the Carlos Reyes design system.
  *
  * @tagname cr-button
- * @slot - Etiqueta principal del botón.
- * @slot prefix - Icono o contenido antes de la etiqueta.
- * @slot suffix - Icono o contenido después de la etiqueta.
- * @csspart base - Elemento `<button>` o `<a>` interno.
- * @csspart label - Contenedor de la etiqueta.
- * @fires cr-click - Se emite al hacer clic cuando el botón no está deshabilitado ni cargando.
+ * @slot - Main button label.
+ * @slot prefix - Icon or content rendered before the label.
+ * @slot suffix - Icon or content rendered after the label.
+ * @csspart base - Internal `<button>` or `<a>` element.
+ * @csspart label - Label wrapper element.
+ * @fires cr-click - Fired on click when the button is neither disabled nor loading.
  */
 @customElement('cr-button')
 export class CrButton extends LitElement {
   static override styles = [resetStyles, focusRingStyles, buttonStyles];
 
-  /** Estilo visual del botón. */
+  /** Visual style variant of the button. */
   @property({ type: String, reflect: true })
   variant: ButtonVariant = 'primary';
 
-  /** Tamaño del botón. */
+  /** Size of the button. */
   @property({ type: String, reflect: true })
   size: ButtonSize = 'md';
 
-  /** Tipo nativo del botón cuando no se usa `href`. */
+  /** Native button type when `href` is not set. */
   @property({ type: String })
   type: ButtonType = 'button';
 
-  /** Deshabilita la interacción del botón. */
+  /** Disables user interaction. */
   @property({ type: Boolean, reflect: true })
   disabled = false;
 
-  /** Muestra un indicador de carga y bloquea la interacción. */
+  /** Shows a loading indicator and prevents interaction. */
   @property({ type: Boolean, reflect: true })
   loading = false;
 
-  /** Expande el botón al 100% del ancho disponible. */
+  /** Expands the button to 100% of the available width. */
   @property({ type: Boolean, reflect: true, attribute: 'full-width' })
   fullWidth = false;
 
-  /** Si se define, renderiza el botón como enlace `<a>`. */
+  /** When set, renders the button as an `<a>` anchor element. */
   @property({ type: String })
   href?: string;
 
-  /** Atributo `target` cuando se utiliza `href`. */
+  /** Anchor `target` attribute when `href` is used. */
   @property({ type: String })
   target?: '_blank' | '_self' | '_parent' | '_top';
 

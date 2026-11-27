@@ -1,19 +1,19 @@
 /*
- * Paleta oficial del Manual de Marca — Carlos Reyes
- * Primarios: #0A0A0A (Black 4), #33DFBD (Pantone 333 C)
- * Secundarios: #7F65EF (Pantone 814 C), #DBE1E6 (Pantone 538 C), #2B2B2B (Pantone 19-4008 TCX)
+ * Official Brand Guidelines Palette — Carlos Reyes
+ * Primary: #0A0A0A (Black 4), #33DFBD (Pantone 333 C)
+ * Secondary: #7F65EF (Pantone 814 C), #DBE1E6 (Pantone 538 C), #2B2B2B (Pantone 19-4008 TCX)
  */
 :root {
-  /* Colores corporativos primarios */
+  /* Primary brand colors */
   --cr-brand-black: #0a0a0a;
   --cr-brand-mint: #33dfbd;
 
-  /* Colores corporativos secundarios (apoyo / detalles) */
+  /* Secondary brand colors (support / accents) */
   --cr-brand-violet: #7f65ef;
   --cr-brand-ice: #dbe1e6;
   --cr-brand-charcoal: #2b2b2b;
 
-  /* Neutros extendidos */
+  /* Extended neutrals */
   --cr-neutral-0: #ffffff;
   --cr-neutral-50: #f6f8f9;
   --cr-neutral-100: #eef1f4;
@@ -27,20 +27,20 @@
   --cr-neutral-900: #121212;
   --cr-neutral-950: #0a0a0a;
 
-  /* Derivados de Mint (#33DFBD) para estados interactivos y contraste en tema claro */
+  /* Mint (#33DFBD) tonal scale for interactive states and light-theme contrast */
   --cr-mint-300: #6be9d0;
   --cr-mint-400: #33dfbd;
   --cr-mint-500: #24c9a8;
   --cr-mint-600: #139b80;
   --cr-mint-700: #0c7863;
 
-  /* Derivados de Violet (#7F65EF) */
+  /* Violet (#7F65EF) tonal scale */
   --cr-violet-300: #a491f5;
   --cr-violet-400: #7f65ef;
   --cr-violet-500: #694ce6;
   --cr-violet-600: #5538cf;
 
-  /* Estados semánticos */
+  /* Semantic status colors */
   --cr-status-success: #33dfbd;
   --cr-status-success-dark: #0c7863;
   --cr-status-warning: #f5b942;
