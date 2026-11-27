@@ -43,6 +43,10 @@
       "types": "./dist/components/checkbox/checkbox.d.ts",
       "import": "./dist/components/checkbox.js"
     },
+    "./code": {
+      "types": "./dist/components/code/code.d.ts",
+      "import": "./dist/components/code.js"
+    },
     "./code-block": {
       "types": "./dist/components/code-block/code-block.d.ts",
       "import": "./dist/components/code-block.js"

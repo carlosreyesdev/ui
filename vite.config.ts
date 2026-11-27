@@ -9,6 +9,7 @@ const components = [
   'button',
   'card',
   'checkbox',
+  'code',
   'code-block',
   'dialog',
   'divider',

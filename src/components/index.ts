@@ -17,6 +17,9 @@ export type { CardPadding, CardVariant } from './card/card.js';
 
 export { CrCheckbox } from './checkbox/checkbox.js';
 
+export { CrCode } from './code/code.js';
+export type { CodeVariant } from './code/code.js';
+
 export { CrCodeBlock } from './code-block/code-block.js';
 
 export { CrDialog } from './dialog/dialog.js';

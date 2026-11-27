@@ -244,6 +244,7 @@ cr-button::part(base) {
 | `carlosreyesdev-ui/button` | `<cr-button>` | Primary action button (`primary`, `secondary`, `outline`, `ghost`, `danger`, `loading`, `href`) |
 | `carlosreyesdev-ui/card` | `<cr-card>` | Surface container with optional `header` and `footer` slots |
 | `carlosreyesdev-ui/checkbox` | `<cr-checkbox>` | Geometric checkbox with `checked`, `indeterminate`, and `invalid` states |
+| `carlosreyesdev-ui/code` | `<cr-code>` | Inline monospace code snippet (`accent`, `default`, `violet`) |
 | `carlosreyesdev-ui/code-block` | `<cr-code-block>` | Editor-styled code block with zero-padded line numbers and copy button |
 | `carlosreyesdev-ui/dialog` | `<cr-dialog>` | Native `<dialog>` modal with backdrop click and `Escape` handling |
 | `carlosreyesdev-ui/divider` | `<cr-divider>` | Horizontal or vertical hairline separator with optional label |
