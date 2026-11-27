@@ -1,7 +1,7 @@
 {
   "name": "carlosreyesdev-ui",
   "version": "1.0.0",
-  "description": "",
+  "description": "Framework-agnostic Web Components library built with Lit and CSS Design Tokens for the Carlos Reyes visual identity.",
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -128,8 +128,15 @@
     "test": "vitest run",
     "test:watch": "vitest"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": [
+    "web-components",
+    "lit",
+    "design-system",
+    "ui",
+    "custom-elements",
+    "design-tokens"
+  ],
+  "author": "carlosreyesdev <contact@carlosreyes.me>",
   "license": "ISC",
   "devEngines": {
     "packageManager": {
