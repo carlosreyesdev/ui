@@ -3,6 +3,7 @@ dist/
 storybook-static/
 coverage/
 custom-elements.json
+logo.ai
 manual-de-marca.pdf
 .DS_Store
 *.log

@@ -13,27 +13,34 @@ export const logoStyles = css`
     user-select: none;
   }
 
-  .logo--vertical {
-    flex-direction: column;
-    gap: calc(var(--_mark-h) * 0.28);
-  }
-
   /* Sizes (minimum mark height >= 30px per brand guidelines section 6.4) */
   .logo--sm {
-    --_mark-h: 30px;
+    --_logo-h: 30px;
   }
 
   .logo--md {
-    --_mark-h: 44px;
+    --_logo-h: 48px;
   }
 
   .logo--lg {
-    --_mark-h: 64px;
+    --_logo-h: 72px;
+  }
+
+  .logo--vertical.logo--sm {
+    --_logo-h: 52px;
+  }
+
+  .logo--vertical.logo--md {
+    --_logo-h: 80px;
+  }
+
+  .logo--vertical.logo--lg {
+    --_logo-h: 112px;
   }
 
   /* Safe area = h / 2 per brand guidelines section 6.5 */
   .logo--safe-area {
-    padding: calc(var(--_mark-h) / 2);
+    padding: calc(var(--_logo-h) / 2);
   }
 
   /* Color tones */
@@ -53,24 +60,20 @@ export const logoStyles = css`
     color: currentColor;
   }
 
-  .svg {
-    display: block;
-    height: var(--_mark-h);
-    width: auto;
-    flex-shrink: 0;
+  .svg-wrap {
+    display: inline-flex;
   }
 
-  .svg--wordmark {
+  .svg-wrap svg {
     display: block;
-    height: calc(var(--_mark-h) * 0.42);
+    height: var(--_logo-h);
     width: auto;
-    flex-shrink: 0;
   }
 
-  .svg--outline {
+  .logo--mark-outline .svg-wrap svg {
     fill: none;
     stroke: currentColor;
-    stroke-width: 4;
+    stroke-width: 2;
     vector-effect: non-scaling-stroke;
   }
 `;
