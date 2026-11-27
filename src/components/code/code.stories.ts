@@ -3,7 +3,7 @@ import { html } from 'lit';
 import './code.js';
 
 const meta: Meta = {
-  title: 'Brand/Code',
+  title: 'Components/Code',
   component: 'cr-code',
   tags: ['autodocs'],
 };

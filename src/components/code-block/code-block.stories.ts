@@ -10,7 +10,7 @@ const sample = `// Contact Info
 }`;
 
 const meta: Meta = {
-  title: 'Brand/CodeBlock',
+  title: 'Components/CodeBlock',
   component: 'cr-code-block',
   tags: ['autodocs'],
 };
