@@ -1,0 +1,127 @@
+import { LitElement, html, nothing } from 'lit';
+import { customElement, property } from 'lit/decorators.js';
+import { focusRingStyles, resetStyles } from '../../styles/shared.js';
+import { popoverStyles } from './popover.styles.js';
+
+export type PopoverPlacement = 'top' | 'bottom' | 'left' | 'right';
+export type PopoverAlign = 'start' | 'center' | 'end';
+
+/**
+ * Interactive floating popover for rich content, filter panels, and mini-profiles.
+ *
+ * @tagname cr-popover
+ * @slot trigger - Interactive trigger element.
+ * @slot - Rich popover content.
+ * @csspart trigger - Trigger wrapper.
+ * @csspart panel - Floating popover panel.
+ * @fires cr-open - Fired when the popover opens.
+ * @fires cr-close - Fired when the popover closes.
+ */
+@customElement('cr-popover')
+export class CrPopover extends LitElement {
+  static override styles = [resetStyles, focusRingStyles, popoverStyles];
+
+  /** Controls popover visibility. */
+  @property({ type: Boolean, reflect: true })
+  open = false;
+
+  /** Side relative to the trigger. */
+  @property({ type: String, reflect: true })
+  placement: PopoverPlacement = 'bottom';
+
+  /** Alignment along the trigger axis (for `top` / `bottom`). */
+  @property({ type: String, reflect: true })
+  align: PopoverAlign = 'start';
+
+  /** Closes the popover when clicking outside of it. */
+  @property({ type: Boolean, attribute: 'close-on-outside' })
+  closeOnOutside = true;
+
+  /** Disables opening the popover. */
+  @property({ type: Boolean, reflect: true })
+  disabled = false;
+
+  /** Optional accessible label for the popover dialog region. */
+  @property({ type: String })
+  label = 'Popover';
+
+  override connectedCallback() {
+    super.connectedCallback();
+    document.addEventListener('click', this.handleOutsideClick);
+  }
+
+  override disconnectedCallback() {
+    super.disconnectedCallback();
+    document.removeEventListener('click', this.handleOutsideClick);
+  }
+
+  /** Programmatically opens the popover. */
+  show() {
+    if (this.disabled || this.open) return;
+    this.open = true;
+    this.dispatchEvent(new CustomEvent('cr-open', { bubbles: true, composed: true }));
+  }
+
+  /** Programmatically closes the popover. */
+  hide() {
+    if (!this.open) return;
+    this.open = false;
+    this.dispatchEvent(new CustomEvent('cr-close', { bubbles: true, composed: true }));
+  }
+
+  /** Toggles the popover open/closed. */
+  toggle() {
+    if (this.open) {
+      this.hide();
+    } else {
+      this.show();
+    }
+  }
+
+  private handleOutsideClick = (event: MouseEvent) => {
+    if (this.open && this.closeOnOutside && !event.composedPath().includes(this)) {
+      this.hide();
+    }
+  };
+
+  private handleKeydown(event: KeyboardEvent) {
+    if (event.key === 'Escape' && this.open) {
+      event.preventDefault();
+      this.hide();
+    }
+  }
+
+  override render() {
+    return html`
+      <div
+        part="trigger"
+        class="trigger"
+        aria-haspopup="dialog"
+        aria-expanded=${this.open ? 'true' : 'false'}
+        @click=${this.toggle}
+        @keydown=${this.handleKeydown}
+      >
+        <slot name="trigger"></slot>
+      </div>
+      ${this.open
+        ? html`
+            <div
+              part="panel"
+              class="panel panel--${this.placement} panel--${this.align}"
+              role="dialog"
+              aria-label=${this.label}
+              @keydown=${this.handleKeydown}
+            >
+              <slot></slot>
+            </div>
+          `
+        : nothing}
+    `;
+  }
+}
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'cr-popover': CrPopover;
+  }
+}

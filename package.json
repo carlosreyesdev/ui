@@ -31,6 +31,10 @@
       "types": "./dist/components/badge/badge.d.ts",
       "import": "./dist/components/badge.js"
     },
+    "./breadcrumb": {
+      "types": "./dist/components/breadcrumb/breadcrumb.d.ts",
+      "import": "./dist/components/breadcrumb.js"
+    },
     "./button": {
       "types": "./dist/components/button/button.d.ts",
       "import": "./dist/components/button.js"
@@ -51,6 +55,14 @@
       "types": "./dist/components/code-block/code-block.d.ts",
       "import": "./dist/components/code-block.js"
     },
+    "./command": {
+      "types": "./dist/components/command/command.d.ts",
+      "import": "./dist/components/command.js"
+    },
+    "./copy-button": {
+      "types": "./dist/components/copy-button/copy-button.d.ts",
+      "import": "./dist/components/copy-button.js"
+    },
     "./dialog": {
       "types": "./dist/components/dialog/dialog.d.ts",
       "import": "./dist/components/dialog.js"
@@ -66,6 +78,18 @@
     "./dropdown": {
       "types": "./dist/components/dropdown/dropdown.d.ts",
       "import": "./dist/components/dropdown.js"
+    },
+    "./empty-state": {
+      "types": "./dist/components/empty-state/empty-state.d.ts",
+      "import": "./dist/components/empty-state.js"
+    },
+    "./file-upload": {
+      "types": "./dist/components/file-upload/file-upload.d.ts",
+      "import": "./dist/components/file-upload.js"
+    },
+    "./heading": {
+      "types": "./dist/components/heading/heading.d.ts",
+      "import": "./dist/components/heading.js"
     },
     "./icon-button": {
       "types": "./dist/components/icon-button/icon-button.d.ts",
@@ -91,6 +115,10 @@
       "types": "./dist/components/pagination/pagination.d.ts",
       "import": "./dist/components/pagination.js"
     },
+    "./popover": {
+      "types": "./dist/components/popover/popover.d.ts",
+      "import": "./dist/components/popover.js"
+    },
     "./progress": {
       "types": "./dist/components/progress/progress.d.ts",
       "import": "./dist/components/progress.js"
@@ -99,6 +127,10 @@
       "types": "./dist/components/radio/radio.d.ts",
       "import": "./dist/components/radio.js"
     },
+    "./segmented-control": {
+      "types": "./dist/components/segmented-control/segmented-control.d.ts",
+      "import": "./dist/components/segmented-control.js"
+    },
     "./select": {
       "types": "./dist/components/select/select.d.ts",
       "import": "./dist/components/select.js"
@@ -106,6 +138,10 @@
     "./skeleton": {
       "types": "./dist/components/skeleton/skeleton.d.ts",
       "import": "./dist/components/skeleton.js"
+    },
+    "./slider": {
+      "types": "./dist/components/slider/slider.d.ts",
+      "import": "./dist/components/slider.js"
     },
     "./spinner": {
       "types": "./dist/components/spinner/spinner.d.ts",
@@ -126,6 +162,14 @@
     "./tabs": {
       "types": "./dist/components/tabs/tabs.d.ts",
       "import": "./dist/components/tabs.js"
+    },
+    "./tag": {
+      "types": "./dist/components/tag/tag.d.ts",
+      "import": "./dist/components/tag.js"
+    },
+    "./text": {
+      "types": "./dist/components/text/text.d.ts",
+      "import": "./dist/components/text.js"
     },
     "./textarea": {
       "types": "./dist/components/textarea/textarea.d.ts",

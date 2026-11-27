@@ -1,0 +1,142 @@
+import { LitElement, html, nothing } from 'lit';
+import { customElement, property } from 'lit/decorators.js';
+import { focusRingStyles, resetStyles } from '../../styles/shared.js';
+import { sliderStyles } from './slider.styles.js';
+
+let nextSliderId = 0;
+
+/**
+ * Geometric range slider input with live monospace value readout.
+ *
+ * @tagname cr-slider
+ * @csspart base - Outer field container.
+ * @csspart label - Label element.
+ * @csspart value - Live value readout.
+ * @csspart input - Native `<input type="range">` element.
+ * @csspart hint - Optional hint text.
+ * @fires cr-input - Fired continuously while dragging with `{ value: number }`.
+ * @fires cr-change - Fired when the slider value is committed with `{ value: number }`.
+ */
+@customElement('cr-slider')
+export class CrSlider extends LitElement {
+  static override styles = [resetStyles, focusRingStyles, sliderStyles];
+
+  private readonly inputId = `cr-slider-${++nextSliderId}`;
+
+  /** Visible label for the slider. */
+  @property({ type: String })
+  label?: string;
+
+  /** Supporting helper text below the slider. */
+  @property({ type: String })
+  hint?: string;
+
+  /** Minimum value. */
+  @property({ type: Number })
+  min = 0;
+
+  /** Maximum value. */
+  @property({ type: Number })
+  max = 100;
+
+  /** Increment step. */
+  @property({ type: Number })
+  step = 1;
+
+  /** Current numeric value. */
+  @property({ type: Number })
+  value = 50;
+
+  /** Disables interaction. */
+  @property({ type: Boolean, reflect: true })
+  disabled = false;
+
+  /** Displays the live value readout next to the label. */
+  @property({ type: Boolean, attribute: 'show-value' })
+  showValue = true;
+
+  /** Optional unit suffix appended to the value readout (e.g. `%`, `px`). */
+  @property({ type: String })
+  unit = '';
+
+  /** Optional form field name. */
+  @property({ type: String })
+  name?: string;
+
+  private get progressPercent(): number {
+    if (this.max <= this.min) return 0;
+    const clamped = Math.min(Math.max(this.value, this.min), this.max);
+    return ((clamped - this.min) / (this.max - this.min)) * 100;
+  }
+
+  private handleInput(event: Event) {
+    const target = event.target as HTMLInputElement;
+    this.value = Number(target.value);
+    this.dispatchEvent(
+      new CustomEvent('cr-input', {
+        detail: { value: this.value },
+        bubbles: true,
+        composed: true,
+      }),
+    );
+  }
+
+  private handleChange(event: Event) {
+    const target = event.target as HTMLInputElement;
+    this.value = Number(target.value);
+    this.dispatchEvent(
+      new CustomEvent('cr-change', {
+        detail: { value: this.value },
+        bubbles: true,
+        composed: true,
+      }),
+    );
+  }
+
+  override render() {
+    const showHeader = Boolean(this.label || this.showValue);
+
+    return html`
+      <div part="base" class="field">
+        ${showHeader
+          ? html`
+              <div class="header">
+                ${this.label
+                  ? html`<label part="label" class="label" for=${this.inputId}>${this.label}</label>`
+                  : html`<span></span>`}
+                ${this.showValue
+                  ? html`<output part="value" class="value" for=${this.inputId}
+                      >${this.value}${this.unit}</output
+                    >`
+                  : nothing}
+              </div>
+            `
+          : nothing}
+        <div class="range-wrapper">
+          <input
+            part="input"
+            id=${this.inputId}
+            type="range"
+            name=${this.name ?? nothing}
+            min=${this.min}
+            max=${this.max}
+            step=${this.step}
+            .value=${String(this.value)}
+            ?disabled=${this.disabled}
+            aria-label=${this.label ? nothing : 'Slider'}
+            style="--cr-slider-progress: ${this.progressPercent}%"
+            @input=${this.handleInput}
+            @change=${this.handleChange}
+          />
+        </div>
+        ${this.hint ? html`<span part="hint" class="hint">${this.hint}</span>` : nothing}
+      </div>
+    `;
+  }
+}
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'cr-slider': CrSlider;
+  }
+}
