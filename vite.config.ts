@@ -1,12 +1,32 @@
 import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
 
+const components = [
+  'alert',
+  'badge',
+  'button',
+  'card',
+  'checkbox',
+  'divider',
+  'icon-button',
+  'input',
+  'link',
+  'switch',
+];
+
+const componentEntries = Object.fromEntries(
+  components.map((name) => [
+    `components/${name}`,
+    resolve(import.meta.dirname, `src/components/${name}/${name}.ts`),
+  ]),
+);
+
 export default defineConfig({
   build: {
     lib: {
       entry: {
         index: resolve(import.meta.dirname, 'src/index.ts'),
-        'components/button': resolve(import.meta.dirname, 'src/components/button/button.ts'),
+        ...componentEntries,
       },
       formats: ['es'],
       cssFileName: 'tokens',

@@ -15,9 +15,45 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
+    "./alert": {
+      "types": "./dist/components/alert/alert.d.ts",
+      "import": "./dist/components/alert.js"
+    },
+    "./badge": {
+      "types": "./dist/components/badge/badge.d.ts",
+      "import": "./dist/components/badge.js"
+    },
     "./button": {
       "types": "./dist/components/button/button.d.ts",
       "import": "./dist/components/button.js"
+    },
+    "./card": {
+      "types": "./dist/components/card/card.d.ts",
+      "import": "./dist/components/card.js"
+    },
+    "./checkbox": {
+      "types": "./dist/components/checkbox/checkbox.d.ts",
+      "import": "./dist/components/checkbox.js"
+    },
+    "./divider": {
+      "types": "./dist/components/divider/divider.d.ts",
+      "import": "./dist/components/divider.js"
+    },
+    "./icon-button": {
+      "types": "./dist/components/icon-button/icon-button.d.ts",
+      "import": "./dist/components/icon-button.js"
+    },
+    "./input": {
+      "types": "./dist/components/input/input.d.ts",
+      "import": "./dist/components/input.js"
+    },
+    "./link": {
+      "types": "./dist/components/link/link.d.ts",
+      "import": "./dist/components/link.js"
+    },
+    "./switch": {
+      "types": "./dist/components/switch/switch.d.ts",
+      "import": "./dist/components/switch.js"
     },
     "./tokens.css": "./dist/tokens.css"
   },

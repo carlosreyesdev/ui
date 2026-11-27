@@ -1,0 +1,75 @@
+import { LitElement, html } from 'lit';
+import { customElement, property } from 'lit/decorators.js';
+import { focusRingStyles, resetStyles } from '../../styles/shared.js';
+import type { ButtonSize, ButtonType, ButtonVariant } from '../button/button.js';
+import { iconButtonStyles } from './icon-button.styles.js';
+
+/**
+ * Square icon-only button with required accessible label.
+ *
+ * @tagname cr-icon-button
+ * @slot - SVG icon or glyph to render inside the button.
+ * @csspart base - Internal `<button>` element.
+ * @fires cr-click - Fired on click when not disabled.
+ */
+@customElement('cr-icon-button')
+export class CrIconButton extends LitElement {
+  static override styles = [resetStyles, focusRingStyles, iconButtonStyles];
+
+  /** Accessible name applied to `aria-label` and `title`. */
+  @property({ type: String })
+  label = '';
+
+  /** Visual style variant. */
+  @property({ type: String, reflect: true })
+  variant: ButtonVariant = 'outline';
+
+  /** Square button size. */
+  @property({ type: String, reflect: true })
+  size: ButtonSize = 'md';
+
+  /** Native button type. */
+  @property({ type: String })
+  type: ButtonType = 'button';
+
+  /** Disables user interaction. */
+  @property({ type: Boolean, reflect: true })
+  disabled = false;
+
+  private handleClick(event: MouseEvent) {
+    if (this.disabled) {
+      event.preventDefault();
+      event.stopPropagation();
+      return;
+    }
+
+    this.dispatchEvent(
+      new CustomEvent('cr-click', {
+        bubbles: true,
+        composed: true,
+      }),
+    );
+  }
+
+  override render() {
+    return html`
+      <button
+        part="base"
+        class="icon-btn icon-btn--${this.variant} icon-btn--${this.size}"
+        type=${this.type}
+        aria-label=${this.label}
+        title=${this.label}
+        ?disabled=${this.disabled}
+        @click=${this.handleClick}
+      >
+        <slot></slot>
+      </button>
+    `;
+  }
+}
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'cr-icon-button': CrIconButton;
+  }
+}
