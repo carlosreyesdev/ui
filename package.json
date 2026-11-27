@@ -19,6 +19,10 @@
       "types": "./dist/components/alert/alert.d.ts",
       "import": "./dist/components/alert.js"
     },
+    "./avatar": {
+      "types": "./dist/components/avatar/avatar.d.ts",
+      "import": "./dist/components/avatar.js"
+    },
     "./badge": {
       "types": "./dist/components/badge/badge.d.ts",
       "import": "./dist/components/badge.js"
@@ -34,6 +38,10 @@
     "./checkbox": {
       "types": "./dist/components/checkbox/checkbox.d.ts",
       "import": "./dist/components/checkbox.js"
+    },
+    "./code-block": {
+      "types": "./dist/components/code-block/code-block.d.ts",
+      "import": "./dist/components/code-block.js"
     },
     "./dialog": {
       "types": "./dist/components/dialog/dialog.d.ts",
@@ -51,9 +59,21 @@
       "types": "./dist/components/input/input.d.ts",
       "import": "./dist/components/input.js"
     },
+    "./kbd": {
+      "types": "./dist/components/kbd/kbd.d.ts",
+      "import": "./dist/components/kbd.js"
+    },
     "./link": {
       "types": "./dist/components/link/link.d.ts",
       "import": "./dist/components/link.js"
+    },
+    "./logo": {
+      "types": "./dist/components/logo/logo.d.ts",
+      "import": "./dist/components/logo.js"
+    },
+    "./progress": {
+      "types": "./dist/components/progress/progress.d.ts",
+      "import": "./dist/components/progress.js"
     },
     "./radio": {
       "types": "./dist/components/radio/radio.d.ts",
@@ -62,6 +82,18 @@
     "./select": {
       "types": "./dist/components/select/select.d.ts",
       "import": "./dist/components/select.js"
+    },
+    "./skeleton": {
+      "types": "./dist/components/skeleton/skeleton.d.ts",
+      "import": "./dist/components/skeleton.js"
+    },
+    "./spinner": {
+      "types": "./dist/components/spinner/spinner.d.ts",
+      "import": "./dist/components/spinner.js"
+    },
+    "./stat": {
+      "types": "./dist/components/stat/stat.d.ts",
+      "import": "./dist/components/stat.js"
     },
     "./switch": {
       "types": "./dist/components/switch/switch.d.ts",

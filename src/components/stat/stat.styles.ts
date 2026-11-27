@@ -1,0 +1,63 @@
+import { css } from 'lit';
+
+export const statStyles = css`
+  :host {
+    display: block;
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cr-space-1, 0.25rem);
+    padding: var(--cr-space-4, 1rem) var(--cr-space-5, 1.25rem);
+    background-color: var(--cr-surface, #121212);
+    border: var(--cr-border-width, 1px) solid var(--cr-border, #2b2b2b);
+    border-radius: var(--cr-radius-sm, 2px);
+  }
+
+  .label {
+    font-family: var(--cr-font-display, 'Roboto Mono', monospace);
+    font-size: var(--cr-text-xs, 0.75rem);
+    color: var(--cr-text-muted, #8c98a4);
+    text-transform: uppercase;
+    letter-spacing: var(--cr-tracking-wide, 0.04em);
+  }
+
+  .value-row {
+    display: flex;
+    align-items: baseline;
+    gap: var(--cr-space-3, 0.75rem);
+  }
+
+  .value {
+    font-family: var(--cr-font-display, 'Roboto Mono', monospace);
+    font-size: var(--cr-text-3xl, 1.875rem);
+    font-weight: var(--cr-font-bold, 700);
+    line-height: var(--cr-leading-tight, 1.25);
+    color: var(--cr-text, #ffffff);
+  }
+
+  .delta {
+    font-family: var(--cr-font-mono, monospace);
+    font-size: var(--cr-text-xs, 0.75rem);
+    font-weight: var(--cr-font-medium, 500);
+  }
+
+  .delta--up {
+    color: var(--cr-accent-text, #33dfbd);
+  }
+
+  .delta--down {
+    color: var(--cr-danger, #f05252);
+  }
+
+  .delta--neutral {
+    color: var(--cr-text-muted, #8c98a4);
+  }
+
+  .hint {
+    font-family: var(--cr-font-sans, 'Roboto', sans-serif);
+    font-size: var(--cr-text-xs, 0.75rem);
+    color: var(--cr-text-muted, #8c98a4);
+  }
+`;

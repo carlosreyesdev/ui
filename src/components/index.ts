@@ -1,6 +1,9 @@
 export { CrAlert } from './alert/alert.js';
 export type { AlertVariant } from './alert/alert.js';
 
+export { CrAvatar } from './avatar/avatar.js';
+export type { AvatarShape, AvatarSize, AvatarStatus } from './avatar/avatar.js';
+
 export { CrBadge } from './badge/badge.js';
 export type { BadgeSize, BadgeVariant } from './badge/badge.js';
 
@@ -12,6 +15,8 @@ export type { CardPadding, CardVariant } from './card/card.js';
 
 export { CrCheckbox } from './checkbox/checkbox.js';
 
+export { CrCodeBlock } from './code-block/code-block.js';
+
 export { CrDialog } from './dialog/dialog.js';
 
 export { CrDivider } from './divider/divider.js';
@@ -22,14 +27,30 @@ export { CrIconButton } from './icon-button/icon-button.js';
 export { CrInput } from './input/input.js';
 export type { InputSize, InputType } from './input/input.js';
 
+export { CrKbd } from './kbd/kbd.js';
+
 export { CrLink } from './link/link.js';
 export type { LinkUnderline, LinkVariant } from './link/link.js';
+
+export { CrLogo } from './logo/logo.js';
+export type { LogoSize, LogoTone, LogoVariant } from './logo/logo.js';
+
+export { CrProgress } from './progress/progress.js';
 
 export { CrRadio, CrRadioGroup } from './radio/radio.js';
 export type { RadioOrientation } from './radio/radio.js';
 
 export { CrSelect } from './select/select.js';
 export type { SelectOption, SelectSize } from './select/select.js';
+
+export { CrSkeleton } from './skeleton/skeleton.js';
+export type { SkeletonVariant } from './skeleton/skeleton.js';
+
+export { CrSpinner } from './spinner/spinner.js';
+export type { SpinnerSize, SpinnerTone } from './spinner/spinner.js';
+
+export { CrStat } from './stat/stat.js';
+export type { StatTrend } from './stat/stat.js';
 
 export { CrSwitch } from './switch/switch.js';
 export type { SwitchSize } from './switch/switch.js';
