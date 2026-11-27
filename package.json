@@ -15,6 +15,10 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
+    "./accordion": {
+      "types": "./dist/components/accordion/accordion.d.ts",
+      "import": "./dist/components/accordion.js"
+    },
     "./alert": {
       "types": "./dist/components/alert/alert.d.ts",
       "import": "./dist/components/alert.js"
@@ -51,6 +55,14 @@
       "types": "./dist/components/divider/divider.d.ts",
       "import": "./dist/components/divider.js"
     },
+    "./drawer": {
+      "types": "./dist/components/drawer/drawer.d.ts",
+      "import": "./dist/components/drawer.js"
+    },
+    "./dropdown": {
+      "types": "./dist/components/dropdown/dropdown.d.ts",
+      "import": "./dist/components/dropdown.js"
+    },
     "./icon-button": {
       "types": "./dist/components/icon-button/icon-button.d.ts",
       "import": "./dist/components/icon-button.js"
@@ -70,6 +82,10 @@
     "./logo": {
       "types": "./dist/components/logo/logo.d.ts",
       "import": "./dist/components/logo.js"
+    },
+    "./pagination": {
+      "types": "./dist/components/pagination/pagination.d.ts",
+      "import": "./dist/components/pagination.js"
     },
     "./progress": {
       "types": "./dist/components/progress/progress.d.ts",
@@ -98,6 +114,10 @@
     "./switch": {
       "types": "./dist/components/switch/switch.d.ts",
       "import": "./dist/components/switch.js"
+    },
+    "./table": {
+      "types": "./dist/components/table/table.d.ts",
+      "import": "./dist/components/table.js"
     },
     "./tabs": {
       "types": "./dist/components/tabs/tabs.d.ts",

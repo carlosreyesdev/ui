@@ -2,6 +2,7 @@ import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
 
 const components = [
+  'accordion',
   'alert',
   'avatar',
   'badge',
@@ -11,11 +12,14 @@ const components = [
   'code-block',
   'dialog',
   'divider',
+  'drawer',
+  'dropdown',
   'icon-button',
   'input',
   'kbd',
   'link',
   'logo',
+  'pagination',
   'progress',
   'radio',
   'select',
@@ -23,6 +27,7 @@ const components = [
   'spinner',
   'stat',
   'switch',
+  'table',
   'tabs',
   'textarea',
   'toast',

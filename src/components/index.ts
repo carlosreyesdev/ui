@@ -1,3 +1,5 @@
+export { CrAccordion, CrAccordionItem } from './accordion/accordion.js';
+
 export { CrAlert } from './alert/alert.js';
 export type { AlertVariant } from './alert/alert.js';
 
@@ -22,6 +24,12 @@ export { CrDialog } from './dialog/dialog.js';
 export { CrDivider } from './divider/divider.js';
 export type { DividerOrientation } from './divider/divider.js';
 
+export { CrDrawer } from './drawer/drawer.js';
+export type { DrawerPlacement } from './drawer/drawer.js';
+
+export { CrDropdown, CrMenuItem } from './dropdown/dropdown.js';
+export type { DropdownAlign, MenuItemVariant } from './dropdown/dropdown.js';
+
 export { CrIconButton } from './icon-button/icon-button.js';
 
 export { CrInput } from './input/input.js';
@@ -34,6 +42,8 @@ export type { LinkUnderline, LinkVariant } from './link/link.js';
 
 export { CrLogo } from './logo/logo.js';
 export type { LogoSize, LogoTone, LogoVariant } from './logo/logo.js';
+
+export { CrPagination } from './pagination/pagination.js';
 
 export { CrProgress } from './progress/progress.js';
 
@@ -54,6 +64,9 @@ export type { StatTrend } from './stat/stat.js';
 
 export { CrSwitch } from './switch/switch.js';
 export type { SwitchSize } from './switch/switch.js';
+
+export { CrTable } from './table/table.js';
+export type { SortDirection, TableColumn } from './table/table.js';
 
 export { CrTab, CrTabPanel, CrTabs } from './tabs/tabs.js';
 

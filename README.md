@@ -237,6 +237,7 @@ cr-button::part(base) {
 
 | Entry Point | Custom Element(s) | Description |
 | :--- | :--- | :--- |
+| `carlosreyesdev-ui/accordion` | `<cr-accordion>`, `<cr-accordion-item>` | Collapsible accordion sections (single or multiple open) |
 | `carlosreyesdev-ui/alert` | `<cr-alert>` | Inline status banner (`info`, `success`, `warning`, `danger`, dismissible) |
 | `carlosreyesdev-ui/avatar` | `<cr-avatar>` | User avatar with automatic initials fallback and status dot |
 | `carlosreyesdev-ui/badge` | `<cr-badge>` | Compact status/metadata badge with optional indicator dot |
@@ -246,11 +247,14 @@ cr-button::part(base) {
 | `carlosreyesdev-ui/code-block` | `<cr-code-block>` | Editor-styled code block with zero-padded line numbers and copy button |
 | `carlosreyesdev-ui/dialog` | `<cr-dialog>` | Native `<dialog>` modal with backdrop click and `Escape` handling |
 | `carlosreyesdev-ui/divider` | `<cr-divider>` | Horizontal or vertical hairline separator with optional label |
+| `carlosreyesdev-ui/drawer` | `<cr-drawer>` | Slide-over viewport drawer (`right`, `left`, `bottom`) with `Escape` and backdrop dismissal |
+| `carlosreyesdev-ui/dropdown` | `<cr-dropdown>`, `<cr-menu-item>` | Accessible dropdown menu with keyboard navigation and danger items |
 | `carlosreyesdev-ui/icon-button` | `<cr-icon-button>` | Square icon-only button with required `label` (`aria-label`) |
 | `carlosreyesdev-ui/input` | `<cr-input>` | Text input with label, hint, error, clearable action, and password toggle |
 | `carlosreyesdev-ui/kbd` | `<cr-kbd>` | Monospace keyboard shortcut indicator |
 | `carlosreyesdev-ui/link` | `<cr-link>` | High-contrast link with safe external-link handling |
 | `carlosreyesdev-ui/logo` | `<cr-logo>` | Official CR brand mark and lockups (`horizontal`, `vertical`, `mark`, `safe-area`) |
+| `carlosreyesdev-ui/pagination` | `<cr-pagination>` | Numeric pagination with automatic ellipsis truncation and `aria-current="page"` |
 | `carlosreyesdev-ui/progress` | `<cr-progress>` | Determinate and indeterminate geometric progress bar |
 | `carlosreyesdev-ui/radio` | `<cr-radio-group>`, `<cr-radio>` | Accessible radio group with roving `tabindex` and arrow-key navigation |
 | `carlosreyesdev-ui/select` | `<cr-select>` | Accessible native-backed select control with label, hint, and error |
@@ -258,6 +262,7 @@ cr-button::part(base) {
 | `carlosreyesdev-ui/spinner` | `<cr-spinner>` | Accessible circular loading spinner |
 | `carlosreyesdev-ui/stat` | `<cr-stat>` | KPI / metric card with monospace value and trend delta |
 | `carlosreyesdev-ui/switch` | `<cr-switch>` | Accessible toggle implementing `role="switch"` |
+| `carlosreyesdev-ui/table` | `<cr-table>` | Minimal hairline data table with optional column sorting and density presets |
 | `carlosreyesdev-ui/tabs` | `<cr-tabs>`, `<cr-tab>`, `<cr-tab-panel>` | ARIA tabs with keyboard navigation (`ArrowLeft`, `ArrowRight`, `Home`, `End`) |
 | `carlosreyesdev-ui/textarea` | `<cr-textarea>` | Multi-line text input with live character counter and validation states |
 | `carlosreyesdev-ui/toast` | `<cr-toast>` | Ephemeral notification with auto-dismiss and `aria-live` semantics |
