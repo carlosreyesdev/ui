@@ -13,7 +13,7 @@ type Story = StoryObj;
 
 export const OfficialLockups: Story = {
   render: () => html`
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; max-width: 760px;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; max-width: 780px;">
       <div style="background: #0a0a0a; padding: 32px; display: grid; place-items: center; border: 1px solid #2b2b2b;">
         <cr-logo variant="horizontal" tone="brand" size="md"></cr-logo>
       </div>
@@ -24,10 +24,10 @@ export const OfficialLockups: Story = {
         <cr-logo variant="vertical" tone="positive" size="md"></cr-logo>
       </div>
       <div style="background: #0a0a0a; padding: 32px; display: grid; place-items: center; border: 1px solid #2b2b2b;">
-        <cr-logo variant="vertical" tone="negative" size="md"></cr-logo>
+        <cr-logo variant="mark" tone="brand" size="lg"></cr-logo>
       </div>
       <div style="background: #0a0a0a; padding: 32px; display: grid; place-items: center; border: 1px solid #2b2b2b;">
-        <cr-logo variant="mark" tone="brand" size="lg"></cr-logo>
+        <cr-logo variant="mark-outline" tone="brand" size="lg"></cr-logo>
       </div>
       <div style="background: #0a0a0a; padding: 16px; display: grid; place-items: center; border: 1px dashed #33dfbd;">
         <cr-logo variant="horizontal" tone="brand" size="sm" safe-area></cr-logo>

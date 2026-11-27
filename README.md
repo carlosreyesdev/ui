@@ -253,7 +253,7 @@ cr-button::part(base) {
 | `carlosreyesdev-ui/input` | `<cr-input>` | Text input with label, hint, error, clearable action, and password toggle |
 | `carlosreyesdev-ui/kbd` | `<cr-kbd>` | Monospace keyboard shortcut indicator |
 | `carlosreyesdev-ui/link` | `<cr-link>` | High-contrast link with safe external-link handling |
-| `carlosreyesdev-ui/logo` | `<cr-logo>` | Official CR brand mark and lockups (`horizontal`, `vertical`, `mark`, `safe-area`) |
+| `carlosreyesdev-ui/logo` | `<cr-logo>` | Official CR brand vectors (`horizontal`, `vertical`, `mark`, `mark-outline`, `safe-area`) |
 | `carlosreyesdev-ui/pagination` | `<cr-pagination>` | Numeric pagination with automatic ellipsis truncation and `aria-current="page"` |
 | `carlosreyesdev-ui/progress` | `<cr-progress>` | Determinate and indeterminate geometric progress bar |
 | `carlosreyesdev-ui/radio` | `<cr-radio-group>`, `<cr-radio>` | Accessible radio group with roving `tabindex` and arrow-key navigation |

@@ -9,7 +9,7 @@ export const logoStyles = css`
   .logo {
     display: inline-flex;
     align-items: center;
-    gap: 0.65em;
+    justify-content: center;
     font-family: var(--cr-font-sans, 'Roboto', sans-serif);
     font-weight: var(--cr-font-medium, 500);
     line-height: 1.05;
@@ -19,7 +19,7 @@ export const logoStyles = css`
 
   .logo--vertical {
     flex-direction: column;
-    gap: 0.4em;
+    gap: 0.45em;
     text-align: center;
   }
 
@@ -30,12 +30,12 @@ export const logoStyles = css`
   }
 
   .logo--md {
-    --_mark-h: 42px;
+    --_mark-h: 44px;
     font-size: 1.25rem;
   }
 
   .logo--lg {
-    --_mark-h: 60px;
+    --_mark-h: 64px;
     font-size: 1.75rem;
   }
 
@@ -61,20 +61,28 @@ export const logoStyles = css`
     color: currentColor;
   }
 
-  .mark {
+  .svg {
     display: block;
     height: var(--_mark-h);
     width: auto;
     flex-shrink: 0;
   }
 
-  .wordmark {
-    display: flex;
-    flex-direction: column;
-    text-align: left;
+  .svg--outline {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 4;
+    vector-effect: non-scaling-stroke;
   }
 
-  .wordmark--inline {
-    flex-direction: row;
+  .wordmark {
+    display: inline-flex;
+    align-items: flex-start;
+  }
+
+  .tm {
+    font-size: 0.45em;
+    line-height: 1;
+    margin-left: 0.15em;
   }
 `;
