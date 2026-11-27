@@ -1,0 +1,39 @@
+/*
+ * Escala de espaciado, geometría y movimiento — Carlos Reyes
+ * Estética geométrica y nítida inspirada en la retícula 5x6 del monograma CR.
+ */
+:root {
+  /* Espaciado (base 4px) */
+  --cr-space-0: 0;
+  --cr-space-1: 0.25rem;   /* 4px */
+  --cr-space-2: 0.5rem;    /* 8px */
+  --cr-space-3: 0.75rem;   /* 12px */
+  --cr-space-4: 1rem;      /* 16px */
+  --cr-space-5: 1.25rem;   /* 20px */
+  --cr-space-6: 1.5rem;    /* 24px */
+  --cr-space-8: 2rem;      /* 32px */
+  --cr-space-10: 2.5rem;   /* 40px */
+  --cr-space-12: 3rem;     /* 48px */
+
+  /* Radios geométricos */
+  --cr-radius-none: 0px;
+  --cr-radius-sm: 2px;
+  --cr-radius-md: 4px;
+  --cr-radius-lg: 8px;
+  --cr-radius-full: 9999px;
+
+  /* Bordes */
+  --cr-border-width: 1px;
+  --cr-border-width-strong: 2px;
+
+  /* Sombras */
+  --cr-shadow-sm: 0 1px 2px rgb(10 10 10 / 0.16);
+  --cr-shadow-md: 0 4px 12px rgb(10 10 10 / 0.24);
+  --cr-shadow-glow-mint: 0 0 0 1px rgb(51 223 189 / 0.35), 0 0 16px rgb(51 223 189 / 0.15);
+
+  /* Movimiento */
+  --cr-duration-fast: 120ms;
+  --cr-duration-normal: 180ms;
+  --cr-duration-slow: 280ms;
+  --cr-ease-default: cubic-bezier(0.2, 0, 0, 1);
+}

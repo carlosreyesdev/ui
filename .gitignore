@@ -1,0 +1,8 @@
+node_modules/
+dist/
+storybook-static/
+coverage/
+custom-elements.json
+manual-de-marca.pdf
+.DS_Store
+*.log
