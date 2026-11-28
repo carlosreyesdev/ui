@@ -31,7 +31,7 @@ export const tabStyles = css`
     border: none;
     border-bottom: 2px solid transparent;
     padding: var(--cr-space-2, 0.5rem) var(--cr-space-4, 1rem);
-    font-family: var(--cr-font-display, 'Roboto Mono', monospace);
+    font-family: var(--cr-font-sans, 'Roboto', sans-serif);
     font-size: var(--cr-text-sm, 0.875rem);
     font-weight: var(--cr-font-medium, 500);
     color: var(--cr-text-muted, #8c98a4);

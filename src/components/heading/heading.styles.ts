@@ -7,7 +7,7 @@ export const headingStyles = css`
 
   .heading {
     margin: 0;
-    font-family: var(--cr-font-display, 'Roboto Mono', monospace);
+    font-family: var(--cr-font-sans, 'Roboto', sans-serif);
     font-weight: var(--cr-font-bold, 700);
     line-height: var(--cr-leading-tight, 1.25);
     letter-spacing: var(--cr-tracking-tight, -0.02em);

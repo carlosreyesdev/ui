@@ -14,7 +14,7 @@ export const avatarStyles = css`
     background-color: var(--cr-surface-elevated, #2b2b2b);
     border: var(--cr-border-width, 1px) solid var(--cr-border-strong, #464d54);
     color: var(--cr-accent-text, #33dfbd);
-    font-family: var(--cr-font-display, 'Roboto Mono', monospace);
+    font-family: var(--cr-font-sans, 'Roboto', sans-serif);
     font-weight: var(--cr-font-bold, 700);
     user-select: none;
   }

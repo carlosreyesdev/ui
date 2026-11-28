@@ -25,11 +25,11 @@ export const tableStyles = css`
   th {
     padding: var(--cr-space-3, 0.75rem) var(--cr-space-4, 1rem);
     text-align: left;
-    font-family: var(--cr-font-display, 'Roboto Mono', monospace);
+    font-family: var(--cr-font-label, 'Roboto Mono', monospace);
+    text-transform: uppercase;
+    letter-spacing: var(--cr-tracking-wider, 0.08em);
     font-size: var(--cr-text-xs, 0.75rem);
     font-weight: var(--cr-font-medium, 500);
-    text-transform: uppercase;
-    letter-spacing: var(--cr-tracking-wide, 0.04em);
     color: var(--cr-text-muted, #8c98a4);
     border-bottom: var(--cr-border-width, 1px) solid var(--cr-border, #2b2b2b);
     white-space: nowrap;
@@ -93,7 +93,7 @@ export const tableStyles = css`
     text-align: center;
     padding: var(--cr-space-8, 2rem) var(--cr-space-4, 1rem);
     color: var(--cr-text-muted, #8c98a4);
-    font-family: var(--cr-font-mono, monospace);
+    font-family: var(--cr-font-sans, 'Roboto', sans-serif);
     font-size: var(--cr-text-xs, 0.75rem);
   }
 `;

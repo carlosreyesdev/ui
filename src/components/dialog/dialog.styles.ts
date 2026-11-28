@@ -39,7 +39,7 @@ export const dialogStyles = css`
 
   .heading {
     margin: 0;
-    font-family: var(--cr-font-display, 'Roboto Mono', monospace);
+    font-family: var(--cr-font-sans, 'Roboto', sans-serif);
     font-size: var(--cr-text-lg, 1.125rem);
     font-weight: var(--cr-font-bold, 700);
     color: var(--cr-text, #ffffff);

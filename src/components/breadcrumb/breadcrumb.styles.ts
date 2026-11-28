@@ -21,7 +21,7 @@ export const breadcrumbItemStyles = css`
     display: inline-flex;
     align-items: center;
     gap: var(--cr-space-2, 0.5rem);
-    font-family: var(--cr-font-display, 'Roboto Mono', monospace);
+    font-family: var(--cr-font-mono, 'Roboto Mono', monospace);
     font-size: var(--cr-text-xs, 0.75rem);
     line-height: var(--cr-leading-tight, 1.25);
   }

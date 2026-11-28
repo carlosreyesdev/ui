@@ -42,7 +42,7 @@ Tracking implemented and planned components, foundations, and styling primitives
 - [x] `<cr-accordion>` + `<cr-accordion-item>` — Single or multi-expand disclosure panels
 - [x] `<cr-tabs>` + `<cr-tab>` + `<cr-tab-panel>` — WAI-ARIA tabs with keyboard navigation
 - [x] `<cr-empty-state>` — Standardized empty state container (icon, title, description, CTA)
-- [x] `<cr-heading>` — Semantic `<h1>`–`<h6>` typography primitive (`Roboto Mono` display scale and tones)
+- [x] `<cr-heading>` — Semantic `<h1>`–`<h6>` typography primitive (`Roboto` type scale and tones)
 - [x] `<cr-text>` — Body/supporting copy typography primitive (`Roboto` / `Roboto Mono` scales and tones)
 
 ### Data Display & Code

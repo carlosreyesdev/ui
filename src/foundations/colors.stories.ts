@@ -53,7 +53,7 @@ const renderSwatchGrid = (swatches: Swatch[]) => html`
         >
           <div style="height: 88px; background: var(${s.token}); border-bottom: 1px solid var(--cr-border);"></div>
           <div style="padding: 12px;">
-            <div style="font-family: var(--cr-font-display); font-size: var(--cr-text-sm); font-weight: 500;">
+            <div style="font-family: var(--cr-font-sans); font-size: var(--cr-text-sm); font-weight: 500;">
               ${s.name}
             </div>
             <div style="font-family: var(--cr-font-mono); font-size: var(--cr-text-xs); color: var(--cr-accent-text); margin-top: 4px;">
@@ -73,7 +73,7 @@ export const BrandPalette: Story = {
   render: () => html`
     <div style="display: flex; flex-direction: column; gap: 32px; max-width: 960px;">
       <section>
-        <h2 style="font-family: var(--cr-font-display); font-size: var(--cr-text-xl); margin: 0 0 8px;">
+        <h2 style="font-family: var(--cr-font-sans); font-size: var(--cr-text-xl); margin: 0 0 8px;">
           // Primary Palette
         </h2>
         <p style="font-family: var(--cr-font-sans); color: var(--cr-text-muted); margin: 0 0 16px; font-size: var(--cr-text-sm);">
@@ -83,7 +83,7 @@ export const BrandPalette: Story = {
       </section>
 
       <section>
-        <h2 style="font-family: var(--cr-font-display); font-size: var(--cr-text-xl); margin: 0 0 8px;">
+        <h2 style="font-family: var(--cr-font-sans); font-size: var(--cr-text-xl); margin: 0 0 8px;">
           // Secondary Palette
         </h2>
         <p style="font-family: var(--cr-font-sans); color: var(--cr-text-muted); margin: 0 0 16px; font-size: var(--cr-text-sm);">
@@ -98,7 +98,7 @@ export const BrandPalette: Story = {
 export const SemanticThemeTokens: Story = {
   render: () => html`
     <div style="max-width: 960px;">
-      <h2 style="font-family: var(--cr-font-display); font-size: var(--cr-text-xl); margin: 0 0 8px;">
+      <h2 style="font-family: var(--cr-font-sans); font-size: var(--cr-text-xl); margin: 0 0 8px;">
         // Semantic Tokens (Active Theme)
       </h2>
       <p style="font-family: var(--cr-font-sans); color: var(--cr-text-muted); margin: 0 0 16px; font-size: var(--cr-text-sm);">

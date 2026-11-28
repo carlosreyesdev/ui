@@ -18,7 +18,7 @@ export const buttonStyles = css`
     justify-content: center;
     gap: var(--cr-space-2, 0.5rem);
     width: 100%;
-    font-family: var(--cr-font-display, 'Roboto Mono', monospace);
+    font-family: var(--cr-font-sans, 'Roboto', sans-serif);
     font-weight: var(--cr-font-medium, 500);
     line-height: var(--cr-leading-none, 1);
     letter-spacing: var(--cr-tracking-normal, 0em);

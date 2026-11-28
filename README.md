@@ -27,7 +27,7 @@ npm install carlosreyesdev-ui
 
 ### Brand Fonts
 
-The design system uses **Roboto Mono** (headings, highlights, controls, code) and **Roboto** (body copy) with system fallbacks. Include them via Google Fonts or `@fontsource`:
+The design system uses **Roboto** (prose, headings, actions) and **Roboto Mono** (code, numeric data, and uppercase labels such as badges, tags, and form labels) with system fallbacks. Include them via Google Fonts or `@fontsource`:
 
 ```html
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -261,7 +261,7 @@ cr-button::part(base) {
 | `carlosreyesdev-ui/dropdown` | `<cr-dropdown>`, `<cr-menu-item>` | Accessible dropdown menu with keyboard navigation and danger items |
 | `carlosreyesdev-ui/empty-state` | `<cr-empty-state>` | Standardized empty state container with `icon`, heading, description, and `actions` |
 | `carlosreyesdev-ui/file-upload` | `<cr-file-upload>` | Drag-and-drop file upload dropzone with file list and max-size validation |
-| `carlosreyesdev-ui/heading` | `<cr-heading>` | Semantic `<h1>`–`<h6>` heading primitive in the `Roboto Mono` display scale |
+| `carlosreyesdev-ui/heading` | `<cr-heading>` | Semantic `<h1>`–`<h6>` heading primitive in the `Roboto` type scale |
 | `carlosreyesdev-ui/icon-button` | `<cr-icon-button>` | Square icon-only button with required `label` (`aria-label`) |
 | `carlosreyesdev-ui/input` | `<cr-input>` | Text input with label, hint, error, clearable action, and password toggle |
 | `carlosreyesdev-ui/kbd` | `<cr-kbd>` | Monospace keyboard shortcut indicator |

@@ -24,7 +24,7 @@ const meta: Meta<PopoverArgs> = {
       <cr-popover placement=${args.placement} align=${args.align} ?open=${args.open}>
         <cr-button slot="trigger" variant="outline" size="sm">Filter options</cr-button>
         <div style="display: flex; flex-direction: column; gap: 8px;">
-          <strong style="font-family: var(--cr-font-display); font-size: 0.75rem;">
+          <strong style="font-family: var(--cr-font-label); text-transform: uppercase; letter-spacing: var(--cr-tracking-wider); font-size: 0.75rem;">
             Environment
           </strong>
           <p style="margin: 0; color: var(--cr-text-muted); font-size: 0.8125rem;">

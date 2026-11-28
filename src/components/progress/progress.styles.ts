@@ -11,12 +11,19 @@ export const progressStyles = css`
     justify-content: space-between;
     align-items: baseline;
     margin-bottom: var(--cr-space-1, 0.25rem);
-    font-family: var(--cr-font-display, 'Roboto Mono', monospace);
+    font-family: var(--cr-font-mono, 'Roboto Mono', monospace);
     font-size: var(--cr-text-xs, 0.75rem);
   }
 
   .label {
+    font-family: var(--cr-font-label, 'Roboto Mono', monospace);
+    text-transform: uppercase;
+    letter-spacing: var(--cr-tracking-wider, 0.08em);
     color: var(--cr-text-secondary, #dbe1e6);
+  }
+
+  .value {
+    font-variant-numeric: tabular-nums;
   }
 
   .value {

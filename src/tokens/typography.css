@@ -1,12 +1,13 @@
 /*
  * Official Brand Typography — Carlos Reyes
- * Headings and highlights: Roboto Mono
- * Body and supporting copy: Roboto
+ * Prose, headings and actions: Roboto (--cr-font-sans)
+ * Code, keys and numeric data: Roboto Mono (--cr-font-mono)
+ * Labels, badges and metadata: Roboto Mono, uppercase + wider tracking (--cr-font-label)
  */
 :root {
-  --cr-font-display: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  --cr-font-mono: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --cr-font-sans: 'Roboto', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --cr-font-mono: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --cr-font-label: var(--cr-font-mono);
 
   /* Type scale */
   --cr-text-xs: 0.75rem;     /* 12px */
@@ -34,4 +35,5 @@
   --cr-tracking-tight: -0.02em;
   --cr-tracking-normal: 0em;
   --cr-tracking-wide: 0.04em;
+  --cr-tracking-wider: 0.08em; /* uppercase labels */
 }

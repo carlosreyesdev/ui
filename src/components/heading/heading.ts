@@ -18,7 +18,7 @@ const DEFAULT_LEVEL_SIZE: Record<HeadingLevel, HeadingSize> = {
 };
 
 /**
- * Typography primitive for semantic `<h1>`–`<h6>` headings in the brand `Roboto Mono` display scale.
+ * Typography primitive for semantic `<h1>`–`<h6>` headings in the brand `Roboto` type scale.
  *
  * @tagname cr-heading
  * @slot - Heading text content.

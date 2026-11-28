@@ -79,11 +79,11 @@ export const commandStyles = css`
 
   .group-label {
     padding: var(--cr-space-2, 0.5rem) var(--cr-space-2, 0.5rem) var(--cr-space-1, 0.25rem);
-    font-family: var(--cr-font-display, 'Roboto Mono', monospace);
+    font-family: var(--cr-font-label, 'Roboto Mono', monospace);
+    text-transform: uppercase;
+    letter-spacing: var(--cr-tracking-wider, 0.08em);
     font-size: 0.6875rem;
     font-weight: var(--cr-font-medium, 500);
-    letter-spacing: var(--cr-tracking-wide, 0.04em);
-    text-transform: uppercase;
     color: var(--cr-text-muted, #8c98a4);
   }
 
@@ -140,7 +140,7 @@ export const commandStyles = css`
   .empty {
     padding: var(--cr-space-6, 1.5rem) var(--cr-space-4, 1rem);
     text-align: center;
-    font-family: var(--cr-font-mono, 'Roboto Mono', monospace);
+    font-family: var(--cr-font-sans, 'Roboto', sans-serif);
     font-size: var(--cr-text-xs, 0.75rem);
     color: var(--cr-text-muted, #8c98a4);
   }

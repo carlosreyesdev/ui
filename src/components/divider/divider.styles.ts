@@ -20,7 +20,9 @@ export const dividerStyles = css`
     gap: var(--cr-space-3, 0.75rem);
     width: 100%;
     color: var(--cr-text-muted, #8c98a4);
-    font-family: var(--cr-font-display, 'Roboto Mono', monospace);
+    font-family: var(--cr-font-label, 'Roboto Mono', monospace);
+    text-transform: uppercase;
+    letter-spacing: var(--cr-tracking-wider, 0.08em);
     font-size: var(--cr-text-xs, 0.75rem);
   }
 

@@ -31,7 +31,7 @@ export const accordionItemStyles = css`
     background: transparent;
     border: none;
     color: var(--cr-text, #ffffff);
-    font-family: var(--cr-font-display, 'Roboto Mono', monospace);
+    font-family: var(--cr-font-sans, 'Roboto', sans-serif);
     font-size: var(--cr-text-sm, 0.875rem);
     font-weight: var(--cr-font-medium, 500);
     text-align: left;

@@ -48,7 +48,7 @@ export const fileUploadStyles = css`
   }
 
   .label {
-    font-family: var(--cr-font-display, 'Roboto Mono', monospace);
+    font-family: var(--cr-font-sans, 'Roboto', sans-serif);
     font-size: var(--cr-text-sm, 0.875rem);
     font-weight: var(--cr-font-medium, 500);
     color: var(--cr-text, #ffffff);
@@ -65,7 +65,7 @@ export const fileUploadStyles = css`
   }
 
   .error {
-    font-family: var(--cr-font-mono, 'Roboto Mono', monospace);
+    font-family: var(--cr-font-sans, 'Roboto', sans-serif);
     font-size: var(--cr-text-xs, 0.75rem);
     color: var(--cr-danger, #f05252);
   }

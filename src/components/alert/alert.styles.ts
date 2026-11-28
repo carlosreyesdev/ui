@@ -39,7 +39,7 @@ export const alertStyles = css`
   }
 
   .prefix {
-    font-family: var(--cr-font-display, 'Roboto Mono', monospace);
+    font-family: var(--cr-font-mono, 'Roboto Mono', monospace);
     font-weight: var(--cr-font-bold, 700);
     font-size: var(--cr-text-xs, 0.75rem);
     line-height: 1.7;
@@ -68,7 +68,7 @@ export const alertStyles = css`
   }
 
   .title {
-    font-family: var(--cr-font-display, 'Roboto Mono', monospace);
+    font-family: var(--cr-font-sans, 'Roboto', sans-serif);
     font-weight: var(--cr-font-bold, 700);
     font-size: var(--cr-text-sm, 0.875rem);
     margin: 0 0 var(--cr-space-1, 0.25rem);

@@ -10,14 +10,13 @@ export const tagStyles = css`
     display: inline-flex;
     align-items: center;
     gap: var(--cr-space-1, 0.25rem);
-    font-family: var(--cr-font-display, 'Roboto Mono', monospace);
+    font-family: var(--cr-font-mono, 'Roboto Mono', monospace);
     font-weight: var(--cr-font-medium, 500);
     line-height: 1;
     white-space: nowrap;
     border-style: solid;
     border-width: var(--cr-border-width, 1px);
     border-radius: var(--cr-radius-sm, 2px);
-    letter-spacing: var(--cr-tracking-wide, 0.04em);
     transition:
       background-color var(--cr-duration-fast, 120ms) var(--cr-ease-default, ease),
       border-color var(--cr-duration-fast, 120ms) var(--cr-ease-default, ease),

@@ -35,7 +35,7 @@ export const segmentedControlStyles = css`
     border-radius: var(--cr-radius-sm, 2px);
     background-color: transparent;
     color: var(--cr-text-muted, #8c98a4);
-    font-family: var(--cr-font-display, 'Roboto Mono', monospace);
+    font-family: var(--cr-font-sans, 'Roboto', sans-serif);
     font-weight: var(--cr-font-medium, 500);
     line-height: 1;
     white-space: nowrap;

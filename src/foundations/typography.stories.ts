@@ -24,13 +24,13 @@ export const FontFamilies: Story = {
   render: () => html`
     <div style="display: flex; flex-direction: column; gap: 24px; max-width: 820px;">
       <div style="padding: 24px; border: 1px solid var(--cr-border); border-radius: var(--cr-radius-sm); background: var(--cr-surface);">
-        <div style="font-family: var(--cr-font-mono); font-size: var(--cr-text-xs); color: var(--cr-accent-text); margin-bottom: 8px;">
-          --cr-font-display / --cr-font-mono · HEADINGS & HIGHLIGHTS
+        <div style="font-family: var(--cr-font-label); text-transform: uppercase; letter-spacing: var(--cr-tracking-wider); font-size: var(--cr-text-xs); color: var(--cr-accent-text); margin-bottom: 8px;">
+          --cr-font-sans · Prose, headings & actions
         </div>
-        <div style="font-family: var(--cr-font-display); font-size: var(--cr-text-3xl); font-weight: 700; margin-bottom: 12px;">
-          Roboto Mono
+        <div style="font-family: var(--cr-font-sans); font-size: var(--cr-text-3xl); font-weight: 700; margin-bottom: 12px;">
+          Roboto
         </div>
-        <div style="font-family: var(--cr-font-display); font-size: var(--cr-text-sm); color: var(--cr-text-secondary); line-height: 1.7;">
+        <div style="font-family: var(--cr-font-sans); font-size: var(--cr-text-sm); color: var(--cr-text-secondary); line-height: 1.7;">
           0123456789<br />
           abcdefghijklmnopqrstuvwxyz<br />
           ABCDEFGHIJKLMNOPQRSTUVWXYZ
@@ -38,13 +38,27 @@ export const FontFamilies: Story = {
       </div>
 
       <div style="padding: 24px; border: 1px solid var(--cr-border); border-radius: var(--cr-radius-sm); background: var(--cr-surface);">
-        <div style="font-family: var(--cr-font-mono); font-size: var(--cr-text-xs); color: var(--cr-accent-text); margin-bottom: 8px;">
-          --cr-font-sans · BODY & SUPPORTING COPY
+        <div style="font-family: var(--cr-font-label); text-transform: uppercase; letter-spacing: var(--cr-tracking-wider); font-size: var(--cr-text-xs); color: var(--cr-accent-text); margin-bottom: 8px;">
+          --cr-font-mono · Code, keys & numeric data
         </div>
-        <div style="font-family: var(--cr-font-sans); font-size: var(--cr-text-3xl); font-weight: 500; margin-bottom: 12px;">
-          Roboto
+        <div style="font-family: var(--cr-font-mono); font-size: var(--cr-text-3xl); font-weight: 500; margin-bottom: 12px;">
+          Roboto Mono
         </div>
-        <div style="font-family: var(--cr-font-sans); font-size: var(--cr-text-sm); color: var(--cr-text-secondary); line-height: 1.7;">
+        <div style="font-family: var(--cr-font-mono); font-size: var(--cr-text-sm); color: var(--cr-text-secondary); line-height: 1.7;">
+          0123456789<br />
+          abcdefghijklmnopqrstuvwxyz<br />
+          ABCDEFGHIJKLMNOPQRSTUVWXYZ
+        </div>
+      </div>
+
+      <div style="padding: 24px; border: 1px solid var(--cr-border); border-radius: var(--cr-radius-sm); background: var(--cr-surface);">
+        <div style="font-family: var(--cr-font-label); text-transform: uppercase; letter-spacing: var(--cr-tracking-wider); font-size: var(--cr-text-xs); color: var(--cr-accent-text); margin-bottom: 8px;">
+          --cr-font-label · Labels, badges & metadata
+        </div>
+        <div style="font-family: var(--cr-font-label); font-size: var(--cr-text-3xl); font-weight: 500; margin-bottom: 12px; text-transform: uppercase; letter-spacing: var(--cr-tracking-wider);">
+          Label
+        </div>
+        <div style="font-family: var(--cr-font-label); font-size: var(--cr-text-sm); color: var(--cr-text-secondary); line-height: 1.7; text-transform: uppercase; letter-spacing: var(--cr-tracking-wider);">
           0123456789<br />
           abcdefghijklmnopqrstuvwxyz<br />
           ABCDEFGHIJKLMNOPQRSTUVWXYZ
@@ -68,7 +82,7 @@ export const TypeScale: Story = {
                 ${item.size}
               </div>
             </div>
-            <div style="font-family: var(--cr-font-display); font-size: var(${item.token}); line-height: var(--cr-leading-tight);">
+            <div style="font-family: var(--cr-font-sans); font-size: var(${item.token}); line-height: var(--cr-leading-tight);">
               ${item.sample}
             </div>
           </div>

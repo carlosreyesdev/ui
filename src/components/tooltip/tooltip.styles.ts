@@ -20,7 +20,7 @@ export const tooltipStyles = css`
     border: var(--cr-border-width, 1px) solid var(--cr-border-strong, #464d54);
     border-radius: var(--cr-radius-sm, 2px);
     color: var(--cr-text, #ffffff);
-    font-family: var(--cr-font-display, 'Roboto Mono', monospace);
+    font-family: var(--cr-font-sans, 'Roboto', sans-serif);
     font-size: var(--cr-text-xs, 0.75rem);
     line-height: var(--cr-leading-tight, 1.25);
     white-space: nowrap;
