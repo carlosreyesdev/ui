@@ -27,7 +27,7 @@ npm install carlosreyesdev-ui
 
 ### Brand Fonts
 
-The design system uses **Roboto** (prose, headings, actions) and **Roboto Mono** (code, numeric data, and uppercase labels such as badges, tags, and form labels) with system fallbacks. Include them via Google Fonts or `@fontsource`:
+The design system follows the official Carlos Reyes brand guidelines: **Roboto Mono** for headings, code, numeric data, and compact metadata, paired with **Roboto** for body prose and interface actions (with system fallbacks). Include them via Google Fonts or `@fontsource`:
 
 ```html
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -227,11 +227,12 @@ Because CSS Custom Properties pierce the Shadow DOM, you can override tokens glo
 
 ```css
 :root {
-  --cr-radius-sm: 4px;
+  --cr-radius-control: var(--cr-radius-sm);
+  --cr-radius-overlay: var(--cr-radius-md);
 }
 
 cr-button::part(base) {
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 ```
 

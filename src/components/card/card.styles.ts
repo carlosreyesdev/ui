@@ -10,12 +10,11 @@ export const cardStyles = css`
     flex-direction: column;
     border-style: solid;
     border-width: var(--cr-border-width, 1px);
-    border-radius: var(--cr-radius-sm, 2px);
+    border-radius: var(--cr-radius-control, 0px);
     overflow: hidden;
     transition:
       border-color var(--cr-duration-fast, 120ms) var(--cr-ease-default, ease),
-      box-shadow var(--cr-duration-fast, 120ms) var(--cr-ease-default, ease),
-      transform var(--cr-duration-fast, 120ms) var(--cr-ease-default, ease);
+      box-shadow var(--cr-duration-fast, 120ms) var(--cr-ease-default, ease);
   }
 
   /* Variants */
@@ -35,14 +34,14 @@ export const cardStyles = css`
     box-shadow: var(--cr-shadow-md);
   }
 
-  /* Interactive hover accent */
+  /* Interactive hover accent (crisp geometric top rule — no fuzzy glow) */
   .card--interactive {
     cursor: pointer;
   }
 
   .card--interactive:hover {
     border-color: var(--cr-accent-text, #33dfbd);
-    box-shadow: var(--cr-shadow-glow-mint);
+    box-shadow: inset 0 2px 0 0 var(--cr-accent, #33dfbd);
   }
 
   /* Padding presets */

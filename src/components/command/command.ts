@@ -45,7 +45,7 @@ export class CrCommand extends LitElement {
 
   /** Message shown when no commands match the query. */
   @property({ type: String, attribute: 'empty-text' })
-  emptyText = 'No matching commands.';
+  emptyText = 'No results for this search. Try another term.';
 
   /** List of commands to filter and display. */
   @property({ attribute: false })

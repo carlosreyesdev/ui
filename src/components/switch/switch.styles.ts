@@ -28,7 +28,7 @@ export const switchStyles = css`
     align-items: center;
     padding: 2px;
     border: var(--cr-border-width, 1px) solid var(--cr-border-strong, #464d54);
-    border-radius: var(--cr-radius-full, 9999px);
+    border-radius: var(--cr-radius-control, 0px);
     background-color: var(--cr-surface-elevated, #2b2b2b);
     cursor: inherit;
     transition:
@@ -52,7 +52,7 @@ export const switchStyles = css`
   }
 
   .thumb {
-    border-radius: 50%;
+    border-radius: var(--cr-radius-control, 0px);
     background-color: var(--cr-text, #ffffff);
     transition:
       transform var(--cr-duration-fast, 120ms) var(--cr-ease-default, ease),

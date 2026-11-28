@@ -16,7 +16,7 @@ export const tagStyles = css`
     white-space: nowrap;
     border-style: solid;
     border-width: var(--cr-border-width, 1px);
-    border-radius: var(--cr-radius-sm, 2px);
+    border-radius: var(--cr-radius-control, 0px);
     transition:
       background-color var(--cr-duration-fast, 120ms) var(--cr-ease-default, ease),
       border-color var(--cr-duration-fast, 120ms) var(--cr-ease-default, ease),
@@ -62,13 +62,13 @@ export const tagStyles = css`
   }
 
   .tag--warning {
-    background-color: rgb(245 185 66 / 0.14);
-    border-color: var(--cr-status-warning, #f5b942);
-    color: var(--cr-status-warning, #f5b942);
+    background-color: var(--cr-warning-surface, rgb(245 185 66 / 0.14));
+    border-color: var(--cr-warning, #f5b942);
+    color: var(--cr-warning-text, #f5b942);
   }
 
   .tag--danger {
-    background-color: rgb(240 82 82 / 0.14);
+    background-color: var(--cr-danger-surface, rgb(240 82 82 / 0.14));
     border-color: var(--cr-danger, #f05252);
     color: var(--cr-danger, #f05252);
   }
@@ -105,7 +105,7 @@ export const tagStyles = css`
     margin-left: var(--cr-space-1, 0.25rem);
     margin-right: calc(var(--cr-space-1, 0.25rem) * -0.5);
     border: none;
-    border-radius: var(--cr-radius-sm, 2px);
+    border-radius: var(--cr-radius-control, 0px);
     background: transparent;
     color: currentColor;
     font-size: 0.875rem;

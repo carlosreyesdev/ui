@@ -17,7 +17,7 @@ export const segmentedControlStyles = css`
     gap: 2px;
     background-color: var(--cr-surface, #121212);
     border: var(--cr-border-width, 1px) solid var(--cr-border-strong, #464d54);
-    border-radius: var(--cr-radius-sm, 2px);
+    border-radius: var(--cr-radius-control, 0px);
   }
 
   .group--full {
@@ -32,7 +32,7 @@ export const segmentedControlStyles = css`
     align-items: center;
     justify-content: center;
     border: none;
-    border-radius: var(--cr-radius-sm, 2px);
+    border-radius: var(--cr-radius-control, 0px);
     background-color: transparent;
     color: var(--cr-text-muted, #8c98a4);
     font-family: var(--cr-font-sans, 'Roboto', sans-serif);

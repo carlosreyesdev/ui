@@ -4,7 +4,7 @@ import { resetStyles } from '../../styles/shared.js';
 import { headingStyles } from './heading.styles.js';
 
 export type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6;
-export type HeadingSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl';
+export type HeadingSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl' | '5xl';
 export type HeadingTone = 'default' | 'secondary' | 'muted' | 'accent' | 'violet';
 export type HeadingAlign = 'start' | 'center' | 'end';
 
@@ -18,7 +18,7 @@ const DEFAULT_LEVEL_SIZE: Record<HeadingLevel, HeadingSize> = {
 };
 
 /**
- * Typography primitive for semantic `<h1>`–`<h6>` headings in the brand `Roboto` type scale.
+ * Typography primitive for semantic `<h1>`–`<h6>` headings in the brand `Roboto Mono` display scale.
  *
  * @tagname cr-heading
  * @slot - Heading text content.

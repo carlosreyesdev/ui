@@ -13,7 +13,7 @@ export const linkStyles = css`
     font-weight: var(--cr-font-medium, 500);
     text-underline-offset: 0.22em;
     text-decoration-thickness: 1px;
-    border-radius: var(--cr-radius-sm, 2px);
+    border-radius: var(--cr-radius-control, 0px);
     transition: color var(--cr-duration-fast, 120ms) var(--cr-ease-default, ease);
   }
 
@@ -58,7 +58,7 @@ export const linkStyles = css`
   }
 
   .external-icon {
-    font-family: var(--cr-font-mono, monospace);
+    font-family: var(--cr-font-mono, 'Roboto Mono', monospace);
     font-size: 0.85em;
     line-height: 1;
   }

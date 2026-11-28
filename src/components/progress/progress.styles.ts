@@ -17,16 +17,13 @@ export const progressStyles = css`
 
   .label {
     font-family: var(--cr-font-label, 'Roboto Mono', monospace);
-    text-transform: uppercase;
-    letter-spacing: var(--cr-tracking-wider, 0.08em);
+    letter-spacing: var(--cr-tracking-normal, 0em);
+    font-weight: var(--cr-font-medium, 500);
     color: var(--cr-text-secondary, #dbe1e6);
   }
 
   .value {
     font-variant-numeric: tabular-nums;
-  }
-
-  .value {
     color: var(--cr-accent-text, #33dfbd);
   }
 
@@ -35,7 +32,7 @@ export const progressStyles = css`
     width: 100%;
     height: 6px;
     background-color: var(--cr-surface-elevated, #2b2b2b);
-    border-radius: var(--cr-radius-none, 0px);
+    border-radius: var(--cr-radius-control, 0px);
     overflow: hidden;
   }
 

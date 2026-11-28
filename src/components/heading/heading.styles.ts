@@ -7,10 +7,11 @@ export const headingStyles = css`
 
   .heading {
     margin: 0;
-    font-family: var(--cr-font-sans, 'Roboto', sans-serif);
+    font-family: var(--cr-font-display, 'Roboto Mono', monospace);
     font-weight: var(--cr-font-bold, 700);
     line-height: var(--cr-leading-tight, 1.25);
-    letter-spacing: var(--cr-tracking-tight, -0.02em);
+    letter-spacing: var(--cr-tracking-normal, 0em);
+    text-wrap: balance;
   }
 
   /* Sizes */
@@ -28,22 +29,35 @@ export const headingStyles = css`
 
   .heading--lg {
     font-size: var(--cr-text-lg, 1.125rem);
+    letter-spacing: -0.01em;
   }
 
   .heading--xl {
     font-size: var(--cr-text-xl, 1.25rem);
+    letter-spacing: -0.01em;
   }
 
   .heading--2xl {
     font-size: var(--cr-text-2xl, 1.5rem);
+    letter-spacing: -0.015em;
   }
 
   .heading--3xl {
     font-size: var(--cr-text-3xl, 1.875rem);
+    line-height: var(--cr-leading-snug, 1.15);
+    letter-spacing: var(--cr-tracking-tight, -0.02em);
   }
 
   .heading--4xl {
     font-size: var(--cr-text-4xl, 2.25rem);
+    line-height: var(--cr-leading-snug, 1.15);
+    letter-spacing: var(--cr-tracking-tight, -0.02em);
+  }
+
+  .heading--5xl {
+    font-size: var(--cr-text-5xl, 3rem);
+    line-height: var(--cr-leading-snug, 1.15);
+    letter-spacing: var(--cr-tracking-tight, -0.02em);
   }
 
   /* Tones */

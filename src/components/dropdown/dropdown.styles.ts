@@ -10,12 +10,12 @@ export const dropdownStyles = css`
     position: absolute;
     top: calc(100% + 4px);
     left: 0;
-    z-index: 1000;
+    z-index: var(--cr-z-dropdown, 100);
     min-width: 180px;
     padding: var(--cr-space-1, 0.25rem) 0;
     background-color: var(--cr-surface, #121212);
     border: var(--cr-border-width, 1px) solid var(--cr-border-strong, #464d54);
-    border-radius: var(--cr-radius-sm, 2px);
+    border-radius: var(--cr-radius-overlay, 0px);
     box-shadow: var(--cr-shadow-md);
   }
 
@@ -62,7 +62,7 @@ export const menuItemStyles = css`
 
   .item--danger:hover:not(:disabled),
   .item--danger:focus-visible:not(:disabled) {
-    background-color: rgb(240 82 82 / 0.12);
+    background-color: var(--cr-danger-surface, rgb(240 82 82 / 0.14));
     color: var(--cr-danger, #f05252);
   }
 

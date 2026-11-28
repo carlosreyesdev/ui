@@ -31,6 +31,7 @@ const semanticTokens = [
   { name: 'Background', token: '--cr-bg' },
   { name: 'Surface', token: '--cr-surface' },
   { name: 'Surface Elevated', token: '--cr-surface-elevated' },
+  { name: 'Surface Stripe', token: '--cr-surface-stripe' },
   { name: 'Border', token: '--cr-border' },
   { name: 'Border Strong', token: '--cr-border-strong' },
   { name: 'Text Primary', token: '--cr-text' },
@@ -38,8 +39,13 @@ const semanticTokens = [
   { name: 'Text Muted', token: '--cr-text-muted' },
   { name: 'Accent', token: '--cr-accent' },
   { name: 'Accent Text', token: '--cr-accent-text' },
+  { name: 'Accent Surface', token: '--cr-accent-surface' },
   { name: 'Secondary', token: '--cr-secondary' },
+  { name: 'Warning', token: '--cr-warning' },
+  { name: 'Warning Text', token: '--cr-warning-text' },
+  { name: 'Warning Surface', token: '--cr-warning-surface' },
   { name: 'Danger', token: '--cr-danger' },
+  { name: 'Danger Surface', token: '--cr-danger-surface' },
 ];
 
 const renderSwatchGrid = (swatches: Swatch[]) => html`
@@ -49,18 +55,18 @@ const renderSwatchGrid = (swatches: Swatch[]) => html`
     ${swatches.map(
       (s) => html`
         <div
-          style="border: 1px solid var(--cr-border); border-radius: var(--cr-radius-sm); overflow: hidden; background: var(--cr-surface);"
+          style="border: 1px solid var(--cr-border); border-radius: var(--cr-radius-control); overflow: hidden; background: var(--cr-surface);"
         >
           <div style="height: 88px; background: var(${s.token}); border-bottom: 1px solid var(--cr-border);"></div>
           <div style="padding: 12px;">
-            <div style="font-family: var(--cr-font-sans); font-size: var(--cr-text-sm); font-weight: 500;">
+            <div style="font-family: var(--cr-font-display); font-size: var(--cr-text-sm); font-weight: 700;">
               ${s.name}
             </div>
             <div style="font-family: var(--cr-font-mono); font-size: var(--cr-text-xs); color: var(--cr-accent-text); margin-top: 4px;">
               ${s.token}
             </div>
             <div style="font-family: var(--cr-font-mono); font-size: var(--cr-text-xs); color: var(--cr-text-muted); margin-top: 2px;">
-              ${s.hex}${s.note ? ` · ${s.note}` : ''}
+              ${s.hex}${s.note ? ` (${s.note})` : ''}
             </div>
           </div>
         </div>
@@ -73,20 +79,20 @@ export const BrandPalette: Story = {
   render: () => html`
     <div style="display: flex; flex-direction: column; gap: 32px; max-width: 960px;">
       <section>
-        <h2 style="font-family: var(--cr-font-sans); font-size: var(--cr-text-xl); margin: 0 0 8px;">
+        <h2 style="font-family: var(--cr-font-display); font-size: var(--cr-text-xl); margin: 0 0 8px;">
           // Primary Palette
         </h2>
-        <p style="font-family: var(--cr-font-sans); color: var(--cr-text-muted); margin: 0 0 16px; font-size: var(--cr-text-sm);">
+        <p style="font-family: var(--cr-font-sans); color: var(--cr-text-muted); margin: 0 0 16px; font-size: var(--cr-text-sm); max-width: var(--cr-measure-base);">
           Core brand colors. Mint (#33DFBD) paired with Black (#0A0A0A) achieves a 12.6:1 AAA contrast ratio.
         </p>
         ${renderSwatchGrid(brandPrimary)}
       </section>
 
       <section>
-        <h2 style="font-family: var(--cr-font-sans); font-size: var(--cr-text-xl); margin: 0 0 8px;">
+        <h2 style="font-family: var(--cr-font-display); font-size: var(--cr-text-xl); margin: 0 0 8px;">
           // Secondary Palette
         </h2>
-        <p style="font-family: var(--cr-font-sans); color: var(--cr-text-muted); margin: 0 0 16px; font-size: var(--cr-text-sm);">
+        <p style="font-family: var(--cr-font-sans); color: var(--cr-text-muted); margin: 0 0 16px; font-size: var(--cr-text-sm); max-width: var(--cr-measure-base);">
           Supporting colors for details, elevated surfaces, and secondary copy — never dominant.
         </p>
         ${renderSwatchGrid(brandSecondary)}
@@ -98,22 +104,22 @@ export const BrandPalette: Story = {
 export const SemanticThemeTokens: Story = {
   render: () => html`
     <div style="max-width: 960px;">
-      <h2 style="font-family: var(--cr-font-sans); font-size: var(--cr-text-xl); margin: 0 0 8px;">
+      <h2 style="font-family: var(--cr-font-display); font-size: var(--cr-text-xl); margin: 0 0 8px;">
         // Semantic Tokens (Active Theme)
       </h2>
-      <p style="font-family: var(--cr-font-sans); color: var(--cr-text-muted); margin: 0 0 16px; font-size: var(--cr-text-sm);">
-        Toggle the theme switcher in the toolbar to preview dark and light mappings.
+      <p style="font-family: var(--cr-font-sans); color: var(--cr-text-muted); margin: 0 0 16px; font-size: var(--cr-text-sm); max-width: var(--cr-measure-base);">
+        Toggle the theme switcher in the toolbar to verify dark and light contrast pairs.
       </p>
       <div
-        style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px;"
+        style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px;"
       >
         ${semanticTokens.map(
           (t) => html`
             <div
-              style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--cr-border); border-radius: var(--cr-radius-sm); background: var(--cr-surface);"
+              style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--cr-border); border-radius: var(--cr-radius-control); background: var(--cr-surface);"
             >
               <span
-                style="width: 32px; height: 32px; flex-shrink: 0; border-radius: var(--cr-radius-sm); background: var(${t.token}); border: 1px solid var(--cr-border-strong);"
+                style="width: 32px; height: 32px; flex-shrink: 0; border-radius: var(--cr-radius-control); background: var(${t.token}); border: 1px solid var(--cr-border-strong);"
               ></span>
               <div style="min-width: 0;">
                 <div style="font-family: var(--cr-font-sans); font-size: var(--cr-text-sm); font-weight: 500;">

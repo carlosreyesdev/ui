@@ -11,14 +11,13 @@ export const badgeStyles = css`
     align-items: center;
     gap: var(--cr-space-1, 0.25rem);
     font-family: var(--cr-font-label, 'Roboto Mono', monospace);
-    text-transform: uppercase;
-    letter-spacing: var(--cr-tracking-wider, 0.08em);
+    letter-spacing: var(--cr-tracking-wide, 0.04em);
     font-weight: var(--cr-font-medium, 500);
     line-height: 1;
     white-space: nowrap;
     border-style: solid;
     border-width: var(--cr-border-width, 1px);
-    border-radius: var(--cr-radius-sm, 2px);
+    border-radius: var(--cr-radius-control, 0px);
   }
 
   /* Sizes */
@@ -60,9 +59,9 @@ export const badgeStyles = css`
   }
 
   .badge--warning {
-    background-color: rgb(245 185 66 / 0.14);
-    border-color: var(--cr-status-warning, #f5b942);
-    color: var(--cr-status-warning, #f5b942);
+    background-color: var(--cr-warning-surface, rgb(245 185 66 / 0.14));
+    border-color: var(--cr-warning, #f5b942);
+    color: var(--cr-warning-text, #f5b942);
   }
 
   .badge--danger {

@@ -41,7 +41,7 @@ export const checkboxStyles = css`
     height: 1.125rem;
     flex-shrink: 0;
     border: var(--cr-border-width, 1px) solid var(--cr-border-strong, #464d54);
-    border-radius: var(--cr-radius-sm, 2px);
+    border-radius: var(--cr-radius-control, 0px);
     background-color: var(--cr-surface, #121212);
     color: var(--cr-on-accent, #0a0a0a);
     transition:

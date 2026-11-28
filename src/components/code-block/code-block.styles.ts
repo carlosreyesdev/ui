@@ -8,7 +8,7 @@ export const codeBlockStyles = css`
 
   .frame {
     border: var(--cr-border-width, 1px) solid var(--cr-border, #2b2b2b);
-    border-radius: var(--cr-radius-sm, 2px);
+    border-radius: var(--cr-radius-control, 0px);
     background-color: var(--cr-brand-black, #0a0a0a);
     color: var(--cr-brand-ice, #dbe1e6);
     overflow: hidden;
@@ -21,14 +21,14 @@ export const codeBlockStyles = css`
     gap: var(--cr-space-3, 0.75rem);
     padding: var(--cr-space-2, 0.5rem) var(--cr-space-4, 1rem);
     border-bottom: var(--cr-border-width, 1px) solid var(--cr-brand-charcoal, #2b2b2b);
-    background-color: #121212;
+    background-color: var(--cr-neutral-900, #121212);
   }
 
   .meta {
     display: inline-flex;
     align-items: center;
     gap: var(--cr-space-2, 0.5rem);
-    font-family: var(--cr-font-mono, monospace);
+    font-family: var(--cr-font-mono, 'Roboto Mono', monospace);
     font-size: var(--cr-text-xs, 0.75rem);
     color: var(--cr-neutral-400, #8c98a4);
   }
@@ -41,9 +41,9 @@ export const codeBlockStyles = css`
     appearance: none;
     background: transparent;
     border: var(--cr-border-width, 1px) solid var(--cr-brand-charcoal, #2b2b2b);
-    border-radius: var(--cr-radius-sm, 2px);
+    border-radius: var(--cr-radius-control, 0px);
     color: var(--cr-brand-ice, #dbe1e6);
-    font-family: var(--cr-font-mono, monospace);
+    font-family: var(--cr-font-mono, 'Roboto Mono', monospace);
     font-size: var(--cr-text-xs, 0.75rem);
     padding: 0.2rem 0.55rem;
     cursor: pointer;

@@ -21,8 +21,7 @@ export const sliderStyles = css`
 
   .label {
     font-family: var(--cr-font-label, 'Roboto Mono', monospace);
-    text-transform: uppercase;
-    letter-spacing: var(--cr-tracking-wider, 0.08em);
+    letter-spacing: var(--cr-tracking-normal, 0em);
     font-size: var(--cr-text-xs, 0.75rem);
     font-weight: var(--cr-font-medium, 500);
     color: var(--cr-text-secondary, #dbe1e6);
@@ -49,7 +48,7 @@ export const sliderStyles = css`
     width: 100%;
     height: 4px;
     margin: 0;
-    border-radius: var(--cr-radius-sm, 2px);
+    border-radius: var(--cr-radius-control, 0px);
     background: linear-gradient(
       to right,
       var(--cr-accent, #33dfbd) 0%,
@@ -70,7 +69,7 @@ export const sliderStyles = css`
     -webkit-appearance: none;
     width: 16px;
     height: 16px;
-    border-radius: var(--cr-radius-sm, 2px);
+    border-radius: var(--cr-radius-control, 0px);
     background-color: var(--cr-accent, #33dfbd);
     border: 2px solid var(--cr-bg, #0a0a0a);
     box-shadow: 0 0 0 1px var(--cr-accent, #33dfbd);
@@ -84,7 +83,7 @@ export const sliderStyles = css`
   input[type='range']::-moz-range-thumb {
     width: 16px;
     height: 16px;
-    border-radius: var(--cr-radius-sm, 2px);
+    border-radius: var(--cr-radius-control, 0px);
     background-color: var(--cr-accent, #33dfbd);
     border: 2px solid var(--cr-bg, #0a0a0a);
     box-shadow: 0 0 0 1px var(--cr-accent, #33dfbd);

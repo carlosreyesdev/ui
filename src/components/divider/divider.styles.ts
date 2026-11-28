@@ -21,8 +21,7 @@ export const dividerStyles = css`
     width: 100%;
     color: var(--cr-text-muted, #8c98a4);
     font-family: var(--cr-font-label, 'Roboto Mono', monospace);
-    text-transform: uppercase;
-    letter-spacing: var(--cr-tracking-wider, 0.08em);
+    letter-spacing: var(--cr-tracking-wide, 0.04em);
     font-size: var(--cr-text-xs, 0.75rem);
   }
 

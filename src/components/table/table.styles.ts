@@ -10,7 +10,7 @@ export const tableStyles = css`
     width: 100%;
     overflow-x: auto;
     border: var(--cr-border-width, 1px) solid var(--cr-border, #2b2b2b);
-    border-radius: var(--cr-radius-sm, 2px);
+    border-radius: var(--cr-radius-control, 0px);
     background-color: var(--cr-surface, #121212);
   }
 
@@ -26,8 +26,7 @@ export const tableStyles = css`
     padding: var(--cr-space-3, 0.75rem) var(--cr-space-4, 1rem);
     text-align: left;
     font-family: var(--cr-font-label, 'Roboto Mono', monospace);
-    text-transform: uppercase;
-    letter-spacing: var(--cr-tracking-wider, 0.08em);
+    letter-spacing: var(--cr-tracking-normal, 0em);
     font-size: var(--cr-text-xs, 0.75rem);
     font-weight: var(--cr-font-medium, 500);
     color: var(--cr-text-muted, #8c98a4);
@@ -51,7 +50,7 @@ export const tableStyles = css`
   }
 
   .table--striped tbody tr:nth-child(even) {
-    background-color: rgb(255 255 255 / 0.02);
+    background-color: var(--cr-surface-stripe, rgb(255 255 255 / 0.025));
   }
 
   .table--hoverable tbody tr:hover {

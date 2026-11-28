@@ -28,7 +28,7 @@ export const buttonStyles = css`
     user-select: none;
     border-style: solid;
     border-width: var(--cr-border-width, 1px);
-    border-radius: var(--cr-radius-sm, 2px);
+    border-radius: var(--cr-radius-control, 0px);
     transition:
       background-color var(--cr-duration-fast, 120ms) var(--cr-ease-default, ease),
       border-color var(--cr-duration-fast, 120ms) var(--cr-ease-default, ease),

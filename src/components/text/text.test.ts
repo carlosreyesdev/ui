@@ -22,4 +22,10 @@ describe('cr-text', () => {
     expect(span!.classList.contains('text--mono')).toBe(true);
     expect(span!.classList.contains('text--accent')).toBe(true);
   });
+
+  it('applies reading measure class when measure prop is set', async () => {
+    const el = await mount<CrText>('<cr-text measure="base">Long prose copy.</cr-text>');
+    const p = el.shadowRoot!.querySelector('p[part="base"]')!;
+    expect(p.classList.contains('text--measure-base')).toBe(true);
+  });
 });

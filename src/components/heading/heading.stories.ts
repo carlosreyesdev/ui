@@ -46,13 +46,14 @@ export const Default: Story = {};
 
 export const Scale: Story = {
   render: () => html`
-    <div style="display: flex; flex-direction: column; gap: 12px;">
-      <cr-heading level="1">Heading 1 — 4xl</cr-heading>
-      <cr-heading level="2">Heading 2 — 3xl</cr-heading>
-      <cr-heading level="3">Heading 3 — 2xl</cr-heading>
-      <cr-heading level="4">Heading 4 — xl</cr-heading>
-      <cr-heading level="5" tone="accent">Heading 5 — lg (accent)</cr-heading>
-      <cr-heading level="6" tone="muted">Heading 6 — md (muted)</cr-heading>
+    <div style="display: flex; flex-direction: column; gap: 16px;">
+      <cr-heading level="1" size="5xl">Carlos Reyes design system</cr-heading>
+      <cr-heading level="1">Framework-agnostic Web Components</cr-heading>
+      <cr-heading level="2">Built on semantic tokens</cr-heading>
+      <cr-heading level="3">Sharp geometry and clear contrast</cr-heading>
+      <cr-heading level="4">Accessible keyboard navigation</cr-heading>
+      <cr-heading level="5" tone="accent">Section highlight</cr-heading>
+      <cr-heading level="6" tone="muted">Supporting subheading</cr-heading>
     </div>
   `,
 };

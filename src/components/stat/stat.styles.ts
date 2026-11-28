@@ -13,14 +13,14 @@ export const statStyles = css`
     padding: var(--cr-space-4, 1rem) var(--cr-space-5, 1.25rem);
     background-color: var(--cr-surface, #121212);
     border: var(--cr-border-width, 1px) solid var(--cr-border, #2b2b2b);
-    border-radius: var(--cr-radius-sm, 2px);
+    border-radius: var(--cr-radius-control, 0px);
   }
 
   .label {
     font-family: var(--cr-font-label, 'Roboto Mono', monospace);
-    text-transform: uppercase;
-    letter-spacing: var(--cr-tracking-wider, 0.08em);
+    letter-spacing: var(--cr-tracking-normal, 0em);
     font-size: var(--cr-text-xs, 0.75rem);
+    font-weight: var(--cr-font-medium, 500);
     color: var(--cr-text-muted, #8c98a4);
   }
 
@@ -41,7 +41,7 @@ export const statStyles = css`
   }
 
   .delta {
-    font-family: var(--cr-font-mono, monospace);
+    font-family: var(--cr-font-mono, 'Roboto Mono', monospace);
     font-size: var(--cr-text-xs, 0.75rem);
     font-weight: var(--cr-font-medium, 500);
   }

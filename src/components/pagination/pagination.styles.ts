@@ -20,7 +20,7 @@ export const paginationStyles = css`
     justify-content: center;
     background-color: transparent;
     border: var(--cr-border-width, 1px) solid var(--cr-border, #2b2b2b);
-    border-radius: var(--cr-radius-sm, 2px);
+    border-radius: var(--cr-radius-control, 0px);
     color: var(--cr-text-secondary, #dbe1e6);
     font-family: var(--cr-font-mono, 'Roboto Mono', monospace);
     font-size: var(--cr-text-xs, 0.75rem);
@@ -51,7 +51,7 @@ export const paginationStyles = css`
   .ellipsis {
     padding: 0 var(--cr-space-1, 0.25rem);
     color: var(--cr-text-muted, #8c98a4);
-    font-family: var(--cr-font-mono, monospace);
+    font-family: var(--cr-font-mono, 'Roboto Mono', monospace);
     font-size: var(--cr-text-xs, 0.75rem);
     user-select: none;
   }

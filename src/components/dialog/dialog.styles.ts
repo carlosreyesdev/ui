@@ -8,7 +8,7 @@ export const dialogStyles = css`
   dialog {
     padding: 0;
     border: var(--cr-border-width, 1px) solid var(--cr-border-strong, #464d54);
-    border-radius: var(--cr-radius-sm, 2px);
+    border-radius: var(--cr-radius-overlay, 0px);
     background-color: var(--cr-surface, #121212);
     color: var(--cr-text, #ffffff);
     width: min(92vw, var(--cr-dialog-width, 520px));
@@ -18,7 +18,7 @@ export const dialogStyles = css`
   }
 
   dialog::backdrop {
-    background-color: rgb(10 10 10 / 0.72);
+    background-color: var(--cr-backdrop, rgb(10 10 10 / 0.72));
     backdrop-filter: blur(2px);
   }
 
@@ -39,9 +39,10 @@ export const dialogStyles = css`
 
   .heading {
     margin: 0;
-    font-family: var(--cr-font-sans, 'Roboto', sans-serif);
+    font-family: var(--cr-font-display, 'Roboto Mono', monospace);
     font-size: var(--cr-text-lg, 1.125rem);
     font-weight: var(--cr-font-bold, 700);
+    text-wrap: balance;
     color: var(--cr-text, #ffffff);
   }
 
@@ -49,9 +50,9 @@ export const dialogStyles = css`
     appearance: none;
     background: transparent;
     border: var(--cr-border-width, 1px) solid transparent;
-    border-radius: var(--cr-radius-sm, 2px);
+    border-radius: var(--cr-radius-control, 0px);
     color: var(--cr-text-muted, #8c98a4);
-    font-family: var(--cr-font-mono, monospace);
+    font-family: var(--cr-font-mono, 'Roboto Mono', monospace);
     font-size: var(--cr-text-lg, 1.125rem);
     line-height: 1;
     padding: var(--cr-space-1, 0.25rem) var(--cr-space-2, 0.5rem);

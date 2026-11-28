@@ -24,8 +24,7 @@ export const textareaStyles = css`
     align-items: center;
     gap: var(--cr-space-1, 0.25rem);
     font-family: var(--cr-font-label, 'Roboto Mono', monospace);
-    text-transform: uppercase;
-    letter-spacing: var(--cr-tracking-wider, 0.08em);
+    letter-spacing: var(--cr-tracking-normal, 0em);
     font-size: var(--cr-text-xs, 0.75rem);
     font-weight: var(--cr-font-medium, 500);
     color: var(--cr-text-secondary, #dbe1e6);
@@ -36,7 +35,7 @@ export const textareaStyles = css`
   }
 
   .counter {
-    font-family: var(--cr-font-mono, monospace);
+    font-family: var(--cr-font-mono, 'Roboto Mono', monospace);
     font-size: var(--cr-text-xs, 0.75rem);
     color: var(--cr-text-muted, #8c98a4);
   }
@@ -46,7 +45,7 @@ export const textareaStyles = css`
     padding: var(--cr-space-3, 0.75rem);
     background-color: var(--cr-surface, #121212);
     border: var(--cr-border-width, 1px) solid var(--cr-border-strong, #464d54);
-    border-radius: var(--cr-radius-sm, 2px);
+    border-radius: var(--cr-radius-control, 0px);
     color: var(--cr-text, #ffffff);
     font-family: var(--cr-font-sans, 'Roboto', sans-serif);
     font-size: var(--cr-text-sm, 0.875rem);

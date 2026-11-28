@@ -42,4 +42,17 @@ describe('cr-table', () => {
 
     expect(el.shadowRoot!.querySelector('.empty')!.textContent?.trim()).toBe('Nothing here');
   });
+
+  it('renders custom empty slot content when rows array is empty', async () => {
+    const el = await mount<CrTable>(
+      '<cr-table><span slot="empty">Create your first deployment</span></cr-table>',
+    );
+    el.columns = [{ key: 'name', label: 'Name' }];
+    el.rows = [];
+    await el.updateComplete;
+
+    const slot = el.shadowRoot!.querySelector<HTMLSlotElement>('slot[name="empty"]');
+    expect(slot).not.toBeNull();
+    expect(slot!.assignedElements()[0]?.textContent).toBe('Create your first deployment');
+  });
 });

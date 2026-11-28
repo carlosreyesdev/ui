@@ -8,6 +8,7 @@ export type TextSize = 'xs' | 'sm' | 'base' | 'lg' | 'xl';
 export type TextWeight = 'light' | 'regular' | 'medium' | 'bold';
 export type TextTone = 'default' | 'secondary' | 'muted' | 'accent' | 'violet' | 'danger';
 export type TextAlign = 'start' | 'center' | 'end';
+export type TextMeasure = 'narrow' | 'base' | 'wide';
 
 /**
  * Typography primitive for body and supporting copy using `Roboto` or `Roboto Mono` tokens.
@@ -44,6 +45,10 @@ export class CrText extends LitElement {
   @property({ type: String, reflect: true })
   align: TextAlign = 'start';
 
+  /** Optional maximum reading measure (`narrow` = 45ch, `base` = 65ch, `wide` = 75ch). */
+  @property({ type: String, reflect: true })
+  measure?: TextMeasure;
+
   /** Truncates overflowing text with an ellipsis on a single line. */
   @property({ type: Boolean, reflect: true })
   truncate = false;
@@ -55,6 +60,7 @@ export class CrText extends LitElement {
       `text--${this.weight}`,
       `text--${this.tone}`,
       `text--align-${this.align}`,
+      this.measure ? `text--measure-${this.measure}` : '',
       this.mono ? 'text--mono' : '',
       this.truncate ? 'text--truncate' : '',
     ]

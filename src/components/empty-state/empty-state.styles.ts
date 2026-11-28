@@ -15,7 +15,7 @@ export const emptyStateStyles = css`
     padding: var(--cr-space-10, 2.5rem) var(--cr-space-6, 1.5rem);
     background-color: var(--cr-surface, #121212);
     border: var(--cr-border-width, 1px) dashed var(--cr-border-strong, #464d54);
-    border-radius: var(--cr-radius-md, 4px);
+    border-radius: var(--cr-radius-control, 0px);
   }
 
   .empty--compact {
@@ -29,7 +29,7 @@ export const emptyStateStyles = css`
     justify-content: center;
     width: 3rem;
     height: 3rem;
-    border-radius: var(--cr-radius-md, 4px);
+    border-radius: var(--cr-radius-control, 0px);
     background-color: var(--cr-surface-elevated, #2b2b2b);
     color: var(--cr-accent-text, #33dfbd);
     font-size: 1.25rem;
@@ -41,11 +41,12 @@ export const emptyStateStyles = css`
 
   .heading {
     margin: 0;
-    font-family: var(--cr-font-sans, 'Roboto', sans-serif);
+    font-family: var(--cr-font-display, 'Roboto Mono', monospace);
     font-size: var(--cr-text-lg, 1.125rem);
     font-weight: var(--cr-font-bold, 700);
     color: var(--cr-text, #ffffff);
     line-height: var(--cr-leading-tight, 1.25);
+    text-wrap: balance;
   }
 
   .description {

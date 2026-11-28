@@ -15,7 +15,7 @@ export const codeStyles = css`
     line-height: 1.35;
     border-style: solid;
     border-width: var(--cr-border-width, 1px);
-    border-radius: var(--cr-radius-sm, 2px);
+    border-radius: var(--cr-radius-control, 0px);
     background-color: var(--cr-surface-elevated, #2b2b2b);
     border-color: var(--cr-border-strong, #464d54);
   }

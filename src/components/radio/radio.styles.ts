@@ -18,8 +18,7 @@ export const radioGroupStyles = css`
     padding: 0;
     margin-bottom: var(--cr-space-1, 0.25rem);
     font-family: var(--cr-font-label, 'Roboto Mono', monospace);
-    text-transform: uppercase;
-    letter-spacing: var(--cr-tracking-wider, 0.08em);
+    letter-spacing: var(--cr-tracking-normal, 0em);
     font-size: var(--cr-text-xs, 0.75rem);
     font-weight: var(--cr-font-medium, 500);
     color: var(--cr-text-secondary, #dbe1e6);
@@ -81,7 +80,7 @@ export const radioStyles = css`
   .radio:focus-visible {
     outline: 2px solid var(--cr-focus-ring, #33dfbd);
     outline-offset: 3px;
-    border-radius: var(--cr-radius-sm, 2px);
+    border-radius: var(--cr-radius-control, 0px);
   }
 
   .control--checked {

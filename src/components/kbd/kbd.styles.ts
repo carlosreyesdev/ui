@@ -20,6 +20,6 @@ export const kbdStyles = css`
     background-color: var(--cr-surface-elevated, #2b2b2b);
     border: var(--cr-border-width, 1px) solid var(--cr-border-strong, #464d54);
     border-bottom-width: 2px;
-    border-radius: var(--cr-radius-sm, 2px);
+    border-radius: var(--cr-radius-control, 0px);
   }
 `;

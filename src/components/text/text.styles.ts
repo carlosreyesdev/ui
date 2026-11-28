@@ -15,10 +15,24 @@ export const textStyles = css`
     margin: 0;
     font-family: var(--cr-font-sans, 'Roboto', sans-serif);
     line-height: var(--cr-leading-normal, 1.5);
+    text-wrap: pretty;
   }
 
   .text--mono {
     font-family: var(--cr-font-mono, 'Roboto Mono', monospace);
+  }
+
+  /* Reading measures */
+  .text--measure-narrow {
+    max-width: var(--cr-measure-narrow, 45ch);
+  }
+
+  .text--measure-base {
+    max-width: var(--cr-measure-base, 65ch);
+  }
+
+  .text--measure-wide {
+    max-width: var(--cr-measure-wide, 75ch);
   }
 
   /* Sizes */

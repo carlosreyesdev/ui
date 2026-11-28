@@ -13,7 +13,7 @@ export const alertStyles = css`
     border-style: solid;
     border-width: var(--cr-border-width, 1px);
     border-left-width: 3px;
-    border-radius: var(--cr-radius-sm, 2px);
+    border-radius: var(--cr-radius-control, 0px);
     background-color: var(--cr-surface, #121212);
     border-color: var(--cr-border, #2b2b2b);
     color: var(--cr-text, #ffffff);
@@ -31,7 +31,7 @@ export const alertStyles = css`
   }
 
   .alert--warning {
-    border-left-color: var(--cr-status-warning, #f5b942);
+    border-left-color: var(--cr-warning, #f5b942);
   }
 
   .alert--danger {
@@ -55,7 +55,7 @@ export const alertStyles = css`
   }
 
   .alert--warning .prefix {
-    color: var(--cr-status-warning, #f5b942);
+    color: var(--cr-warning-text, #f5b942);
   }
 
   .alert--danger .prefix {
@@ -87,9 +87,9 @@ export const alertStyles = css`
     cursor: pointer;
     padding: var(--cr-space-1, 0.25rem);
     line-height: 1;
-    font-family: var(--cr-font-mono, monospace);
+    font-family: var(--cr-font-mono, 'Roboto Mono', monospace);
     font-size: var(--cr-text-sm, 0.875rem);
-    border-radius: var(--cr-radius-sm, 2px);
+    border-radius: var(--cr-radius-control, 0px);
     transition: color var(--cr-duration-fast, 120ms) var(--cr-ease-default, ease);
   }
 

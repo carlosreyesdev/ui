@@ -29,7 +29,7 @@ export const breadcrumbItemStyles = css`
   .link {
     color: var(--cr-text-muted, #8c98a4);
     text-decoration: none;
-    border-radius: var(--cr-radius-sm, 2px);
+    border-radius: var(--cr-radius-control, 0px);
     transition: color var(--cr-duration-fast, 120ms) var(--cr-ease-default, ease);
   }
 

@@ -11,6 +11,8 @@
   --cr-surface: var(--cr-neutral-900);
   --cr-surface-elevated: var(--cr-brand-charcoal);
   --cr-surface-hover: #353535;
+  --cr-surface-stripe: rgb(255 255 255 / 0.025);
+  --cr-backdrop: rgb(10 10 10 / 0.72);
 
   /* Text */
   --cr-text: var(--cr-neutral-0);
@@ -26,6 +28,7 @@
   --cr-accent-hover: var(--cr-mint-300);
   --cr-accent-active: var(--cr-mint-500);
   --cr-accent-text: var(--cr-brand-mint);
+  --cr-accent-surface: rgb(51 223 189 / 0.08);
   --cr-on-accent: var(--cr-brand-black);
 
   /* Secondary accent (Violet #7F65EF — support/details only) */
@@ -34,10 +37,20 @@
   --cr-secondary-text: var(--cr-violet-300);
   --cr-on-secondary: var(--cr-brand-black);
 
+  /* Warning */
+  --cr-warning: var(--cr-status-warning);
+  --cr-warning-text: var(--cr-status-warning);
+  --cr-warning-surface: rgb(245 185 66 / 0.14);
+
   /* Danger */
   --cr-danger: var(--cr-status-danger);
   --cr-danger-hover: var(--cr-status-danger-hover);
+  --cr-danger-surface: rgb(240 82 82 / 0.14);
   --cr-on-danger: var(--cr-neutral-0);
+
+  /* Shadows */
+  --cr-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.28);
+  --cr-shadow-md: 0 8px 24px rgb(0 0 0 / 0.42);
 
   /* Accessible focus ring */
   --cr-focus-ring: var(--cr-brand-mint);
@@ -52,6 +65,8 @@
   --cr-surface: var(--cr-neutral-50);
   --cr-surface-elevated: var(--cr-brand-ice);
   --cr-surface-hover: #cfd7de;
+  --cr-surface-stripe: rgb(10 10 10 / 0.03);
+  --cr-backdrop: rgb(10 10 10 / 0.45);
 
   /* Text */
   --cr-text: var(--cr-brand-black);
@@ -67,6 +82,7 @@
   --cr-accent-hover: var(--cr-mint-500);
   --cr-accent-active: var(--cr-mint-600);
   --cr-accent-text: var(--cr-mint-700);
+  --cr-accent-surface: rgb(12 120 99 / 0.08);
   --cr-on-accent: var(--cr-brand-black);
 
   /* Secondary accent (Darkened violet for AA contrast on white) */
@@ -75,10 +91,20 @@
   --cr-secondary-text: var(--cr-violet-600);
   --cr-on-secondary: var(--cr-neutral-0);
 
+  /* Warning (AA contrast on light surfaces) */
+  --cr-warning: var(--cr-status-warning-dark);
+  --cr-warning-text: #7c5200;
+  --cr-warning-surface: rgb(154 103 0 / 0.1);
+
   /* Danger */
   --cr-danger: var(--cr-status-danger-dark);
   --cr-danger-hover: #a61616;
+  --cr-danger-surface: rgb(200 30 30 / 0.08);
   --cr-on-danger: var(--cr-neutral-0);
+
+  /* Shadows */
+  --cr-shadow-sm: 0 1px 2px rgb(10 10 10 / 0.08);
+  --cr-shadow-md: 0 8px 24px rgb(10 10 10 / 0.12);
 
   /* Accessible focus ring */
   --cr-focus-ring: var(--cr-brand-black);

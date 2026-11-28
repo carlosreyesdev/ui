@@ -15,8 +15,8 @@ export const iconButtonStyles = css`
     user-select: none;
     border-style: solid;
     border-width: var(--cr-border-width, 1px);
-    border-radius: var(--cr-radius-sm, 2px);
-    font-family: var(--cr-font-mono, monospace);
+    border-radius: var(--cr-radius-control, 0px);
+    font-family: var(--cr-font-mono, 'Roboto Mono', monospace);
     line-height: 1;
     transition:
       background-color var(--cr-duration-fast, 120ms) var(--cr-ease-default, ease),

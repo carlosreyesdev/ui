@@ -20,7 +20,7 @@ export const avatarStyles = css`
   }
 
   .avatar--square {
-    border-radius: var(--cr-radius-sm, 2px);
+    border-radius: var(--cr-radius-control, 0px);
   }
 
   .avatar--circle {

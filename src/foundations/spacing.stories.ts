@@ -22,11 +22,22 @@ const spaces = [
 ];
 
 const radii = [
-  { token: '--cr-radius-none', value: '0px' },
-  { token: '--cr-radius-sm', value: '2px (default UI)' },
-  { token: '--cr-radius-md', value: '4px' },
-  { token: '--cr-radius-lg', value: '8px' },
-  { token: '--cr-radius-full', value: '9999px' },
+  { token: '--cr-radius-control', value: '0px (default controls & cards)' },
+  { token: '--cr-radius-overlay', value: '0px (default overlays & dialogs)' },
+  { token: '--cr-radius-sm', value: '2px (opt-in primitive)' },
+  { token: '--cr-radius-md', value: '4px (opt-in primitive)' },
+  { token: '--cr-radius-lg', value: '8px (opt-in primitive)' },
+  { token: '--cr-radius-full', value: '9999px (circular affordances)' },
+];
+
+const layers = [
+  { token: '--cr-z-dropdown', value: '100' },
+  { token: '--cr-z-sticky', value: '200' },
+  { token: '--cr-z-popover', value: '300' },
+  { token: '--cr-z-overlay', value: '400' },
+  { token: '--cr-z-modal', value: '500' },
+  { token: '--cr-z-toast', value: '600' },
+  { token: '--cr-z-tooltip', value: '700' },
 ];
 
 export const SpacingScale: Story = {
@@ -41,7 +52,7 @@ export const SpacingScale: Story = {
             <span style="font-family: var(--cr-font-mono); font-size: var(--cr-text-xs); color: var(--cr-text-muted);">
               ${s.px}
             </span>
-            <div style="height: 16px; width: var(${s.token}); background: var(--cr-accent); border-radius: var(--cr-radius-sm);"></div>
+            <div style="height: 16px; width: var(${s.token}); background: var(--cr-accent);"></div>
           </div>
         `,
       )}
@@ -51,10 +62,10 @@ export const SpacingScale: Story = {
 
 export const BorderRadii: Story = {
   render: () => html`
-    <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+    <div style="display: flex; flex-wrap: wrap; gap: 24px;">
       ${radii.map(
         (r) => html`
-          <div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start;">
+          <div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start; max-width: 180px;">
             <div
               style="width: 72px; height: 72px; background: var(--cr-surface-elevated); border: 1px solid var(--cr-accent-text); border-radius: var(${r.token});"
             ></div>
@@ -64,6 +75,25 @@ export const BorderRadii: Story = {
             <div style="font-family: var(--cr-font-mono); font-size: var(--cr-text-xs); color: var(--cr-text-muted);">
               ${r.value}
             </div>
+          </div>
+        `,
+      )}
+    </div>
+  `,
+};
+
+export const StackingLayers: Story = {
+  render: () => html`
+    <div style="display: flex; flex-direction: column; gap: 8px; max-width: 420px;">
+      ${layers.map(
+        (l) => html`
+          <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border: 1px solid var(--cr-border); background: var(--cr-surface);">
+            <span style="font-family: var(--cr-font-mono); font-size: var(--cr-text-xs); color: var(--cr-accent-text);">
+              ${l.token}
+            </span>
+            <span style="font-family: var(--cr-font-mono); font-size: var(--cr-text-xs); color: var(--cr-text-muted);">
+              ${l.value}
+            </span>
           </div>
         `,
       )}

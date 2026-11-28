@@ -22,7 +22,7 @@ export const fileUploadStyles = css`
     text-align: center;
     background-color: var(--cr-surface, #121212);
     border: var(--cr-border-width, 1px) dashed var(--cr-border-strong, #464d54);
-    border-radius: var(--cr-radius-md, 4px);
+    border-radius: var(--cr-radius-control, 0px);
     cursor: pointer;
     transition:
       border-color var(--cr-duration-fast, 120ms) var(--cr-ease-default, ease),
@@ -35,7 +35,7 @@ export const fileUploadStyles = css`
 
   .dropzone--dragging {
     border-color: var(--cr-accent, #33dfbd);
-    background-color: rgb(51 223 189 / 0.06);
+    background-color: var(--cr-accent-surface, rgb(51 223 189 / 0.08));
   }
 
   .dropzone--disabled {
@@ -87,7 +87,7 @@ export const fileUploadStyles = css`
     padding: var(--cr-space-2, 0.5rem) var(--cr-space-3, 0.75rem);
     background-color: var(--cr-surface-elevated, #2b2b2b);
     border: var(--cr-border-width, 1px) solid var(--cr-border, #2b2b2b);
-    border-radius: var(--cr-radius-sm, 2px);
+    border-radius: var(--cr-radius-control, 0px);
     font-family: var(--cr-font-mono, 'Roboto Mono', monospace);
     font-size: var(--cr-text-xs, 0.75rem);
     color: var(--cr-text, #ffffff);
@@ -120,7 +120,7 @@ export const fileUploadStyles = css`
     line-height: 1;
     cursor: pointer;
     padding: 2px 4px;
-    border-radius: var(--cr-radius-sm, 2px);
+    border-radius: var(--cr-radius-control, 0px);
   }
 
   .remove-btn:hover {

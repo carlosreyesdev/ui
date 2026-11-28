@@ -4,17 +4,17 @@ export const commandStyles = css`
   dialog {
     padding: 0;
     border: var(--cr-border-width, 1px) solid var(--cr-border-strong, #464d54);
-    border-radius: var(--cr-radius-md, 4px);
+    border-radius: var(--cr-radius-overlay, 0px);
     background-color: var(--cr-surface, #121212);
     color: var(--cr-text, #ffffff);
     width: min(36rem, calc(100vw - 2rem));
     max-height: min(30rem, calc(100vh - 4rem));
-    box-shadow: var(--cr-shadow-md, 0 4px 12px rgb(10 10 10 / 0.24));
+    box-shadow: var(--cr-shadow-md, 0 8px 24px rgb(0 0 0 / 0.42));
     overflow: hidden;
   }
 
   dialog::backdrop {
-    background-color: rgb(10 10 10 / 0.72);
+    background-color: var(--cr-backdrop, rgb(10 10 10 / 0.72));
     backdrop-filter: blur(2px);
   }
 
@@ -63,7 +63,7 @@ export const commandStyles = css`
   .esc {
     padding: 2px 6px;
     border: var(--cr-border-width, 1px) solid var(--cr-border-strong, #464d54);
-    border-radius: var(--cr-radius-sm, 2px);
+    border-radius: var(--cr-radius-control, 0px);
     font-family: var(--cr-font-mono, 'Roboto Mono', monospace);
     font-size: 0.6875rem;
     color: var(--cr-text-muted, #8c98a4);
@@ -80,8 +80,7 @@ export const commandStyles = css`
   .group-label {
     padding: var(--cr-space-2, 0.5rem) var(--cr-space-2, 0.5rem) var(--cr-space-1, 0.25rem);
     font-family: var(--cr-font-label, 'Roboto Mono', monospace);
-    text-transform: uppercase;
-    letter-spacing: var(--cr-tracking-wider, 0.08em);
+    letter-spacing: var(--cr-tracking-normal, 0em);
     font-size: 0.6875rem;
     font-weight: var(--cr-font-medium, 500);
     color: var(--cr-text-muted, #8c98a4);
@@ -95,7 +94,7 @@ export const commandStyles = css`
     width: 100%;
     padding: var(--cr-space-2, 0.5rem) var(--cr-space-3, 0.75rem);
     border: none;
-    border-radius: var(--cr-radius-sm, 2px);
+    border-radius: var(--cr-radius-control, 0px);
     background: transparent;
     color: var(--cr-text, #ffffff);
     font-family: var(--cr-font-sans, 'Roboto', sans-serif);
@@ -130,7 +129,7 @@ export const commandStyles = css`
   .shortcut {
     padding: 2px 6px;
     border: var(--cr-border-width, 1px) solid var(--cr-border-strong, #464d54);
-    border-radius: var(--cr-radius-sm, 2px);
+    border-radius: var(--cr-radius-control, 0px);
     font-family: var(--cr-font-mono, 'Roboto Mono', monospace);
     font-size: 0.6875rem;
     color: var(--cr-text-muted, #8c98a4);

@@ -5,7 +5,7 @@ export const accordionStyles = css`
     display: block;
     width: 100%;
     border: var(--cr-border-width, 1px) solid var(--cr-border, #2b2b2b);
-    border-radius: var(--cr-radius-sm, 2px);
+    border-radius: var(--cr-radius-control, 0px);
     background-color: var(--cr-surface, #121212);
     overflow: hidden;
   }
@@ -52,7 +52,7 @@ export const accordionItemStyles = css`
   }
 
   .icon {
-    font-family: var(--cr-font-mono, monospace);
+    font-family: var(--cr-font-mono, 'Roboto Mono', monospace);
     color: var(--cr-accent-text, #33dfbd);
     flex-shrink: 0;
   }

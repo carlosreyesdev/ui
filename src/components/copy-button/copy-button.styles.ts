@@ -13,14 +13,13 @@ export const copyButtonStyles = css`
     justify-content: center;
     gap: var(--cr-space-2, 0.5rem);
     font-family: var(--cr-font-label, 'Roboto Mono', monospace);
-    text-transform: uppercase;
-    letter-spacing: var(--cr-tracking-wider, 0.08em);
+    letter-spacing: var(--cr-tracking-wide, 0.04em);
     font-weight: var(--cr-font-medium, 500);
     line-height: 1;
     white-space: nowrap;
     border-style: solid;
     border-width: var(--cr-border-width, 1px);
-    border-radius: var(--cr-radius-sm, 2px);
+    border-radius: var(--cr-radius-control, 0px);
     cursor: pointer;
     transition:
       background-color var(--cr-duration-fast, 120ms) var(--cr-ease-default, ease),

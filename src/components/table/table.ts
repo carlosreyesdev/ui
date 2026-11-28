@@ -16,6 +16,7 @@ export interface TableColumn {
  * Minimal hairline-bordered data table with optional column sorting and density presets.
  *
  * @tagname cr-table
+ * @slot empty - Custom empty state rendered when `rows` is empty.
  * @csspart wrapper - Scrollable table frame.
  * @csspart table - Native `<table>` element.
  * @fires cr-sort - Fired when a sortable column header is clicked with `{ key: string, direction: SortDirection }`.
@@ -52,9 +53,9 @@ export class CrTable extends LitElement {
   @property({ type: Boolean, reflect: true })
   compact = false;
 
-  /** Message shown when `rows` is empty. */
+  /** Message shown when `rows` is empty and no `empty` slot is provided. */
   @property({ type: String, attribute: 'empty-text' })
-  emptyText = 'No records available.';
+  emptyText = 'No items yet.';
 
   private handleSort(key: string) {
     const nextDirection: SortDirection =
@@ -135,7 +136,7 @@ export class CrTable extends LitElement {
               ? html`
                   <tr>
                     <td class="empty" colspan=${Math.max(1, this.columns.length)}>
-                      ${this.emptyText}
+                      <slot name="empty">${this.emptyText}</slot>
                     </td>
                   </tr>
                 `

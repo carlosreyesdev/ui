@@ -91,7 +91,7 @@ export class CrFileUpload extends LitElement {
 
     for (const file of list) {
       if (this.maxSize !== undefined && file.size > this.maxSize) {
-        this.errorMessage = `${file.name} exceeds the ${formatBytes(this.maxSize)} limit.`;
+        this.errorMessage = `${file.name} exceeds the ${formatBytes(this.maxSize)} limit. Choose a smaller file.`;
         this.dispatchEvent(
           new CustomEvent('cr-error', {
             detail: { reason: 'max-size', file },

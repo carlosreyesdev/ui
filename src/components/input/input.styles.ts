@@ -17,8 +17,7 @@ export const inputStyles = css`
     align-items: center;
     gap: var(--cr-space-1, 0.25rem);
     font-family: var(--cr-font-label, 'Roboto Mono', monospace);
-    text-transform: uppercase;
-    letter-spacing: var(--cr-tracking-wider, 0.08em);
+    letter-spacing: var(--cr-tracking-normal, 0em);
     font-size: var(--cr-text-xs, 0.75rem);
     font-weight: var(--cr-font-medium, 500);
     color: var(--cr-text-secondary, #dbe1e6);
@@ -34,7 +33,7 @@ export const inputStyles = css`
     gap: var(--cr-space-2, 0.5rem);
     background-color: var(--cr-surface, #121212);
     border: var(--cr-border-width, 1px) solid var(--cr-border-strong, #464d54);
-    border-radius: var(--cr-radius-sm, 2px);
+    border-radius: var(--cr-radius-control, 0px);
     transition:
       border-color var(--cr-duration-fast, 120ms) var(--cr-ease-default, ease),
       box-shadow var(--cr-duration-fast, 120ms) var(--cr-ease-default, ease);
@@ -113,12 +112,12 @@ export const inputStyles = css`
     border: none;
     background: transparent;
     color: var(--cr-text-muted, #8c98a4);
-    font-family: var(--cr-font-mono, monospace);
+    font-family: var(--cr-font-mono, 'Roboto Mono', monospace);
     font-size: var(--cr-text-xs, 0.75rem);
     cursor: pointer;
     padding: var(--cr-space-1, 0.25rem);
     line-height: 1;
-    border-radius: var(--cr-radius-sm, 2px);
+    border-radius: var(--cr-radius-control, 0px);
   }
 
   .action-btn:hover {

@@ -22,4 +22,10 @@ describe('cr-heading', () => {
     expect(h3.classList.contains('heading--accent')).toBe(true);
     expect(h3.classList.contains('heading--truncate')).toBe(true);
   });
+
+  it('supports the 5xl display size preset', async () => {
+    const el = await mount<CrHeading>('<cr-heading level="1" size="5xl">Hero</cr-heading>');
+    const h1 = el.shadowRoot!.querySelector('h1[part="base"]')!;
+    expect(h1.classList.contains('heading--5xl')).toBe(true);
+  });
 });

@@ -15,7 +15,7 @@ export const toastStyles = css`
     background-color: var(--cr-surface-elevated, #2b2b2b);
     border: var(--cr-border-width, 1px) solid var(--cr-border-strong, #464d54);
     border-left-width: 3px;
-    border-radius: var(--cr-radius-sm, 2px);
+    border-radius: var(--cr-radius-overlay, 0px);
     box-shadow: var(--cr-shadow-md);
     color: var(--cr-text, #ffffff);
     font-family: var(--cr-font-sans, 'Roboto', sans-serif);
@@ -31,7 +31,7 @@ export const toastStyles = css`
   }
 
   .toast--warning {
-    border-left-color: var(--cr-status-warning, #f5b942);
+    border-left-color: var(--cr-warning, #f5b942);
   }
 
   .toast--danger {
@@ -50,10 +50,10 @@ export const toastStyles = css`
     color: var(--cr-text-muted, #8c98a4);
     cursor: pointer;
     padding: var(--cr-space-1, 0.25rem);
-    font-family: var(--cr-font-mono, monospace);
+    font-family: var(--cr-font-mono, 'Roboto Mono', monospace);
     font-size: var(--cr-text-sm, 0.875rem);
     line-height: 1;
-    border-radius: var(--cr-radius-sm, 2px);
+    border-radius: var(--cr-radius-control, 0px);
   }
 
   .close:hover {

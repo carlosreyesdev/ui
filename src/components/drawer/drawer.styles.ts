@@ -8,8 +8,8 @@ export const drawerStyles = css`
   .backdrop {
     position: fixed;
     inset: 0;
-    z-index: 1000;
-    background-color: rgb(10 10 10 / 0.72);
+    z-index: var(--cr-z-overlay, 400);
+    background-color: var(--cr-backdrop, rgb(10 10 10 / 0.72));
     backdrop-filter: blur(2px);
     display: flex;
   }
@@ -71,18 +71,19 @@ export const drawerStyles = css`
 
   .heading {
     margin: 0;
-    font-family: var(--cr-font-sans, 'Roboto', sans-serif);
+    font-family: var(--cr-font-display, 'Roboto Mono', monospace);
     font-size: var(--cr-text-lg, 1.125rem);
     font-weight: var(--cr-font-bold, 700);
+    text-wrap: balance;
   }
 
   .close {
     appearance: none;
     background: transparent;
     border: var(--cr-border-width, 1px) solid transparent;
-    border-radius: var(--cr-radius-sm, 2px);
+    border-radius: var(--cr-radius-control, 0px);
     color: var(--cr-text-muted, #8c98a4);
-    font-family: var(--cr-font-mono, monospace);
+    font-family: var(--cr-font-mono, 'Roboto Mono', monospace);
     font-size: var(--cr-text-lg, 1.125rem);
     line-height: 1;
     padding: var(--cr-space-1, 0.25rem) var(--cr-space-2, 0.5rem);

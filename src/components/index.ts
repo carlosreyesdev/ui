@@ -100,7 +100,14 @@ export { CrTag } from './tag/tag.js';
 export type { TagSize, TagVariant } from './tag/tag.js';
 
 export { CrText } from './text/text.js';
-export type { TextAlign, TextElement, TextSize, TextTone, TextWeight } from './text/text.js';
+export type {
+  TextAlign,
+  TextElement,
+  TextMeasure,
+  TextSize,
+  TextTone,
+  TextWeight,
+} from './text/text.js';
 
 export { CrTextarea } from './textarea/textarea.js';
 export type { TextareaResize } from './textarea/textarea.js';
