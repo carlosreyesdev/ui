@@ -1,5 +1,6 @@
 import { LitElement, html, nothing } from 'lit';
 import { customElement, property, query, state } from 'lit/decorators.js';
+import { live } from 'lit/directives/live.js';
 import {
   attachFormInternals,
   checkControlValidity,
@@ -60,7 +61,7 @@ export class CrCheckbox extends LitElement {
   value = 'on';
 
   @state()
-  private hasLabel = false;
+  private hasLabel = true;
 
   /** Validates the checkbox against form constraints. */
   checkValidity(): boolean {
@@ -152,7 +153,8 @@ export class CrCheckbox extends LitElement {
           type="checkbox"
           name=${this.name ?? nothing}
           value=${this.value}
-          .checked=${this.checked}
+          ?checked=${this.checked}
+          .checked=${live(this.checked)}
           .indeterminate=${this.indeterminate}
           ?disabled=${this.disabled}
           aria-invalid=${this.invalid ? 'true' : 'false'}

@@ -1,5 +1,6 @@
 import { LitElement, html, nothing } from 'lit';
 import { customElement, property, query } from 'lit/decorators.js';
+import { live } from 'lit/directives/live.js';
 import {
   attachFormInternals,
   checkControlValidity,
@@ -11,8 +12,6 @@ import { resetStyles } from '../../styles/shared.js';
 import { textareaStyles } from './textarea.styles.js';
 
 export type TextareaResize = 'vertical' | 'none' | 'both';
-
-let nextTextareaId = 0;
 
 /**
  * Multi-line text input with optional label, character counter, hint, and validation error.
@@ -29,7 +28,7 @@ export class CrTextarea extends LitElement {
   static override styles = [resetStyles, textareaStyles];
 
   private readonly internals = attachFormInternals(this);
-  private readonly fieldId = `cr-textarea-${++nextTextareaId}`;
+  private readonly fieldId = 'cr-textarea';
   private initialValue?: string;
 
   @query('textarea')
@@ -202,7 +201,7 @@ export class CrTextarea extends LitElement {
           rows=${this.rows}
           maxlength=${this.maxlength ?? nothing}
           placeholder=${this.placeholder}
-          .value=${this.value}
+          .value=${live(this.value)}
           ?required=${this.required}
           ?disabled=${this.disabled}
           ?readonly=${this.readonly}

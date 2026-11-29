@@ -98,13 +98,17 @@ export class CrDropdown extends LitElement {
   override connectedCallback() {
     super.connectedCallback();
     this.addEventListener('cr-menu-select', this.handleItemSelect as EventListener);
-    document.addEventListener('click', this.handleOutsideClick);
+    if (typeof document !== 'undefined') {
+      document.addEventListener('click', this.handleOutsideClick);
+    }
   }
 
   override disconnectedCallback() {
     super.disconnectedCallback();
     this.removeEventListener('cr-menu-select', this.handleItemSelect as EventListener);
-    document.removeEventListener('click', this.handleOutsideClick);
+    if (typeof document !== 'undefined') {
+      document.removeEventListener('click', this.handleOutsideClick);
+    }
     this.cleanupFloating();
   }
 

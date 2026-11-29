@@ -48,4 +48,8 @@ export const breadcrumbItemStyles = css`
     color: var(--cr-border-strong, #464d54);
     user-select: none;
   }
+
+  :host(:last-of-type) .separator {
+    display: none;
+  }
 `;

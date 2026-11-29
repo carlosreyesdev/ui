@@ -61,12 +61,16 @@ export class CrPopover extends LitElement {
 
   override connectedCallback() {
     super.connectedCallback();
-    document.addEventListener('click', this.handleOutsideClick);
+    if (typeof document !== 'undefined') {
+      document.addEventListener('click', this.handleOutsideClick);
+    }
   }
 
   override disconnectedCallback() {
     super.disconnectedCallback();
-    document.removeEventListener('click', this.handleOutsideClick);
+    if (typeof document !== 'undefined') {
+      document.removeEventListener('click', this.handleOutsideClick);
+    }
     this.cleanupFloating();
   }
 

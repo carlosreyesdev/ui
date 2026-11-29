@@ -1,5 +1,6 @@
 import { LitElement, html, nothing } from 'lit';
 import { customElement, property, query } from 'lit/decorators.js';
+import { live } from 'lit/directives/live.js';
 import {
   attachFormInternals,
   checkControlValidity,
@@ -9,8 +10,6 @@ import {
 } from '../../internal/form.js';
 import { focusRingStyles, resetStyles } from '../../styles/shared.js';
 import { sliderStyles } from './slider.styles.js';
-
-let nextSliderId = 0;
 
 /**
  * Geometric range slider input with live monospace value readout.
@@ -30,7 +29,7 @@ export class CrSlider extends LitElement {
   static override styles = [resetStyles, focusRingStyles, sliderStyles];
 
   private readonly internals = attachFormInternals(this);
-  private readonly inputId = `cr-slider-${++nextSliderId}`;
+  private readonly inputId = 'cr-slider';
   private initialValue = 50;
 
   @query('input[type="range"]')
@@ -184,7 +183,8 @@ export class CrSlider extends LitElement {
             min=${this.min}
             max=${this.max}
             step=${this.step}
-            .value=${String(this.value)}
+            value=${String(this.value)}
+            .value=${live(String(this.value))}
             ?disabled=${this.disabled}
             aria-label=${this.label ? nothing : 'Slider'}
             style="--cr-slider-progress: ${this.progressPercent}%"

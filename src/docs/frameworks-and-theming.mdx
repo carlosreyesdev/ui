@@ -114,7 +114,7 @@ Svelte supports Web Components natively with no extra configuration:
 
 ### Astro
 
-Import styles in the frontmatter and component modules inside a client `<script>`:
+Import styles in the frontmatter and component modules inside a client `<script>`, or enable `@astrojs/lit` for full **Declarative Shadow DOM (DSD)** server rendering:
 
 ```astro
 ---
@@ -130,6 +130,54 @@ import '@carlosreyesdev/ui/tokens.css';
   import '@carlosreyesdev/ui/card';
   import '@carlosreyesdev/ui/button';
 </script>
+```
+
+---
+
+## Server-Side Rendering (SSR) & Declarative Shadow DOM
+
+All `<cr-*>` components are safe to import in Node.js (via Lit 3's built-in DOM shim), emit deterministic Shadow DOM IDs, and serialize initial form values cleanly for **Declarative Shadow DOM (`<template shadowrootmode="open">`)**.
+
+### Full SSR with `@lit-labs/ssr` (Declarative Shadow DOM)
+
+On the server, render templates with `@lit-labs/ssr` so the browser paints styled Shadow DOM immediately before JavaScript loads:
+
+```ts
+import { render } from '@lit-labs/ssr';
+import { collectResult } from '@lit-labs/ssr/lib/render-result.js';
+import { html } from 'lit';
+import '@carlosreyesdev/ui/button';
+import '@carlosreyesdev/ui/input';
+
+const markup = await collectResult(
+  render(html`
+    <cr-input label="Email" value="contact@carlosreyes.me"></cr-input>
+    <cr-button variant="primary">Subscribe</cr-button>
+  `),
+);
+```
+
+On the client, load `@lit-labs/ssr-client/lit-element-hydrate-support.js` **before** importing `lit` or any `@carlosreyesdev/ui` module so existing Declarative Shadow Roots hydrate in place:
+
+```ts
+import '@lit-labs/ssr-client/lit-element-hydrate-support.js';
+import '@carlosreyesdev/ui/input';
+import '@carlosreyesdev/ui/button';
+```
+
+### Client-Hydrated SSR (Next.js App Router, Nuxt, SvelteKit)
+
+Frameworks that do not invoke Lit's server renderer send custom element tags as light HTML and upgrade them on the client. To keep first paint smooth:
+
+1. Always import `@carlosreyesdev/ui/tokens.css` (and optionally `@carlosreyesdev/ui/base.css`) on the server/layout so theme variables are available immediately.
+2. Import component entrypoints in client-only boundaries (`'use client'` / `useEffect` in Next.js, `.client.ts` plugin in Nuxt, `onMount` in SvelteKit).
+3. Optionally prevent Flash of Undefined Custom Elements (FOUC) in your global stylesheet:
+
+```css
+/* Optional: hide undefined custom elements until upgraded */
+:not(:defined) {
+  visibility: hidden;
+}
 ```
 
 ---

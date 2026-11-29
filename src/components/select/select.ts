@@ -18,8 +18,6 @@ export interface SelectOption {
   disabled?: boolean;
 }
 
-let nextSelectId = 0;
-
 /**
  * Accessible native-backed select control with label, hint, and validation states.
  *
@@ -34,7 +32,7 @@ export class CrSelect extends LitElement {
   static override styles = [resetStyles, selectStyles];
 
   private readonly internals = attachFormInternals(this);
-  private readonly fieldId = `cr-select-${++nextSelectId}`;
+  private readonly fieldId = 'cr-select';
   private initialValue?: string;
 
   @query('select')

@@ -12,8 +12,6 @@ export interface CommandItem {
   disabled?: boolean;
 }
 
-let nextCommandId = 0;
-
 /**
  * Keyboard-driven command palette (`⌘K` / `Ctrl+K`) with search filtering and arrow-key navigation.
  *
@@ -33,7 +31,7 @@ let nextCommandId = 0;
 export class CrCommand extends LitElement {
   static override styles = [resetStyles, focusRingStyles, commandStyles];
 
-  private readonly listboxId = `cr-command-list-${++nextCommandId}`;
+  private readonly listboxId = 'cr-command-list';
 
   /** Controls command palette visibility. */
   @property({ type: Boolean, reflect: true })
@@ -69,12 +67,16 @@ export class CrCommand extends LitElement {
 
   override connectedCallback() {
     super.connectedCallback();
-    document.addEventListener('keydown', this.handleGlobalKeydown);
+    if (typeof document !== 'undefined') {
+      document.addEventListener('keydown', this.handleGlobalKeydown);
+    }
   }
 
   override disconnectedCallback() {
     super.disconnectedCallback();
-    document.removeEventListener('keydown', this.handleGlobalKeydown);
+    if (typeof document !== 'undefined') {
+      document.removeEventListener('keydown', this.handleGlobalKeydown);
+    }
   }
 
   protected override firstUpdated() {

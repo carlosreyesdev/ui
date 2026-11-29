@@ -11,8 +11,6 @@ import { tooltipStyles } from './tooltip.styles.js';
 
 export type TooltipPlacement = 'top' | 'bottom' | 'left' | 'right';
 
-let nextTooltipId = 0;
-
 /**
  * Accessible hover and focus tooltip anchored to its slotted trigger element.
  *
@@ -24,7 +22,7 @@ let nextTooltipId = 0;
 export class CrTooltip extends LitElement {
   static override styles = [resetStyles, tooltipStyles];
 
-  private readonly tooltipId = `cr-tooltip-${++nextTooltipId}`;
+  private readonly tooltipId = 'cr-tooltip';
 
   /** Tooltip text content. */
   @property({ type: String })

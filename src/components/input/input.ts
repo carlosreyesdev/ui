@@ -1,5 +1,6 @@
 import { LitElement, html, nothing } from 'lit';
 import { customElement, property, query, state } from 'lit/decorators.js';
+import { live } from 'lit/directives/live.js';
 import {
   attachFormInternals,
   checkControlValidity,
@@ -12,8 +13,6 @@ import { inputStyles } from './input.styles.js';
 
 export type InputSize = 'sm' | 'md' | 'lg';
 export type InputType = 'text' | 'email' | 'password' | 'search' | 'number' | 'url' | 'tel';
-
-let nextInputId = 0;
 
 /**
  * Accessible text input with optional label, hint, error message, clear action, and password toggle.
@@ -34,7 +33,7 @@ export class CrInput extends LitElement {
   static override styles = [resetStyles, focusRingStyles, inputStyles];
 
   private readonly internals = attachFormInternals(this);
-  private readonly inputId = `cr-input-${++nextInputId}`;
+  private readonly inputId = 'cr-input';
   private initialValue?: string;
 
   @query('input')
@@ -222,7 +221,8 @@ export class CrInput extends LitElement {
             id=${this.inputId}
             type=${resolvedType}
             name=${this.name ?? nothing}
-            .value=${this.value}
+            value=${this.value}
+            .value=${live(this.value)}
             placeholder=${this.placeholder}
             ?required=${this.required}
             ?disabled=${this.disabled}

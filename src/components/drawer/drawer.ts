@@ -48,12 +48,16 @@ export class CrDrawer extends LitElement {
 
   override connectedCallback() {
     super.connectedCallback();
-    window.addEventListener('keydown', this.handleWindowKeydown);
+    if (typeof window !== 'undefined') {
+      window.addEventListener('keydown', this.handleWindowKeydown);
+    }
   }
 
   override disconnectedCallback() {
     super.disconnectedCallback();
-    window.removeEventListener('keydown', this.handleWindowKeydown);
+    if (typeof window !== 'undefined') {
+      window.removeEventListener('keydown', this.handleWindowKeydown);
+    }
     unlockScroll(this);
     this.isDialogOpen = false;
   }

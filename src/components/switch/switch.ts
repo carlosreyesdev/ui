@@ -59,7 +59,7 @@ export class CrSwitch extends LitElement {
   value = 'on';
 
   @state()
-  private hasLabel = false;
+  private hasLabel = true;
 
   /** Validates the switch against form constraints. */
   checkValidity(): boolean {

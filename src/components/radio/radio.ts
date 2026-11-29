@@ -42,7 +42,7 @@ export class CrRadio extends LitElement {
   tabIndexValue = -1;
 
   @state()
-  private hasLabel = false;
+  private hasLabel = true;
 
   protected override firstUpdated() {
     const slot = this.renderRoot.querySelector<HTMLSlotElement>('slot');

@@ -3,8 +3,6 @@ import { customElement, property } from 'lit/decorators.js';
 import { focusRingStyles, resetStyles } from '../../styles/shared.js';
 import { accordionItemStyles, accordionStyles } from './accordion.styles.js';
 
-let nextAccordionId = 0;
-
 /**
  * Individual collapsible item used inside `<cr-accordion>`.
  *
@@ -18,7 +16,7 @@ let nextAccordionId = 0;
 export class CrAccordionItem extends LitElement {
   static override styles = [resetStyles, focusRingStyles, accordionItemStyles];
 
-  private readonly itemId = `cr-acc-${++nextAccordionId}`;
+  private readonly itemId = 'cr-acc';
 
   /** Section heading displayed inside the toggle trigger. */
   @property({ type: String })
