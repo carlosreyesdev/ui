@@ -57,7 +57,7 @@ import '@carlosreyesdev/ui/input';
 
 Each entry point registers its custom element(s) as a side effect and exports its class and public types.
 
-## Component Catalog (42 Modules / 48 Elements)
+## Component Catalog (42 Modules / 49 Elements)
 
 Reuse existing `<cr-*>` components instead of hand-building equivalent HTML/CSS widgets.
 
@@ -106,7 +106,7 @@ Reuse existing `<cr-*>` components instead of hand-building equivalent HTML/CSS 
 
 ### Feedback & Overlays
 - `@carlosreyesdev/ui/alert` — `<cr-alert>` (`info`, `success`, `warning`, `danger`, `dismissible`)
-- `@carlosreyesdev/ui/toast` — `<cr-toast>` (auto-dismiss notification; `open`, `show()`, `hide()`)
+- `@carlosreyesdev/ui/toast` — `<cr-toast>` + `<cr-toaster>` + `toast()` helper (auto-dismiss notification & fixed viewport toast stack; `placement`, `max`, `notify()`, `dismiss()`, `clear()`)
 - `@carlosreyesdev/ui/dialog` — `<cr-dialog>` (native `<dialog>` modal; `heading`, `open`, `show()`, `hide()`, `footer` slot)
 - `@carlosreyesdev/ui/drawer` — `<cr-drawer>` (`right`, `left`, `bottom`; `heading`, `open`, `footer` slot)
 - `@carlosreyesdev/ui/popover` — `<cr-popover>` (`trigger` slot + rich default slot; `placement`, `align`)

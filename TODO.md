@@ -13,7 +13,7 @@ Tracking implemented and planned components, foundations, and styling primitives
 
 - [x] `<cr-logo>` — Official brand lockups (`horizontal`, `vertical`, `mark`, `mark-outline`, `safe-area`)
 
-## Components — Implemented (42 modules / 48 elements)
+## Components — Implemented (42 modules / 49 elements)
 
 ### Actions & Navigation
 - [x] `<cr-button>` — Primary, secondary, outline, ghost, danger, loading, and link modes
@@ -57,7 +57,7 @@ Tracking implemented and planned components, foundations, and styling primitives
 
 ### Feedback & Overlays
 - [x] `<cr-alert>` — Status banner (`info`, `success`, `warning`, `danger`, `dismissible`)
-- [x] `<cr-toast>` — Auto-dismissible status notification
+- [x] `<cr-toast>` + `<cr-toaster>` — Auto-dismissible status notification, fixed viewport stack (`placement`, `max`), and imperative `toast()` helper
 - [x] `<cr-dialog>` — Modal dialog with backdrop and Escape handling
 - [x] `<cr-drawer>` — Slide-over side panel (`left`, `right`, `bottom`)
 - [x] `<cr-popover>` — Interactive floating popover for rich content, filters, and mini-profiles

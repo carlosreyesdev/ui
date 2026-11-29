@@ -112,8 +112,13 @@ export type {
 export { CrTextarea } from './textarea/textarea.js';
 export type { TextareaResize } from './textarea/textarea.js';
 
-export { CrToast } from './toast/toast.js';
-export type { ToastVariant } from './toast/toast.js';
+export { CrToast, CrToaster, toast } from './toast/toast.js';
+export type {
+  ToasterPlacement,
+  ToastNotifyOptions,
+  ToastOptions,
+  ToastVariant,
+} from './toast/toast.js';
 
 export { CrTooltip } from './tooltip/tooltip.js';
 export type { TooltipPlacement } from './tooltip/tooltip.js';

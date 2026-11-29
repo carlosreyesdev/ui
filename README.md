@@ -141,7 +141,7 @@ pnpm dev
 
 This repository includes a portable Agent Skill at `skills/carlosreyesdev-ui/` to help coding agents build and style UI consistently with `@carlosreyesdev/ui` in consumer projects:
 
-- **`skills/carlosreyesdev-ui/SKILL.md`** — Setup, tree-shakeable imports, visual identity guidelines, component catalog (42 modules / 48 elements), Web Component gotchas, and instructions to inspect `custom-elements.json` and `dist/tokens.css` as the source of truth.
+- **`skills/carlosreyesdev-ui/SKILL.md`** — Setup, tree-shakeable imports, visual identity guidelines, component catalog (42 modules / 49 elements), Web Component gotchas, and instructions to inspect `custom-elements.json` and `dist/tokens.css` as the source of truth.
 - **`skills/carlosreyesdev-ui/references/`** — Focused guides for framework integrations (`frameworks.md`), semantic tokens & Shadow DOM styling (`tokens-and-theming.md`), and multi-component recipes (`patterns.md`).
 
 Copy or symlink `skills/carlosreyesdev-ui/` into your agent's skills directory (for example, `~/.config/opencode/skills/carlosreyesdev-ui` or `.agents/skills/carlosreyesdev-ui` inside a consumer project).
