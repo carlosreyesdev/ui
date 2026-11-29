@@ -114,7 +114,7 @@ Svelte supports Web Components natively with no extra configuration:
 
 ### Astro
 
-Import styles in the frontmatter and component modules inside a client `<script>`, or enable `@astrojs/lit` for full **Declarative Shadow DOM (DSD)** server rendering:
+Import styles in the frontmatter and component modules inside a client `<script>`:
 
 ```astro
 ---
@@ -165,12 +165,12 @@ import '@carlosreyesdev/ui/input';
 import '@carlosreyesdev/ui/button';
 ```
 
-### Client-Hydrated SSR (Next.js App Router, Nuxt, SvelteKit)
+### Client-Hydrated SSR (Astro, Next.js App Router, Nuxt, SvelteKit)
 
 Frameworks that do not invoke Lit's server renderer send custom element tags as light HTML and upgrade them on the client. To keep first paint smooth:
 
-1. Always import `@carlosreyesdev/ui/tokens.css` (and optionally `@carlosreyesdev/ui/base.css`) on the server/layout so theme variables are available immediately.
-2. Import component entrypoints in client-only boundaries (`'use client'` / `useEffect` in Next.js, `.client.ts` plugin in Nuxt, `onMount` in SvelteKit).
+1. Always import `@carlosreyesdev/ui/tokens.css` (and optionally `@carlosreyesdev/ui/base.css`) on the server/layout (or Astro frontmatter) so theme variables are available immediately.
+2. Import component entrypoints in client-only boundaries (`<script>` in Astro, `'use client'` / `useEffect` in Next.js, `.client.ts` plugin in Nuxt, `onMount` in SvelteKit).
 3. Optionally prevent Flash of Undefined Custom Elements (FOUC) in your global stylesheet:
 
 ```css

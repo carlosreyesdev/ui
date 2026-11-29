@@ -251,7 +251,7 @@ All `<cr-*>` components can be imported safely in Node.js (via Lit 3's DOM shim)
 
 ### Full SSR with `@lit-labs/ssr` (Declarative Shadow DOM)
 
-Use `@lit-labs/ssr` (or `@astrojs/lit` in Astro) to emit `<template shadowrootmode="open">` from the server so components paint styled before JavaScript executes:
+Use `@lit-labs/ssr` to emit `<template shadowrootmode="open">` from the server so components paint styled before JavaScript executes:
 
 ```ts
 // Server
@@ -278,12 +278,12 @@ import '@carlosreyesdev/ui/input';
 import '@carlosreyesdev/ui/button';
 ```
 
-### Client-Hydrated SSR (Next.js App Router, Nuxt, SvelteKit)
+### Client-Hydrated SSR (Astro, Next.js App Router, Nuxt, SvelteKit)
 
 Frameworks that do not run Lit's server renderer send `<cr-*>` tags as light HTML and upgrade them in the browser:
 
-1. Import `@carlosreyesdev/ui/tokens.css` (and optional `@carlosreyesdev/ui/base.css`) in the server layout/root so theme tokens apply immediately.
-2. Import component modules in client-only boundaries (`'use client'` / `useEffect` in Next.js, `.client.ts` plugin in Nuxt, `onMount` in SvelteKit).
+1. Import `@carlosreyesdev/ui/tokens.css` (and optional `@carlosreyesdev/ui/base.css`) in the server layout/root (or Astro frontmatter) so theme tokens apply immediately.
+2. Import component modules in client-only boundaries (`<script>` in Astro, `'use client'` / `useEffect` in Next.js, `.client.ts` plugin in Nuxt, `onMount` in SvelteKit).
 3. Optionally avoid Flash of Undefined Custom Elements (FOUC) in global CSS:
 
 ```css
