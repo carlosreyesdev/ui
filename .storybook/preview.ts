@@ -30,7 +30,15 @@ const preview: Preview = {
     options: {
       storySort: {
         method: 'alphabetical',
-        order: ['Foundations', 'Brand', 'Patterns', 'Components', '*'],
+        order: [
+          'Introduction',
+          ['Getting Started', 'Frameworks & Theming'],
+          'Foundations',
+          'Brand',
+          'Patterns',
+          'Components',
+          '*',
+        ],
       },
     },
     controls: {

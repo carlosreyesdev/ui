@@ -1,0 +1,91 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Introduction/Getting Started" />
+
+# carlosreyesdev-ui
+
+Framework-agnostic Web Components library built with **Lit 3**, **TypeScript**, and **CSS Design Tokens** — designed around the Carlos Reyes visual identity.
+
+- **Standard Web Components:** Encapsulated Shadow DOM custom elements (`<cr-*>`) that work across React 19+, Vue 3, Angular, Svelte, Astro, and Vanilla HTML/JS.
+- **Tree-Shakeable:** Import individual entry points (`carlosreyesdev-ui/button`) or the entire library.
+- **Dark-First Tokens:** Standalone CSS custom properties with built-in dark (default) and light themes.
+- **Accessible & Typed:** Semantic ARIA patterns, keyboard navigation, TypeScript `.d.ts` declarations, and a `custom-elements.json` manifest.
+
+---
+
+## Installation
+
+```bash
+pnpm add carlosreyesdev-ui
+# or
+npm install carlosreyesdev-ui
+```
+
+### Brand Fonts
+
+The design system pairs **Roboto Mono** (headings, code, numeric data, and compact metadata) with **Roboto** (body prose and interface controls), falling back cleanly to system fonts when unavailable.
+
+Include them via Google Fonts or `@fontsource`:
+
+```html
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&family=Roboto:wght@300;400;500;700&display=swap"
+  rel="stylesheet"
+/>
+```
+
+---
+
+## CSS Entry Points
+
+Import `tokens.css` once at the root of your application. `base.css` is optional and wrapped in `@layer cr-base` so host styles or utility frameworks like Tailwind CSS override it cleanly.
+
+```ts
+// Required for theming — zero global CSS side effects
+import 'carlosreyesdev-ui/tokens.css';
+
+// Optional base layer (box-sizing, canvas background, brand typography, focus/selection)
+import 'carlosreyesdev-ui/base.css';
+```
+
+---
+
+## Importing Components
+
+Import only the modules you use for minimal bundle size, or import the root package to register all components:
+
+```ts
+// Recommended: per-component entry points
+import 'carlosreyesdev-ui/button';
+import 'carlosreyesdev-ui/card';
+import 'carlosreyesdev-ui/logo';
+
+// Alternative: register all components
+// import 'carlosreyesdev-ui';
+```
+
+Then render custom elements directly in your HTML or framework templates:
+
+```html
+<cr-card variant="outlined">
+  <div slot="header">
+    <cr-logo variant="horizontal" size="sm"></cr-logo>
+  </div>
+  <p>Reusable components across any web framework.</p>
+  <div slot="footer">
+    <cr-button variant="primary">Get started</cr-button>
+  </div>
+</cr-card>
+```
+
+---
+
+## Navigating This Storybook
+
+- **Introduction** — Installation, framework integration guides, and theming conventions.
+- **Foundations** — Brand palette, semantic color tokens, typography scales, and spacing/radius primitives.
+- **Brand** — Official `<cr-logo>` lockups and safe-area rules.
+- **Patterns** — Multi-component compositions demonstrating real-world layouts.
+- **Components** — Interactive playgrounds and auto-generated API tables (properties, attributes, slots, `cr-*` events, and `::part()` hooks). Use the toolbar theme switcher to test both **dark** and **light** themes.

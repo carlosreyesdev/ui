@@ -1,0 +1,172 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Introduction/Frameworks & Theming" />
+
+# Frameworks & Theming
+
+All `<cr-*>` components dispatch `cr-*` custom events with `{ bubbles: true, composed: true }` so they cross Shadow DOM boundaries cleanly in every framework.
+
+---
+
+## Framework Guides
+
+### Vanilla HTML / JS
+
+```html
+<script type="module">
+  import 'carlosreyesdev-ui/tokens.css';
+  import 'carlosreyesdev-ui/button';
+
+  document.querySelector('cr-button').addEventListener('cr-click', () => {
+    console.log('Clicked!');
+  });
+</script>
+
+<cr-button variant="primary">Run action</cr-button>
+```
+
+### React (19+)
+
+React 19 natively supports Custom Elements, properties, and custom events:
+
+```tsx
+import 'carlosreyesdev-ui/tokens.css';
+import 'carlosreyesdev-ui/button';
+import 'carlosreyesdev-ui/input';
+
+export function ContactForm() {
+  return (
+    <form>
+      <cr-input
+        label="Email"
+        type="email"
+        placeholder="contact@carlosreyes.me"
+        oncr-input={(e: CustomEvent<{ value: string }>) => console.log(e.detail.value)}
+      />
+      <cr-button variant="primary" oncr-click={() => console.log('Submit')}>
+        Send
+      </cr-button>
+    </form>
+  );
+}
+```
+
+### Vue 3
+
+Tell Vue's compiler to treat `cr-*` tags as native custom elements in `vite.config.ts`:
+
+```ts
+vue({
+  template: {
+    compilerOptions: {
+      isCustomElement: (tag) => tag.startsWith('cr-'),
+    },
+  },
+});
+```
+
+```vue
+<script setup lang="ts">
+import 'carlosreyesdev-ui/tokens.css';
+import 'carlosreyesdev-ui/button';
+</script>
+
+<template>
+  <cr-button variant="primary" @cr-click="handleClick">Continue</cr-button>
+</template>
+```
+
+### Angular
+
+Add `CUSTOM_ELEMENTS_SCHEMA` to your standalone component or module:
+
+```ts
+import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import 'carlosreyesdev-ui/button';
+
+@Component({
+  selector: 'app-demo',
+  standalone: true,
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  template: `<cr-button variant="primary" (cr-click)="onClick()">Save</cr-button>`,
+})
+export class DemoComponent {
+  onClick() {
+    console.log('Saved');
+  }
+}
+```
+
+### Svelte
+
+Svelte supports Web Components natively with no extra configuration:
+
+```svelte
+<script lang="ts">
+  import 'carlosreyesdev-ui/tokens.css';
+  import 'carlosreyesdev-ui/switch';
+</script>
+
+<cr-switch on:cr-change={(e) => console.log(e.detail.checked)}>
+  Enable notifications
+</cr-switch>
+```
+
+### Astro
+
+Import styles in the frontmatter and component modules inside a client `<script>`:
+
+```astro
+---
+import 'carlosreyesdev-ui/tokens.css';
+---
+
+<cr-card variant="outlined">
+  <span slot="header">Astro + Web Components</span>
+  <cr-button variant="primary">Launch</cr-button>
+</cr-card>
+
+<script>
+  import 'carlosreyesdev-ui/card';
+  import 'carlosreyesdev-ui/button';
+</script>
+```
+
+---
+
+## Theming & Customization
+
+The library ships with **Dark mode as the default** (`:root`) and a **Light mode** activated via `data-theme="light"` on `<html>` or any container element:
+
+```html
+<!-- Dark (default) -->
+<html data-theme="dark">
+
+<!-- Light -->
+<html data-theme="light">
+```
+
+You can also scope themes to a specific subtree:
+
+```html
+<section data-theme="light">
+  <cr-card variant="outlined">Rendered in light mode inside a dark page.</cr-card>
+</section>
+```
+
+### Overriding Tokens & CSS Parts
+
+Because CSS Custom Properties pierce the Shadow DOM, you can override semantic `--cr-*` tokens globally or per container, and target exposed `::part()` hooks for fine-grained styling:
+
+```css
+:root {
+  --cr-radius-control: var(--cr-radius-sm);
+  --cr-radius-overlay: var(--cr-radius-md);
+}
+
+cr-button::part(base) {
+  letter-spacing: 0.04em;
+}
+```
+
+Explore all available color, typography, and spacing tokens under **Foundations** in the sidebar.
