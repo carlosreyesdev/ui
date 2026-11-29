@@ -1,4 +1,4 @@
-import { copyFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
 
@@ -54,14 +54,25 @@ const componentEntries = Object.fromEntries(
   ]),
 );
 
+let isLibBuild = false;
+let outDir = 'dist';
+
 export default defineConfig({
   plugins: [
     {
       name: 'copy-base-css',
+      apply: 'build',
+      configResolved(config) {
+        isLibBuild = Boolean(config.build.lib);
+        outDir = config.build.outDir;
+      },
       closeBundle() {
+        if (!isLibBuild) return;
+        const targetDir = resolve(import.meta.dirname, outDir);
+        mkdirSync(targetDir, { recursive: true });
         copyFileSync(
           resolve(import.meta.dirname, 'src/styles/base.css'),
-          resolve(import.meta.dirname, 'dist/base.css'),
+          resolve(targetDir, 'base.css'),
         );
       },
     },
