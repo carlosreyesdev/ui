@@ -139,11 +139,16 @@ Stay faithful to the Carlos Reyes design language when writing host-level layout
    - `<cr-tabs>` requires `slot="tab"` on `<cr-tab panel="...">` and matching `name="..."` on `<cr-tab-panel>`.
    - `<cr-dropdown>` and `<cr-popover>` require `slot="trigger"` on the trigger element.
    - `<cr-dialog>` and `<cr-drawer>` use `heading="..."` (not `title`) and `slot="footer"` for actions.
+5. **SSR & Declarative Shadow DOM:**
+   - All components are Node-safe (deterministic Shadow DOM IDs, guarded browser APIs, and `confirm()`/`toast()` no-op cleanly on the server).
+   - Always load `@carlosreyesdev/ui/tokens.css` (and optional `base.css`) on the server/layout so themes apply before hydration.
+   - When using `@lit-labs/ssr` (Declarative Shadow DOM), load `@lit-labs/ssr-client/lit-element-hydrate-support.js` **before** importing `lit` or any component entry point on the client.
+   - In frameworks that do not run Lit SSR (Next.js App Router, Nuxt, SvelteKit), import component entry points in client boundaries (`'use client'`, `.client.ts`, `onMount`).
 
 ## Reference Guides
 
 Load these references as needed for deeper, task-specific guidance:
 
-- `references/frameworks.md` — Framework setup, event binding syntax, passing array/object properties, and TypeScript JSX/template typing for React 19+, Vue 3, Angular, Svelte, Astro, and Vanilla JS.
+- `references/frameworks.md` — Framework setup, SSR & Declarative Shadow DOM recipes (`@lit-labs/ssr`, Astro, Next.js, Nuxt, SvelteKit), event binding syntax, passing array/object properties, and TypeScript JSX/template typing.
 - `references/tokens-and-theming.md` — Complete semantic token map (`--cr-*`), dark/light scoping, `@layer cr-base` coexistence with Tailwind CSS, and `::part()` customization patterns.
 - `references/patterns.md` — Idiomatic multi-component recipes (forms, modals/drawers, KPI dashboards with tables/tabs, dropdowns/popovers, and command palettes).

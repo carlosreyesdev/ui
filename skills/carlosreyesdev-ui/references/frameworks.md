@@ -242,3 +242,53 @@ import '@carlosreyesdev/ui/base.css';
 ```
 
 Note: Because `cr-command` defines `items` with `attribute: false` (same for `cr-segmented-control.options` and `cr-file-upload.files`), always assign them via JS property, never via an HTML attribute string.
+
+---
+
+## SSR & Declarative Shadow DOM
+
+All `<cr-*>` components can be imported safely in Node.js (via Lit 3's DOM shim), use deterministic Shadow DOM IDs to avoid hydration mismatches, and serialize initial form values cleanly (`value` on `<cr-input>`/`<cr-slider>`, `checked` on `<cr-checkbox>`). Imperative helpers (`confirm()`, `toast()`) safely no-op on the server.
+
+### Full SSR with `@lit-labs/ssr` (Declarative Shadow DOM)
+
+Use `@lit-labs/ssr` (or `@astrojs/lit` in Astro) to emit `<template shadowrootmode="open">` from the server so components paint styled before JavaScript executes:
+
+```ts
+// Server
+import { render } from '@lit-labs/ssr';
+import { collectResult } from '@lit-labs/ssr/lib/render-result.js';
+import { html } from 'lit';
+import '@carlosreyesdev/ui/button';
+import '@carlosreyesdev/ui/input';
+
+const htmlString = await collectResult(
+  render(html`
+    <cr-input label="Email" value="contact@carlosreyes.me"></cr-input>
+    <cr-button variant="primary">Subscribe</cr-button>
+  `),
+);
+```
+
+On the client, load `@lit-labs/ssr-client/lit-element-hydrate-support.js` **before** importing `lit` or any `@carlosreyesdev/ui` module so Lit hydrates existing Declarative Shadow Roots in place:
+
+```ts
+// Client entry point (load hydrate support first)
+import '@lit-labs/ssr-client/lit-element-hydrate-support.js';
+import '@carlosreyesdev/ui/input';
+import '@carlosreyesdev/ui/button';
+```
+
+### Client-Hydrated SSR (Next.js App Router, Nuxt, SvelteKit)
+
+Frameworks that do not run Lit's server renderer send `<cr-*>` tags as light HTML and upgrade them in the browser:
+
+1. Import `@carlosreyesdev/ui/tokens.css` (and optional `@carlosreyesdev/ui/base.css`) in the server layout/root so theme tokens apply immediately.
+2. Import component modules in client-only boundaries (`'use client'` / `useEffect` in Next.js, `.client.ts` plugin in Nuxt, `onMount` in SvelteKit).
+3. Optionally avoid Flash of Undefined Custom Elements (FOUC) in global CSS:
+
+```css
+/* Optional: hide undefined custom elements until upgraded */
+:not(:defined) {
+  visibility: hidden;
+}
+```

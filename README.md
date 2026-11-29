@@ -2,7 +2,7 @@
 
 Framework-agnostic Web Components library built with **Lit 3**, **TypeScript**, and **CSS Design Tokens** — designed around the Carlos Reyes visual identity.
 
-Works natively in **React 19+, Vue 3, Angular, Svelte, Astro, and Vanilla HTML/JS** with tree-shakeable per-component entry points, dark/light theming, Shadow DOM encapsulation, and TypeScript / `custom-elements.json` metadata.
+Works natively in **React 19+, Vue 3, Angular, Svelte, Astro, and Vanilla HTML/JS** with tree-shakeable per-component entry points, **SSR & Declarative Shadow DOM** support, dark/light theming, Shadow DOM encapsulation, and TypeScript / `custom-elements.json` metadata.
 
 **Storybook:** [ui.carlosreyes.me](https://ui.carlosreyes.me)
 
@@ -95,9 +95,16 @@ All custom events (`cr-*`) are dispatched with `{ bubbles: true, composed: true 
 | **Vue 3** | Set `isCustomElement: (tag) => tag.startsWith('cr-')` in Vite/Vue compiler options | `<cr-button @cr-click="fn" />` |
 | **Angular** | Add `CUSTOM_ELEMENTS_SCHEMA` to component/module `schemas` | `<cr-button (cr-click)="fn()">` |
 | **Svelte** | None | `<cr-switch on:cr-change={fn} />` |
-| **Astro** | Import CSS in frontmatter and components in `<script>` | Standard DOM listeners |
+| **Astro** | Import CSS in frontmatter and components in `<script>` (or `@astrojs/lit` for DSD SSR) | Standard DOM listeners |
 
-See **Introduction → Frameworks & Theming** in Storybook for copy-paste examples per framework.
+### SSR & Declarative Shadow DOM
+
+All components are safe to import in Node.js, emit deterministic Shadow DOM IDs, and serialize initial form values cleanly for **Declarative Shadow DOM (`<template shadowrootmode="open">`)**:
+
+- **Full SSR (Declarative Shadow DOM):** Render on the server with `@lit-labs/ssr` (or `@astrojs/lit`) and load `@lit-labs/ssr-client/lit-element-hydrate-support.js` on the client **before** importing any `@carlosreyesdev/ui` module.
+- **Client-hydrated SSR (Next.js App Router, Nuxt, SvelteKit):** Import `@carlosreyesdev/ui/tokens.css` on the server/layout and import component modules inside client boundaries (`'use client'`, `.client.ts`, `onMount`).
+
+See **Introduction → Frameworks & Theming** in Storybook for copy-paste examples per framework and SSR setup.
 
 ---
 
@@ -155,7 +162,7 @@ Requires `pnpm` (`pnpm@12.23.0` pinned in `package.json`).
 ```bash
 pnpm install           # Install dependencies
 pnpm dev               # Build CEM & start Storybook (http://localhost:6006)
-pnpm test              # Run Vitest suite (components + skill catalog sync check)
+pnpm test              # Run Vitest suite (components, Node SSR/DSD, and skill sync)
 pnpm typecheck         # Type-check with TypeScript
 pnpm build             # Build dist/, .d.ts declarations, and custom-elements.json
 pnpm build-storybook   # Build static Storybook to storybook-static/
