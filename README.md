@@ -117,6 +117,17 @@ pnpm dev
 
 ---
 
+## AI Agent Skill
+
+This repository includes a portable Agent Skill at `skills/carlosreyesdev-ui/` to help coding agents build and style UI consistently with `carlosreyesdev-ui` in consumer projects:
+
+- **`skills/carlosreyesdev-ui/SKILL.md`** — Setup, tree-shakeable imports, visual identity guidelines, component catalog (42 modules / 48 elements), Web Component gotchas, and instructions to inspect `custom-elements.json` and `dist/tokens.css` as the source of truth.
+- **`skills/carlosreyesdev-ui/references/`** — Focused guides for framework integrations (`frameworks.md`), semantic tokens & Shadow DOM styling (`tokens-and-theming.md`), and multi-component recipes (`patterns.md`).
+
+Copy or symlink `skills/carlosreyesdev-ui/` into your agent's skills directory (for example, `~/.config/opencode/skills/carlosreyesdev-ui` or `.agents/skills/carlosreyesdev-ui` inside a consumer project).
+
+---
+
 ## Development
 
 Requires `pnpm` (`pnpm@12.23.0` pinned in `package.json`).
@@ -124,7 +135,7 @@ Requires `pnpm` (`pnpm@12.23.0` pinned in `package.json`).
 ```bash
 pnpm install           # Install dependencies
 pnpm dev               # Build CEM & start Storybook (http://localhost:6006)
-pnpm test              # Run Vitest suite (happy-dom)
+pnpm test              # Run Vitest suite (components + skill catalog sync check)
 pnpm typecheck         # Type-check with TypeScript
 pnpm build             # Build dist/, .d.ts declarations, and custom-elements.json
 pnpm build-storybook   # Build static Storybook to storybook-static/
@@ -136,6 +147,7 @@ pnpm build-storybook   # Build static Storybook to storybook-static/
 - `src/tokens/` — CSS custom properties (colors, typography, spacing, dark/light themes)
 - `src/styles/` — shared Shadow DOM styles (`shared.ts`) and optional host base layer (`base.css`)
 - `src/docs/`, `src/foundations/`, `src/patterns/` — Storybook documentation, token specs, and showcase patterns
+- `skills/carlosreyesdev-ui/` — consumer Agent Skill (`SKILL.md` + `references/`) verified against `package.json` and `src/components/` by `skills/skill.test.mjs`
 
 ---
 
