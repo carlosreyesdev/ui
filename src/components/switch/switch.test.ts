@@ -36,4 +36,14 @@ describe('cr-switch', () => {
     expect(el.checked).toBe(false);
     expect(handler).not.toHaveBeenCalled();
   });
+
+  it('shows the label part only when slot content is provided', async () => {
+    const withLabel = await mount<CrSwitch>('<cr-switch>Dark mode</cr-switch>');
+    expect(withLabel.shadowRoot!.querySelector('[part="label"]')!.hasAttribute('hidden')).toBe(
+      false,
+    );
+
+    const empty = await mount<CrSwitch>('<cr-switch aria-label="Toggle"></cr-switch>');
+    expect(empty.shadowRoot!.querySelector('[part="label"]')!.hasAttribute('hidden')).toBe(true);
+  });
 });

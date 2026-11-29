@@ -28,4 +28,14 @@ describe('cr-checkbox', () => {
     const el = await mount<CrCheckbox>('<cr-checkbox invalid>Accept</cr-checkbox>');
     expect(el.shadowRoot!.querySelector('input')!.getAttribute('aria-invalid')).toBe('true');
   });
+
+  it('shows the label part only when slot content is provided', async () => {
+    const withLabel = await mount<CrCheckbox>('<cr-checkbox>Accept terms</cr-checkbox>');
+    expect(withLabel.shadowRoot!.querySelector('[part="label"]')!.hasAttribute('hidden')).toBe(
+      false,
+    );
+
+    const empty = await mount<CrCheckbox>('<cr-checkbox aria-label="Select row"></cr-checkbox>');
+    expect(empty.shadowRoot!.querySelector('[part="label"]')!.hasAttribute('hidden')).toBe(true);
+  });
 });

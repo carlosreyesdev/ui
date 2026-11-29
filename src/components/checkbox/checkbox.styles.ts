@@ -15,7 +15,7 @@ export const checkboxStyles = css`
     user-select: none;
     font-family: var(--cr-font-sans, 'Roboto', sans-serif);
     font-size: var(--cr-text-sm, 0.875rem);
-    line-height: var(--cr-leading-tight, 1.25);
+    line-height: max(1.125rem, calc(1em * var(--cr-leading-tight, 1.25)));
     color: var(--cr-text, #ffffff);
   }
 
@@ -70,5 +70,14 @@ export const checkboxStyles = css`
 
   .box--invalid {
     border-color: var(--cr-danger, #f05252);
+  }
+
+  .label {
+    text-box-trim: trim-both;
+    text-box-edge: cap alphabetic;
+  }
+
+  .label[hidden] {
+    display: none;
   }
 `;

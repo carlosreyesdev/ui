@@ -48,4 +48,21 @@ describe('cr-radio-group', () => {
 
     expect(group.value).toBe('c');
   });
+
+  it('shows the radio label part only when slot content is provided', async () => {
+    const group = await mount<CrRadioGroup>(`
+      <cr-radio-group value="a">
+        <cr-radio value="a">Option A</cr-radio>
+        <cr-radio value="b" aria-label="Option B"></cr-radio>
+      </cr-radio-group>
+    `);
+
+    const radios = group.querySelectorAll<CrRadio>('cr-radio');
+    expect(radios[0].shadowRoot!.querySelector('[part="label"]')!.hasAttribute('hidden')).toBe(
+      false,
+    );
+    expect(radios[1].shadowRoot!.querySelector('[part="label"]')!.hasAttribute('hidden')).toBe(
+      true,
+    );
+  });
 });

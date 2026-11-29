@@ -1,5 +1,5 @@
 import { LitElement, html, nothing } from 'lit';
-import { customElement, property } from 'lit/decorators.js';
+import { customElement, property, state } from 'lit/decorators.js';
 import { resetStyles } from '../../styles/shared.js';
 import { radioGroupStyles, radioStyles } from './radio.styles.js';
 
@@ -12,6 +12,7 @@ export type RadioOrientation = 'vertical' | 'horizontal';
  * @slot - Option label text.
  * @csspart base - Radio root container.
  * @csspart control - Circular radio indicator.
+ * @csspart label - Option label text container.
  */
 @customElement('cr-radio')
 export class CrRadio extends LitElement {
@@ -32,6 +33,26 @@ export class CrRadio extends LitElement {
   /** Roving tabindex controlled by the parent group. */
   @property({ type: Number })
   tabIndexValue = -1;
+
+  @state()
+  private hasLabel = false;
+
+  protected override firstUpdated() {
+    const slot = this.renderRoot.querySelector<HTMLSlotElement>('slot');
+    if (slot) this.syncLabel(slot);
+  }
+
+  private syncLabel(slot: HTMLSlotElement) {
+    this.hasLabel = slot
+      .assignedNodes({ flatten: true })
+      .some(
+        (node) => node.nodeType === Node.ELEMENT_NODE || (node.textContent?.trim().length ?? 0) > 0,
+      );
+  }
+
+  private handleSlotChange(event: Event) {
+    this.syncLabel(event.target as HTMLSlotElement);
+  }
 
   focusControl() {
     this.renderRoot.querySelector<HTMLElement>('[role="radio"]')?.focus();
@@ -70,7 +91,9 @@ export class CrRadio extends LitElement {
         <span part="control" class="control ${this.checked ? 'control--checked' : ''}">
           <span class="dot" aria-hidden="true"></span>
         </span>
-        <slot></slot>
+        <span part="label" class="label" ?hidden=${!this.hasLabel}>
+          <slot @slotchange=${this.handleSlotChange}></slot>
+        </span>
       </div>
     `;
   }

@@ -51,7 +51,7 @@ export const radioStyles = css`
     user-select: none;
     font-family: var(--cr-font-sans, 'Roboto', sans-serif);
     font-size: var(--cr-text-sm, 0.875rem);
-    line-height: var(--cr-leading-tight, 1.25);
+    line-height: max(1.125rem, calc(1em * var(--cr-leading-tight, 1.25)));
     color: var(--cr-text, #ffffff);
   }
 
@@ -103,5 +103,14 @@ export const radioStyles = css`
   .control--checked .dot {
     opacity: 1;
     transform: scale(1);
+  }
+
+  .label {
+    text-box-trim: trim-both;
+    text-box-edge: cap alphabetic;
+  }
+
+  .label[hidden] {
+    display: none;
   }
 `;
