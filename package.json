@@ -219,7 +219,7 @@
     "design-tokens"
   ],
   "author": "carlosreyesdev <contact@carlosreyes.me>",
-  "license": "ISC",
+  "license": "UNLICENSED",
   "devEngines": {
     "packageManager": {
       "name": "pnpm",

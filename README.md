@@ -10,7 +10,7 @@ Works natively in **React 19+, Vue 3, Angular, Svelte, Astro, and Vanilla HTML/J
 
 ## Installation
 
-`@carlosreyesdev/ui` is published privately on **GitHub Packages**.
+`@carlosreyesdev/ui` is published on **GitHub Packages** for personal projects.
 
 ### 1. Configure `.npmrc`
 
@@ -183,4 +183,6 @@ pnpm build-storybook   # Build static Storybook to storybook-static/
 
 ## License
 
-ISC © [carlosreyesdev](mailto:contact@carlosreyes.me)
+All rights reserved © [carlosreyesdev](mailto:contact@carlosreyes.me).
+
+This repository is publicly visible for reference only. It is **not** open source, does not grant permission to copy, modify, redistribute, or use the code or brand assets, and is not accepting external contributions. See [LICENSE](./LICENSE) for details.
