@@ -40,7 +40,7 @@ Include them via Google Fonts or `@fontsource`:
 
 ## CSS Entry Points
 
-Import `tokens.css` once at the root of your application. `base.css` is optional and wrapped in `@layer cr-base` so host styles or utility frameworks like Tailwind CSS override it cleanly.
+Import `tokens.css` once at the root of your application. Both `base.css` (`@layer cr-base`) and `prose.css` (`@layer cr-prose`) are optional and layered so host styles or utility frameworks like Tailwind CSS override them cleanly.
 
 ```ts
 // Required for theming — zero global CSS side effects
@@ -48,7 +48,12 @@ import '@carlosreyesdev/ui/tokens.css';
 
 // Optional base layer (box-sizing, canvas background, brand typography, focus/selection)
 import '@carlosreyesdev/ui/base.css';
+
+// Optional Markdown/MDX prose typography (exposes `.cr-prose`, opt out via `.not-cr-prose`)
+import '@carlosreyesdev/ui/prose.css';
 ```
+
+Apply `class="cr-prose"` to any container holding rendered Markdown or MDX HTML to get consistent headings, paragraphs, links, lists, GFM task lists, blockquotes, inline code, code blocks, keycaps, figures, and horizontally scrollable tables that coexist safely with embedded `<cr-*>` components.
 
 ---
 

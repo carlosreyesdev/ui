@@ -282,7 +282,7 @@ import '@carlosreyesdev/ui/button';
 
 Frameworks that do not run Lit's server renderer send `<cr-*>` tags as light HTML and upgrade them in the browser:
 
-1. Import `@carlosreyesdev/ui/tokens.css` (and optional `@carlosreyesdev/ui/base.css`) in the server layout/root (or Astro frontmatter) so theme tokens apply immediately.
+1. Import `@carlosreyesdev/ui/tokens.css` (and optional `@carlosreyesdev/ui/base.css` / `@carlosreyesdev/ui/prose.css`) in the server layout/root (or Astro frontmatter) so theme tokens and Markdown prose styles apply immediately.
 2. Import component modules in client-only boundaries (`<script>` in Astro, `'use client'` / `useEffect` in Next.js, `.client.ts` plugin in Nuxt, `onMount` in SvelteKit).
 3. Optionally avoid Flash of Undefined Custom Elements (FOUC) in global CSS:
 

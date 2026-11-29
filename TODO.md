@@ -6,7 +6,8 @@ Tracking implemented and planned components, foundations, and styling primitives
 
 - [x] Design Tokens (`@carlosreyesdev/ui/tokens.css` — colors, typography, spacing, dark/light themes)
 - [x] Optional Base Layer (`@carlosreyesdev/ui/base.css` — `@layer cr-base`)
-- [x] Storybook Foundations (Colors, Typography, Spacing)
+- [x] Optional Prose Layer (`@carlosreyesdev/ui/prose.css` — `@layer cr-prose`, `.cr-prose` for Markdown/MDX)
+- [x] Storybook Foundations (Colors, Typography, Spacing, Prose)
 - [x] Custom Elements Manifest (`custom-elements.json`)
 
 ## Brand

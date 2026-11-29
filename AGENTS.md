@@ -20,7 +20,7 @@ Use `pnpm` (`pnpm@12.23.0` is pinned in `package.json`). No linter or formatter 
 - Always run `pnpm build` (not `build:types` before `vite build`): `vite build` sets `emptyOutDir: true` and wipes `dist/` before `tsc -p tsconfig.build.json` emits `.d.ts` files.
 - `dist/`, `storybook-static/`, and `custom-elements.json` are generated and gitignored — never hand-edit them.
 - `.storybook/preview.ts` and `.storybook/cem-arg-types.ts` statically import `custom-elements.json`. Run `pnpm run build:cem` before invoking Storybook directly or after editing component props/JSDoc while Storybook is running.
-- `vite.config.ts` bundles `src/tokens/index.css` (via `src/index.ts`) into `dist/tokens.css`, copies `src/styles/base.css` to `dist/base.css` via `copy-base-css`, and externalizes `lit`.
+- `vite.config.ts` bundles `src/tokens/index.css` (via `src/index.ts`) into `dist/tokens.css`, copies `src/styles/base.css` and `src/styles/prose.css` to `dist/base.css` and `dist/prose.css` via `copy-optional-css`, and externalizes `lit`.
 
 ## Architecture & Adding Components
 
@@ -28,6 +28,7 @@ Use `pnpm` (`pnpm@12.23.0` is pinned in `package.json`). No linter or formatter 
 - `src/tokens/` — CSS custom properties (`colors.css`, `typography.css`, `spacing.css`, `themes.css`, aggregated in `index.css`). Dark theme is `:root` default; light theme uses `[data-theme='light']`.
 - `src/styles/shared.ts` — shared Shadow DOM `resetStyles` (includes `prefers-reduced-motion`) and `focusRingStyles` (`css` tagged templates).
 - `src/styles/base.css` — optional host-app base layer wrapped in `@layer cr-base`.
+- `src/styles/prose.css` — optional Markdown/MDX prose layer wrapped in `@layer cr-prose` (`.cr-prose`, opt-out `.not-cr-prose`), using `--cr-*` tokens without clobbering embedded `<cr-*>` components.
 - `src/foundations/` and `src/patterns/` — Storybook-only token documentation and system showcase stories.
 - `src/test/fixture.ts` — `mount<T>(markup)` and `cleanup()` test helpers.
 - `src/test/ssr.test.ts` — Node-environment (`// @vitest-environment node`) SSR & Declarative Shadow DOM test suite using `@lit-labs/ssr`.

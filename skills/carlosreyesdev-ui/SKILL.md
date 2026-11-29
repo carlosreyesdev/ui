@@ -1,6 +1,6 @@
 ---
 name: carlosreyesdev-ui
-description: Use when building, styling, or migrating UI in any project that uses the `@carlosreyesdev/ui` Lit 3 Web Components library (`<cr-*>` custom elements, `--cr-*` CSS design tokens, `@carlosreyesdev/ui/tokens.css`, or `@carlosreyesdev/ui/base.css`). Covers setup, per-component tree-shakeable imports, dark/light theming, Shadow DOM customization, framework integration (React 19+, Vue 3, Angular, Svelte, Astro, Vanilla), and consulting `custom-elements.json` as the source of truth.
+description: Use when building, styling, or migrating UI in any project that uses the `@carlosreyesdev/ui` Lit 3 Web Components library (`<cr-*>` custom elements, `--cr-*` CSS design tokens, `@carlosreyesdev/ui/tokens.css`, `@carlosreyesdev/ui/base.css`, or `@carlosreyesdev/ui/prose.css`). Covers setup, per-component tree-shakeable imports, Markdown/MDX prose styling (`.cr-prose`), dark/light theming, Shadow DOM customization, framework integration (React 19+, Vue 3, Angular, Svelte, Astro, Vanilla), and consulting `custom-elements.json` as the source of truth.
 ---
 
 # @carlosreyesdev/ui Consumer Guide
@@ -30,6 +30,10 @@ import '@carlosreyesdev/ui/tokens.css';
 // Optional base layer (box-sizing, canvas background, brand typography, focus/selection)
 // Wrapped in `@layer cr-base` so host CSS and Tailwind override it cleanly
 import '@carlosreyesdev/ui/base.css';
+
+// Optional Markdown/MDX prose layer (exposes `.cr-prose`, opt out via `.not-cr-prose`)
+// Wrapped in `@layer cr-prose` using `--cr-*` tokens without clobbering `<cr-*>` components
+import '@carlosreyesdev/ui/prose.css';
 ```
 
 ### 2. Load Brand Fonts
@@ -123,7 +127,7 @@ Stay faithful to the Carlos Reyes design language when writing host-level layout
 - **Semantic tokens only:** Use `--cr-bg`, `--cr-surface`, `--cr-surface-elevated`, `--cr-text`, `--cr-text-secondary`, `--cr-text-muted`, `--cr-border`, `--cr-accent`, etc. Avoid hardcoding hex values so both dark and light themes preserve WCAG AA contrast.
 - **Color hierarchy:** Mint (`--cr-accent` / `#33DFBD`) is the primary interactive accent. Violet (`--cr-secondary` / `#7F65EF`) is strictly for secondary support details and highlights — never as the primary CTA color.
 - **Sharp geometry:** Default rectangular surfaces and controls use `0px` radius (`--cr-radius-control`, `--cr-radius-overlay`). Do not add generic `8px`/`12px` rounded cards unless explicitly overriding `--cr-radius-*`. Reserve `--cr-radius-full` for circular affordances (avatars, dots, switches).
-- **Typography split:** Use `--cr-font-display` / `--cr-font-label` (`Roboto Mono`) for headings, code, numbers/KPIs, and uppercase/compact metadata; use `--cr-font-sans` (`Roboto`) for body copy and form inputs. Prefer `<cr-heading>` and `<cr-text>` over unstyled `<h*>` / `<p>`.
+- **Typography split:** Use `--cr-font-display` / `--cr-font-label` (`Roboto Mono`) for headings, code, numbers/KPIs, and uppercase/compact metadata; use `--cr-font-sans` (`Roboto`) for body copy and form inputs. Prefer `<cr-heading>` and `<cr-text>` for UI surfaces, or import `@carlosreyesdev/ui/prose.css` and wrap rendered Markdown/MDX HTML in `.cr-prose`.
 
 ## Critical Web Component Gotchas
 
@@ -141,7 +145,7 @@ Stay faithful to the Carlos Reyes design language when writing host-level layout
    - `<cr-dialog>` and `<cr-drawer>` use `heading="..."` (not `title`) and `slot="footer"` for actions.
 5. **SSR & Declarative Shadow DOM:**
    - All components are Node-safe (deterministic Shadow DOM IDs, guarded browser APIs, and `confirm()`/`toast()` no-op cleanly on the server).
-   - Always load `@carlosreyesdev/ui/tokens.css` (and optional `base.css`) on the server/layout so themes apply before hydration.
+   - Always load `@carlosreyesdev/ui/tokens.css` (and optional `base.css` / `prose.css`) on the server/layout so themes and prose styles apply before hydration.
    - When using `@lit-labs/ssr` (Declarative Shadow DOM), load `@lit-labs/ssr-client/lit-element-hydrate-support.js` **before** importing `lit` or any component entry point on the client.
    - In frameworks that do not run Lit SSR (Next.js App Router, Nuxt, SvelteKit), import component entry points in client boundaries (`'use client'`, `.client.ts`, `onMount`).
 
@@ -150,5 +154,5 @@ Stay faithful to the Carlos Reyes design language when writing host-level layout
 Load these references as needed for deeper, task-specific guidance:
 
 - `references/frameworks.md` — Framework setup, SSR & Declarative Shadow DOM recipes (`@lit-labs/ssr`, Astro, Next.js, Nuxt, SvelteKit), event binding syntax, passing array/object properties, and TypeScript JSX/template typing.
-- `references/tokens-and-theming.md` — Complete semantic token map (`--cr-*`), dark/light scoping, `@layer cr-base` coexistence with Tailwind CSS, and `::part()` customization patterns.
-- `references/patterns.md` — Idiomatic multi-component recipes (forms, modals/drawers, KPI dashboards with tables/tabs, dropdowns/popovers, and command palettes).
+- `references/tokens-and-theming.md` — Complete semantic token map (`--cr-*`), dark/light scoping, `@layer cr-base` / `@layer cr-prose` coexistence with Tailwind CSS, and `::part()` customization patterns.
+- `references/patterns.md` — Idiomatic multi-component recipes (forms, modals/drawers, KPI dashboards with tables/tabs, dropdowns/popovers, command palettes, and `.cr-prose` Markdown/MDX documents).

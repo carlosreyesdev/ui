@@ -169,7 +169,7 @@ import '@carlosreyesdev/ui/button';
 
 Frameworks that do not invoke Lit's server renderer send custom element tags as light HTML and upgrade them on the client. To keep first paint smooth:
 
-1. Always import `@carlosreyesdev/ui/tokens.css` (and optionally `@carlosreyesdev/ui/base.css`) on the server/layout (or Astro frontmatter) so theme variables are available immediately.
+1. Always import `@carlosreyesdev/ui/tokens.css` (and optionally `@carlosreyesdev/ui/base.css` / `@carlosreyesdev/ui/prose.css`) on the server/layout (or Astro frontmatter) so theme variables and prose typography are available immediately.
 2. Import component entrypoints in client-only boundaries (`<script>` in Astro, `'use client'` / `useEffect` in Next.js, `.client.ts` plugin in Nuxt, `onMount` in SvelteKit).
 3. Optionally prevent Flash of Undefined Custom Elements (FOUC) in your global stylesheet:
 

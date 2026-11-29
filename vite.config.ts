@@ -60,7 +60,7 @@ let outDir = 'dist';
 export default defineConfig({
   plugins: [
     {
-      name: 'copy-base-css',
+      name: 'copy-optional-css',
       apply: 'build',
       configResolved(config) {
         isLibBuild = Boolean(config.build.lib);
@@ -70,10 +70,12 @@ export default defineConfig({
         if (!isLibBuild) return;
         const targetDir = resolve(import.meta.dirname, outDir);
         mkdirSync(targetDir, { recursive: true });
-        copyFileSync(
-          resolve(import.meta.dirname, 'src/styles/base.css'),
-          resolve(targetDir, 'base.css'),
-        );
+        for (const file of ['base.css', 'prose.css']) {
+          copyFileSync(
+            resolve(import.meta.dirname, `src/styles/${file}`),
+            resolve(targetDir, file),
+          );
+        }
       },
     },
   ],

@@ -192,3 +192,39 @@ palette.addEventListener('cr-select', (event: Event) => {
   }
 });
 ```
+
+## 7. Markdown / MDX Article with Embedded `<cr-*>` Components
+
+Import `@carlosreyesdev/ui/prose.css` (after `tokens.css`) and wrap rendered Markdown/MDX HTML in `.cr-prose`. Reading width defaults to `--cr-measure-base` (`65ch`), dark/light mode switches automatically via `data-theme`, and embedded `<cr-*>` components retain their Shadow DOM and named-slot styling:
+
+```ts
+import '@carlosreyesdev/ui/tokens.css';
+import '@carlosreyesdev/ui/prose.css';
+import '@carlosreyesdev/ui/alert';
+import '@carlosreyesdev/ui/card';
+import '@carlosreyesdev/ui/button';
+```
+
+```html
+<article class="cr-prose">
+  <h1>Release Notes</h1>
+  <p>
+    Upgrade with <code>pnpm up @carlosreyesdev/ui</code> or press <kbd>⌘</kbd> + <kbd>K</kbd> to
+    browse components.
+  </p>
+
+  <cr-alert variant="info" heading="Layered opt-in CSS">
+    <code>@layer cr-prose</code> coexists cleanly with Tailwind utilities and embedded Web Components.
+  </cr-alert>
+
+  <h2>Checklist</h2>
+  <ul class="contains-task-list">
+    <li class="task-list-item"><input type="checkbox" checked disabled /> Load <code>tokens.css</code></li>
+    <li class="task-list-item"><input type="checkbox" checked disabled /> Wrap Markdown in <code>.cr-prose</code></li>
+  </ul>
+
+  <div class="not-cr-prose">
+    <!-- Custom HTML inside .not-cr-prose opts out of prose rules -->
+  </div>
+</article>
+```

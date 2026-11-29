@@ -61,6 +61,9 @@ import '@carlosreyesdev/ui/tokens.css';
 // Wrapped in `@layer cr-base` so host styles or Tailwind can override it cleanly
 import '@carlosreyesdev/ui/base.css';
 
+// Optional prose layer for Markdown/MDX HTML via `.cr-prose` (wrapped in `@layer cr-prose`)
+import '@carlosreyesdev/ui/prose.css';
+
 // Option A: Import individual components (tree-shakeable)
 import '@carlosreyesdev/ui/button';
 import '@carlosreyesdev/ui/card';
@@ -172,7 +175,7 @@ pnpm build-storybook   # Build static Storybook to storybook-static/
 
 - `src/components/<name>/` — Lit component, styles, Vitest tests, and Storybook stories
 - `src/tokens/` — CSS custom properties (colors, typography, spacing, dark/light themes)
-- `src/styles/` — shared Shadow DOM styles (`shared.ts`) and optional host base layer (`base.css`)
+- `src/styles/` — shared Shadow DOM styles (`shared.ts`), optional host base layer (`base.css`), and optional Markdown/MDX prose layer (`prose.css`)
 - `src/docs/`, `src/foundations/`, `src/patterns/` — Storybook documentation, token specs, and showcase patterns
 - `skills/carlosreyesdev-ui/` — consumer Agent Skill (`SKILL.md` + `references/`) verified against `package.json` and `src/components/` by `skills/skill.test.mjs`
 

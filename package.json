@@ -195,7 +195,8 @@
       "import": "./dist/components/tooltip.js"
     },
     "./tokens.css": "./dist/tokens.css",
-    "./base.css": "./dist/base.css"
+    "./base.css": "./dist/base.css",
+    "./prose.css": "./dist/prose.css"
   },
   "scripts": {
     "dev": "pnpm run build:cem && storybook dev -p 6006",
