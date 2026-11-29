@@ -7,21 +7,17 @@ export const dropdownStyles = css`
   }
 
   .menu {
-    position: absolute;
-    top: calc(100% + 4px);
-    left: 0;
+    position: fixed;
+    inset: auto;
+    margin: 0;
     z-index: var(--cr-z-dropdown, 100);
     min-width: 180px;
+    max-width: calc(100vw - var(--cr-space-4, 1rem));
     padding: var(--cr-space-1, 0.25rem) 0;
     background-color: var(--cr-surface, #121212);
     border: var(--cr-border-width, 1px) solid var(--cr-border-strong, #464d54);
     border-radius: var(--cr-radius-overlay, 0px);
     box-shadow: var(--cr-shadow-md);
-  }
-
-  .menu--end {
-    left: auto;
-    right: 0;
   }
 `;
 

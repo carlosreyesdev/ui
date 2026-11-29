@@ -1,5 +1,11 @@
 import { LitElement, html } from 'lit';
-import { customElement, property, state } from 'lit/decorators.js';
+import { customElement, property, query, state } from 'lit/decorators.js';
+import {
+  hideTopLayer,
+  positionFloating,
+  showTopLayer,
+  startFloatingAutoUpdate,
+} from '../../internal/floating.js';
 import { resetStyles } from '../../styles/shared.js';
 import { tooltipStyles } from './tooltip.styles.js';
 
@@ -35,6 +41,54 @@ export class CrTooltip extends LitElement {
   @state()
   private open = false;
 
+  @query('.trigger')
+  private triggerEl?: HTMLElement;
+
+  @query('[part="tooltip"]')
+  private tooltipEl?: HTMLElement;
+
+  private stopAutoUpdate?: () => void;
+
+  override disconnectedCallback() {
+    super.disconnectedCallback();
+    this.cleanupFloating();
+  }
+
+  protected override updated(changed: Map<string, unknown>) {
+    if (changed.has('open')) {
+      if (this.open) {
+        this.activateFloating();
+      } else {
+        this.cleanupFloating();
+      }
+    } else if (this.open && changed.has('placement')) {
+      if (this.triggerEl && this.tooltipEl) {
+        positionFloating(this.triggerEl, this.tooltipEl, {
+          placement: this.placement,
+          align: 'center',
+          offset: 6,
+        });
+      }
+    }
+  }
+
+  private activateFloating() {
+    this.cleanupFloating();
+    if (!this.triggerEl || !this.tooltipEl) return;
+    showTopLayer(this.tooltipEl);
+    this.stopAutoUpdate = startFloatingAutoUpdate(this.triggerEl, this.tooltipEl, () => ({
+      placement: this.placement,
+      align: 'center',
+      offset: 6,
+    }));
+  }
+
+  private cleanupFloating() {
+    this.stopAutoUpdate?.();
+    this.stopAutoUpdate = undefined;
+    hideTopLayer(this.tooltipEl);
+  }
+
   private show() {
     if (this.disabled || !this.content) return;
     this.open = true;
@@ -65,6 +119,7 @@ export class CrTooltip extends LitElement {
       </span>
       <span
         part="tooltip"
+        popover="manual"
         id=${this.tooltipId}
         role="tooltip"
         aria-hidden=${this.open ? 'false' : 'true'}

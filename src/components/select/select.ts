@@ -1,5 +1,12 @@
 import { LitElement, html, nothing } from 'lit';
-import { customElement, property } from 'lit/decorators.js';
+import { customElement, property, query } from 'lit/decorators.js';
+import {
+  attachFormInternals,
+  checkControlValidity,
+  reportControlValidity,
+  setFormValue,
+  syncFormValidity,
+} from '../../internal/form.js';
 import { resetStyles } from '../../styles/shared.js';
 import { selectStyles } from './select.styles.js';
 
@@ -23,9 +30,15 @@ let nextSelectId = 0;
  */
 @customElement('cr-select')
 export class CrSelect extends LitElement {
+  static formAssociated = true;
   static override styles = [resetStyles, selectStyles];
 
+  private readonly internals = attachFormInternals(this);
   private readonly fieldId = `cr-select-${++nextSelectId}`;
+  private initialValue?: string;
+
+  @query('select')
+  private selectEl?: HTMLSelectElement;
 
   /** Visible label rendered above the select. */
   @property({ type: String })
@@ -66,6 +79,65 @@ export class CrSelect extends LitElement {
   /** Disables user interaction. */
   @property({ type: Boolean, reflect: true })
   disabled = false;
+
+  /** Validates the select against form constraints. */
+  checkValidity(): boolean {
+    return checkControlValidity(this.internals, {
+      anchor: this.selectEl,
+      customError: this.error,
+      required: this.required,
+      valueMissing: !this.value,
+      nativeControl: this.selectEl,
+    });
+  }
+
+  /** Reports constraint validation status to the user. */
+  reportValidity(): boolean {
+    return reportControlValidity(this.internals, {
+      anchor: this.selectEl,
+      customError: this.error,
+      required: this.required,
+      valueMissing: !this.value,
+      nativeControl: this.selectEl,
+    });
+  }
+
+  protected override firstUpdated() {
+    this.initialValue = this.value;
+    this.syncFormState();
+  }
+
+  protected override updated(changed: Map<string, unknown>) {
+    if (
+      changed.has('value') ||
+      changed.has('disabled') ||
+      changed.has('required') ||
+      changed.has('error') ||
+      changed.has('options')
+    ) {
+      this.syncFormState();
+    }
+  }
+
+  protected formResetCallback() {
+    this.value = this.initialValue ?? '';
+    this.syncFormState();
+  }
+
+  protected formDisabledCallback(disabled: boolean) {
+    this.disabled = disabled;
+  }
+
+  private syncFormState() {
+    setFormValue(this.internals, this.disabled ? null : this.value);
+    syncFormValidity(this.internals, {
+      anchor: this.selectEl,
+      customError: this.error,
+      required: this.required,
+      valueMissing: !this.value,
+      nativeControl: this.selectEl,
+    });
+  }
 
   private handleChange(event: Event) {
     const select = event.target as HTMLSelectElement;

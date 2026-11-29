@@ -53,4 +53,34 @@ describe('cr-button', () => {
     expect(button).not.toBeNull();
     expect(button!.disabled).toBe(true);
   });
+
+  it('submits and resets ancestor native forms based on type unless cr-click is prevented', async () => {
+    const form = document.createElement('form');
+    form.innerHTML = `
+      <input name="email" value="initial@carlosreyes.me" />
+      <cr-button type="submit">Submit</cr-button>
+      <cr-button type="reset">Reset</cr-button>
+    `;
+    document.body.appendChild(form);
+
+    const submitBtn = form.querySelector<CrButton>('cr-button[type="submit"]')!;
+    const resetBtn = form.querySelector<CrButton>('cr-button[type="reset"]')!;
+    await Promise.all([submitBtn.updateComplete, resetBtn.updateComplete]);
+
+    const onSubmit = vi.fn((e: Event) => e.preventDefault());
+    form.addEventListener('submit', onSubmit);
+
+    submitBtn.shadowRoot!.querySelector('button')!.click();
+    expect(onSubmit).toHaveBeenCalledTimes(1);
+
+    // Calling preventDefault on cr-click suppresses native form submission
+    submitBtn.addEventListener('cr-click', (e) => e.preventDefault(), { once: true });
+    submitBtn.shadowRoot!.querySelector('button')!.click();
+    expect(onSubmit).toHaveBeenCalledTimes(1);
+
+    const nativeInput = form.querySelector<HTMLInputElement>('input')!;
+    nativeInput.value = 'changed@carlosreyes.me';
+    resetBtn.shadowRoot!.querySelector('button')!.click();
+    expect(nativeInput.value).toBe('initial@carlosreyes.me');
+  });
 });

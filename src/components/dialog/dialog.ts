@@ -1,7 +1,25 @@
 import { LitElement, html, nothing } from 'lit';
 import { customElement, property, query, state } from 'lit/decorators.js';
+import { lockScroll, unlockScroll } from '../../internal/scroll-lock.js';
 import { focusRingStyles, resetStyles } from '../../styles/shared.js';
 import { dialogStyles } from './dialog.styles.js';
+
+export type ConfirmVariant = 'primary' | 'danger';
+
+export interface ConfirmOptions {
+  /** Dialog header title. Defaults to `'Confirm action'`. */
+  heading?: string;
+  /** Descriptive confirmation message shown in the dialog body. */
+  message: string;
+  /** Label for the confirm action button. Defaults to `'Confirm'`. */
+  confirmLabel?: string;
+  /** Label for the cancel action button. Defaults to `'Cancel'`. */
+  cancelLabel?: string;
+  /** Visual tone for the confirm button. Defaults to `'primary'`. */
+  variant?: ConfirmVariant;
+  /** Closes and resolves `false` when clicking the backdrop. Defaults to `true`. */
+  closeOnBackdrop?: boolean;
+}
 
 /**
  * Accessible modal dialog built on the native `<dialog>` element.
@@ -38,6 +56,15 @@ export class CrDialog extends LitElement {
   @state()
   private hasFooter = false;
 
+  private previousActiveElement: HTMLElement | null = null;
+  private isDialogOpen = false;
+
+  override disconnectedCallback() {
+    super.disconnectedCallback();
+    unlockScroll(this);
+    this.isDialogOpen = false;
+  }
+
   protected override firstUpdated() {
     this.syncFooter();
     this.syncDialogState();
@@ -56,19 +83,33 @@ export class CrDialog extends LitElement {
 
   private syncDialogState() {
     if (!this.dialogEl) return;
-    if (this.open && !this.dialogEl.open) {
-      if (typeof this.dialogEl.showModal === 'function') {
-        this.dialogEl.showModal();
-      } else {
-        this.dialogEl.setAttribute('open', '');
+    if (this.open && !this.isDialogOpen) {
+      this.isDialogOpen = true;
+      this.previousActiveElement =
+        document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      lockScroll(this);
+      if (!this.dialogEl.open) {
+        if (typeof this.dialogEl.showModal === 'function') {
+          this.dialogEl.showModal();
+        } else {
+          this.dialogEl.setAttribute('open', '');
+        }
       }
       this.dispatchEvent(new CustomEvent('cr-open', { bubbles: true, composed: true }));
-    } else if (!this.open && this.dialogEl.open) {
-      if (typeof this.dialogEl.close === 'function') {
-        this.dialogEl.close();
-      } else {
-        this.dialogEl.removeAttribute('open');
+    } else if (!this.open && this.isDialogOpen) {
+      this.isDialogOpen = false;
+      unlockScroll(this);
+      if (this.dialogEl.open) {
+        if (typeof this.dialogEl.close === 'function') {
+          this.dialogEl.close();
+        } else {
+          this.dialogEl.removeAttribute('open');
+        }
       }
+      if (this.previousActiveElement?.isConnected) {
+        this.previousActiveElement.focus();
+      }
+      this.previousActiveElement = null;
     }
   }
 
@@ -125,6 +166,60 @@ export class CrDialog extends LitElement {
       </dialog>
     `;
   }
+}
+
+/**
+ * Opens an imperative confirmation dialog backed by `<cr-dialog>` and resolves
+ * to `true` when confirmed or `false` when cancelled/dismissed.
+ */
+export function confirm(options: ConfirmOptions): Promise<boolean> {
+  if (typeof document === 'undefined') return Promise.resolve(false);
+
+  return new Promise<boolean>((resolve) => {
+    const dialog = document.createElement('cr-dialog');
+    dialog.heading = options.heading ?? 'Confirm action';
+    dialog.closeOnBackdrop = options.closeOnBackdrop ?? true;
+
+    const messageEl = document.createElement('p');
+    messageEl.setAttribute('data-cr-confirm-message', '');
+    messageEl.textContent = options.message;
+
+    const cancelBtn = document.createElement('button');
+    cancelBtn.type = 'button';
+    cancelBtn.slot = 'footer';
+    cancelBtn.setAttribute('data-cr-confirm-action', 'cancel');
+    cancelBtn.textContent = options.cancelLabel ?? 'Cancel';
+
+    const confirmBtn = document.createElement('button');
+    confirmBtn.type = 'button';
+    confirmBtn.slot = 'footer';
+    confirmBtn.setAttribute('data-cr-confirm-action', 'confirm');
+    confirmBtn.setAttribute('data-variant', options.variant ?? 'primary');
+    confirmBtn.textContent = options.confirmLabel ?? 'Confirm';
+
+    dialog.append(messageEl, cancelBtn, confirmBtn);
+
+    let settled = false;
+    const finish = (result: boolean) => {
+      if (settled) return;
+      settled = true;
+      dialog.open = false;
+      dialog.remove();
+      resolve(result);
+    };
+
+    cancelBtn.addEventListener('click', () => finish(false));
+    confirmBtn.addEventListener('click', () => finish(true));
+    dialog.addEventListener('cr-close', () => finish(false));
+
+    const container = document.body ?? document.documentElement;
+    container?.appendChild(dialog);
+    dialog.open = true;
+
+    void dialog.updateComplete.then(() => {
+      if (!settled) confirmBtn.focus();
+    });
+  });
 }
 
 declare global {

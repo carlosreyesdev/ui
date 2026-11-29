@@ -1,5 +1,12 @@
 import { LitElement, html, nothing } from 'lit';
-import { customElement, property, state } from 'lit/decorators.js';
+import { customElement, property, query, state } from 'lit/decorators.js';
+import {
+  attachFormInternals,
+  checkControlValidity,
+  reportControlValidity,
+  setFormValue,
+  syncFormValidity,
+} from '../../internal/form.js';
 import { resetStyles } from '../../styles/shared.js';
 import { checkboxStyles } from './checkbox.styles.js';
 
@@ -15,7 +22,14 @@ import { checkboxStyles } from './checkbox.styles.js';
  */
 @customElement('cr-checkbox')
 export class CrCheckbox extends LitElement {
+  static formAssociated = true;
   static override styles = [resetStyles, checkboxStyles];
+
+  private readonly internals = attachFormInternals(this);
+  private initialChecked = false;
+
+  @query('input[type="checkbox"]')
+  private inputEl?: HTMLInputElement;
 
   /** Checked state. */
   @property({ type: Boolean, reflect: true })
@@ -37,6 +51,10 @@ export class CrCheckbox extends LitElement {
   @property({ type: String })
   name?: string;
 
+  /** Marks the checkbox as required for form validation. */
+  @property({ type: Boolean, reflect: true })
+  required = false;
+
   /** Native value attribute. */
   @property({ type: String })
   value = 'on';
@@ -44,9 +62,59 @@ export class CrCheckbox extends LitElement {
   @state()
   private hasLabel = false;
 
+  /** Validates the checkbox against form constraints. */
+  checkValidity(): boolean {
+    return checkControlValidity(this.internals, {
+      anchor: this.inputEl,
+      required: this.required,
+      valueMissing: !this.checked,
+    });
+  }
+
+  /** Reports constraint validation status to the user. */
+  reportValidity(): boolean {
+    return reportControlValidity(this.internals, {
+      anchor: this.inputEl,
+      required: this.required,
+      valueMissing: !this.checked,
+    });
+  }
+
   protected override firstUpdated() {
+    this.initialChecked = this.checked;
     const slot = this.renderRoot.querySelector<HTMLSlotElement>('slot');
     if (slot) this.syncLabel(slot);
+    this.syncFormState();
+  }
+
+  protected override updated(changed: Map<string, unknown>) {
+    if (
+      changed.has('checked') ||
+      changed.has('value') ||
+      changed.has('disabled') ||
+      changed.has('required')
+    ) {
+      this.syncFormState();
+    }
+  }
+
+  protected formResetCallback() {
+    this.checked = this.initialChecked;
+    this.indeterminate = false;
+    this.syncFormState();
+  }
+
+  protected formDisabledCallback(disabled: boolean) {
+    this.disabled = disabled;
+  }
+
+  private syncFormState() {
+    setFormValue(this.internals, !this.disabled && this.checked ? this.value : null);
+    syncFormValidity(this.internals, {
+      anchor: this.inputEl,
+      required: this.required,
+      valueMissing: !this.checked,
+    });
   }
 
   private syncLabel(slot: HTMLSlotElement) {

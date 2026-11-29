@@ -1,5 +1,11 @@
 import { LitElement, html, nothing } from 'lit';
-import { customElement, property } from 'lit/decorators.js';
+import { customElement, property, query } from 'lit/decorators.js';
+import {
+  hideTopLayer,
+  positionFloating,
+  showTopLayer,
+  startFloatingAutoUpdate,
+} from '../../internal/floating.js';
 import { resetStyles } from '../../styles/shared.js';
 import { dropdownStyles, menuItemStyles } from './dropdown.styles.js';
 
@@ -81,6 +87,14 @@ export class CrDropdown extends LitElement {
   @property({ type: String, reflect: true })
   align: DropdownAlign = 'start';
 
+  @query('.trigger')
+  private triggerEl?: HTMLElement;
+
+  @query('[part="menu"]')
+  private menuEl?: HTMLElement;
+
+  private stopAutoUpdate?: () => void;
+
   override connectedCallback() {
     super.connectedCallback();
     this.addEventListener('cr-menu-select', this.handleItemSelect as EventListener);
@@ -91,6 +105,50 @@ export class CrDropdown extends LitElement {
     super.disconnectedCallback();
     this.removeEventListener('cr-menu-select', this.handleItemSelect as EventListener);
     document.removeEventListener('click', this.handleOutsideClick);
+    this.cleanupFloating();
+  }
+
+  protected override updated(changed: Map<string, unknown>) {
+    if (changed.has('open')) {
+      if (this.open) {
+        this.activateFloating();
+      } else {
+        this.cleanupFloating();
+      }
+    } else if (this.open && changed.has('align')) {
+      if (this.triggerEl && this.menuEl) {
+        positionFloating(this.triggerEl, this.menuEl, {
+          placement: 'bottom',
+          align: this.align,
+          offset: 4,
+        });
+      }
+    }
+  }
+
+  private activateFloating() {
+    this.cleanupFloating();
+    if (!this.triggerEl || !this.menuEl) return;
+    showTopLayer(this.menuEl);
+    this.stopAutoUpdate = startFloatingAutoUpdate(this.triggerEl, this.menuEl, () => ({
+      placement: 'bottom',
+      align: this.align,
+      offset: 4,
+    }));
+  }
+
+  private cleanupFloating() {
+    this.stopAutoUpdate?.();
+    this.stopAutoUpdate = undefined;
+    hideTopLayer(this.menuEl);
+  }
+
+  private focusTrigger() {
+    const slot = this.renderRoot.querySelector<HTMLSlotElement>('slot[name="trigger"]');
+    const assigned = slot?.assignedElements({ flatten: true })[0];
+    if (assigned instanceof HTMLElement) {
+      assigned.focus();
+    }
   }
 
   private handleOutsideClick = (event: MouseEvent) => {
@@ -119,6 +177,7 @@ export class CrDropdown extends LitElement {
     if (event.key === 'Escape' && this.open) {
       event.preventDefault();
       this.open = false;
+      this.focusTrigger();
       return;
     }
 
@@ -151,6 +210,7 @@ export class CrDropdown extends LitElement {
         ? html`
             <div
               part="menu"
+              popover="manual"
               class="menu ${this.align === 'end' ? 'menu--end' : ''}"
               role="menu"
               @keydown=${this.handleKeydown}

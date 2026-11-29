@@ -30,7 +30,8 @@ export type { CommandItem } from './command/command.js';
 export { CrCopyButton } from './copy-button/copy-button.js';
 export type { CopyButtonSize, CopyButtonVariant } from './copy-button/copy-button.js';
 
-export { CrDialog } from './dialog/dialog.js';
+export { CrDialog, confirm } from './dialog/dialog.js';
+export type { ConfirmOptions, ConfirmVariant } from './dialog/dialog.js';
 
 export { CrDivider } from './divider/divider.js';
 export type { DividerOrientation } from './divider/divider.js';

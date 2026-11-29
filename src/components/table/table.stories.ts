@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/web-components-vite';
 import { html, nothing } from 'lit';
 import './table.js';
+import '../badge/badge.js';
 import type { SortDirection, TableColumn } from './table.js';
 
 const columns: TableColumn[] = [
@@ -80,4 +81,32 @@ export const EmptyState: Story = {
       empty-text="No matching components found."
     ></cr-table>
   `,
+};
+
+export const CustomCellRenderer: Story = {
+  render: () => {
+    const customColumns: TableColumn[] = [
+      { key: 'component', label: 'Component', sortable: true },
+      {
+        key: 'status',
+        label: 'Status',
+        sortable: true,
+        render: (value) => html`
+          <cr-badge size="sm" variant=${value === 'stable' ? 'mint' : 'violet'}>
+            ${String(value)}
+          </cr-badge>
+        `,
+      },
+      { key: 'gzip', label: 'Gzip (kB)', sortable: true, align: 'right' },
+    ];
+    const customRows = [
+      { component: '<cr-button>', status: 'stable', gzip: 1.95 },
+      { component: '<cr-drawer>', status: 'stable', gzip: 1.87 },
+      { component: '<cr-toaster>', status: 'new', gzip: 2.31 },
+    ];
+
+    return html`
+      <cr-table style="max-width: 680px;" .columns=${customColumns} .rows=${customRows}></cr-table>
+    `;
+  },
 };

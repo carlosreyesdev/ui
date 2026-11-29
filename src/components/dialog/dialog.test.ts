@@ -1,10 +1,13 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, mount } from '../../test/fixture.js';
-import './dialog.js';
+import { confirm } from './dialog.js';
 import type { CrDialog } from './dialog.js';
 
 describe('cr-dialog', () => {
-  afterEach(cleanup);
+  afterEach(() => {
+    document.documentElement.style.overflow = '';
+    cleanup();
+  });
 
   it('opens and closes programmatically and emits composed cr-open and cr-close', async () => {
     const el = await mount<CrDialog>('<cr-dialog heading="Confirm">Body</cr-dialog>');
@@ -16,12 +19,14 @@ describe('cr-dialog', () => {
     el.show();
     await el.updateComplete;
     expect(el.open).toBe(true);
+    expect(document.documentElement.style.overflow).toBe('hidden');
     expect(openHandler).toHaveBeenCalledTimes(1);
     expect((openHandler.mock.calls[0][0] as CustomEvent).composed).toBe(true);
 
     el.shadowRoot!.querySelector<HTMLButtonElement>('[aria-label="Close dialog"]')!.click();
     await el.updateComplete;
     expect(el.open).toBe(false);
+    expect(document.documentElement.style.overflow).toBe('');
     expect(closeHandler).toHaveBeenCalledTimes(1);
     expect((closeHandler.mock.calls[0][0] as CustomEvent).composed).toBe(true);
   });
@@ -36,5 +41,47 @@ describe('cr-dialog', () => {
 
     expect(el.open).toBe(false);
     expect(closeHandler).toHaveBeenCalledTimes(1);
+  });
+
+  it('confirm() helper resolves true on confirm and cleans up the dialog', async () => {
+    const promise = confirm({
+      heading: 'Delete project',
+      message: 'This action cannot be undone.',
+      confirmLabel: 'Delete',
+      variant: 'danger',
+    });
+
+    const dialog = document.querySelector<CrDialog>('cr-dialog')!;
+    expect(dialog).not.toBeNull();
+    await dialog.updateComplete;
+
+    const confirmBtn = dialog.querySelector<HTMLButtonElement>(
+      'button[data-cr-confirm-action="confirm"]',
+    )!;
+    expect(confirmBtn.textContent).toBe('Delete');
+    expect(confirmBtn.getAttribute('data-variant')).toBe('danger');
+
+    confirmBtn.click();
+    const result = await promise;
+
+    expect(result).toBe(true);
+    expect(document.querySelector('cr-dialog')).toBeNull();
+    expect(document.documentElement.style.overflow).toBe('');
+  });
+
+  it('confirm() helper resolves false on cancel or Escape dismissal', async () => {
+    const p1 = confirm({ message: 'Discard draft?' });
+    const d1 = document.querySelector<CrDialog>('cr-dialog')!;
+    await d1.updateComplete;
+    d1.querySelector<HTMLButtonElement>('button[data-cr-confirm-action="cancel"]')!.click();
+    expect(await p1).toBe(false);
+    expect(document.querySelector('cr-dialog')).toBeNull();
+
+    const p2 = confirm({ message: 'Discard draft?' });
+    const d2 = document.querySelector<CrDialog>('cr-dialog')!;
+    await d2.updateComplete;
+    d2.shadowRoot!.querySelector('dialog')!.dispatchEvent(new Event('cancel', { cancelable: true }));
+    expect(await p2).toBe(false);
+    expect(document.querySelector('cr-dialog')).toBeNull();
   });
 });

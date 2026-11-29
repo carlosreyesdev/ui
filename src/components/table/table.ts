@@ -10,6 +10,8 @@ export interface TableColumn {
   label: string;
   sortable?: boolean;
   align?: 'left' | 'center' | 'right';
+  /** Optional custom cell renderer returning text or a Lit template result. */
+  render?: (value: unknown, row: Record<string, unknown>, rowIndex: number) => unknown;
 }
 
 /**
@@ -40,6 +42,10 @@ export class CrTable extends LitElement {
   /** Current sort direction. */
   @property({ type: String, attribute: 'sort-direction' })
   sortDirection: SortDirection = 'asc';
+
+  /** Disables client-side row sorting so the host can sort externally on `cr-sort` (e.g. server-side). */
+  @property({ type: Boolean, attribute: 'manual-sort' })
+  manualSort = false;
 
   /** Applies subtle alternating row shading. */
   @property({ type: Boolean, reflect: true })
@@ -72,7 +78,7 @@ export class CrTable extends LitElement {
   }
 
   private getSortedRows(): Record<string, unknown>[] {
-    if (!this.sortKey) return this.rows;
+    if (this.manualSort || !this.sortKey) return this.rows;
     const key = this.sortKey;
     const factor = this.sortDirection === 'asc' ? 1 : -1;
     return [...this.rows].sort((a, b) => {
@@ -141,12 +147,15 @@ export class CrTable extends LitElement {
                   </tr>
                 `
               : sortedRows.map(
-                  (row) => html`
+                  (row, rowIndex) => html`
                     <tr>
                       ${this.columns.map((col) => {
                         const alignClass =
                           col.align && col.align !== 'left' ? `align-${col.align}` : '';
-                        return html`<td class=${alignClass}>${row[col.key] ?? ''}</td>`;
+                        const content = col.render
+                          ? col.render(row[col.key], row, rowIndex)
+                          : (row[col.key] ?? '');
+                        return html`<td class=${alignClass}>${content}</td>`;
                       })}
                     </tr>
                   `,

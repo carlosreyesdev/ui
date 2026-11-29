@@ -5,24 +5,41 @@ export const drawerStyles = css`
     display: contents;
   }
 
-  .backdrop {
-    position: fixed;
-    inset: 0;
-    z-index: var(--cr-z-overlay, 400);
-    background-color: var(--cr-backdrop, rgb(10 10 10 / 0.72));
-    backdrop-filter: blur(2px);
+  dialog.dialog {
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: inherit;
+    max-width: none;
+    max-height: none;
+    width: 100vw;
+    height: 100dvh;
+    overflow: visible;
+  }
+
+  dialog.dialog:not([open]) {
+    display: none;
+  }
+
+  dialog.dialog[open] {
     display: flex;
   }
 
-  .backdrop--right {
+  dialog.dialog::backdrop {
+    background-color: var(--cr-backdrop, rgb(10 10 10 / 0.72));
+    backdrop-filter: blur(2px);
+  }
+
+  dialog.dialog--right[open] {
     justify-content: flex-end;
   }
 
-  .backdrop--left {
+  dialog.dialog--left[open] {
     justify-content: flex-start;
   }
 
-  .backdrop--bottom {
+  dialog.dialog--bottom[open] {
     align-items: flex-end;
   }
 

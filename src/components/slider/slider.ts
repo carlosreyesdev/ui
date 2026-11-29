@@ -1,5 +1,12 @@
 import { LitElement, html, nothing } from 'lit';
-import { customElement, property } from 'lit/decorators.js';
+import { customElement, property, query } from 'lit/decorators.js';
+import {
+  attachFormInternals,
+  checkControlValidity,
+  reportControlValidity,
+  setFormValue,
+  syncFormValidity,
+} from '../../internal/form.js';
 import { focusRingStyles, resetStyles } from '../../styles/shared.js';
 import { sliderStyles } from './slider.styles.js';
 
@@ -19,9 +26,15 @@ let nextSliderId = 0;
  */
 @customElement('cr-slider')
 export class CrSlider extends LitElement {
+  static formAssociated = true;
   static override styles = [resetStyles, focusRingStyles, sliderStyles];
 
+  private readonly internals = attachFormInternals(this);
   private readonly inputId = `cr-slider-${++nextSliderId}`;
+  private initialValue = 50;
+
+  @query('input[type="range"]')
+  private inputEl?: HTMLInputElement;
 
   /** Visible label for the slider. */
   @property({ type: String })
@@ -62,6 +75,56 @@ export class CrSlider extends LitElement {
   /** Optional form field name. */
   @property({ type: String })
   name?: string;
+
+  /** Validates the slider against form constraints. */
+  checkValidity(): boolean {
+    return checkControlValidity(this.internals, {
+      anchor: this.inputEl,
+      nativeControl: this.inputEl,
+    });
+  }
+
+  /** Reports constraint validation status to the user. */
+  reportValidity(): boolean {
+    return reportControlValidity(this.internals, {
+      anchor: this.inputEl,
+      nativeControl: this.inputEl,
+    });
+  }
+
+  protected override firstUpdated() {
+    this.initialValue = this.value;
+    this.syncFormState();
+  }
+
+  protected override updated(changed: Map<string, unknown>) {
+    if (
+      changed.has('value') ||
+      changed.has('disabled') ||
+      changed.has('min') ||
+      changed.has('max') ||
+      changed.has('step')
+    ) {
+      this.syncFormState();
+    }
+  }
+
+  protected formResetCallback() {
+    this.value = this.initialValue;
+    this.syncFormState();
+  }
+
+  protected formDisabledCallback(disabled: boolean) {
+    this.disabled = disabled;
+  }
+
+  private syncFormState() {
+    setFormValue(this.internals, this.disabled ? null : String(this.value));
+    syncFormValidity(this.internals, {
+      anchor: this.inputEl,
+      nativeControl: this.inputEl,
+    });
+  }
 
   private get progressPercent(): number {
     if (this.max <= this.min) return 0;

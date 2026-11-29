@@ -88,4 +88,58 @@ export const dialogStyles = css`
   .hidden {
     display: none;
   }
+
+  ::slotted(p[data-cr-confirm-message]) {
+    margin: 0;
+  }
+
+  ::slotted(button[data-cr-confirm-action]) {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--cr-space-2, 0.5rem) var(--cr-space-4, 1rem);
+    border-radius: var(--cr-radius-control, 0px);
+    border: var(--cr-border-width, 1px) solid transparent;
+    font-family: var(--cr-font-label, 'Roboto Mono', monospace);
+    font-size: var(--cr-text-xs, 0.75rem);
+    font-weight: var(--cr-font-medium, 500);
+    line-height: 1.25;
+    cursor: pointer;
+    transition:
+      background-color var(--cr-duration-fast, 120ms) var(--cr-ease-default, ease),
+      border-color var(--cr-duration-fast, 120ms) var(--cr-ease-default, ease),
+      color var(--cr-duration-fast, 120ms) var(--cr-ease-default, ease);
+  }
+
+  ::slotted(button[data-cr-confirm-action='cancel']) {
+    background: transparent;
+    border-color: var(--cr-border-strong, #464d54);
+    color: var(--cr-text, #ffffff);
+  }
+
+  ::slotted(button[data-cr-confirm-action='cancel']:hover) {
+    background-color: var(--cr-surface-elevated, #2b2b2b);
+  }
+
+  ::slotted(button[data-cr-confirm-action='confirm'][data-variant='primary']) {
+    background-color: var(--cr-accent, #33dfbd);
+    border-color: var(--cr-accent, #33dfbd);
+    color: var(--cr-accent-contrast, #0a0a0a);
+  }
+
+  ::slotted(button[data-cr-confirm-action='confirm'][data-variant='primary']:hover) {
+    background-color: var(--cr-accent-hover, #2cc8a9);
+    border-color: var(--cr-accent-hover, #2cc8a9);
+  }
+
+  ::slotted(button[data-cr-confirm-action='confirm'][data-variant='danger']) {
+    background-color: var(--cr-danger, #f05252);
+    border-color: var(--cr-danger, #f05252);
+    color: #ffffff;
+  }
+
+  ::slotted(button[data-cr-confirm-action='confirm'][data-variant='danger']:hover) {
+    opacity: 0.9;
+  }
 `;

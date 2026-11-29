@@ -1,5 +1,12 @@
 import { LitElement, html, nothing } from 'lit';
 import { customElement, property, query, state } from 'lit/decorators.js';
+import {
+  attachFormInternals,
+  checkControlValidity,
+  reportControlValidity,
+  setFormValue,
+  syncFormValidity,
+} from '../../internal/form.js';
 import { focusRingStyles, resetStyles } from '../../styles/shared.js';
 import { fileUploadStyles } from './file-upload.styles.js';
 
@@ -24,11 +31,18 @@ function formatBytes(bytes: number): string {
  */
 @customElement('cr-file-upload')
 export class CrFileUpload extends LitElement {
+  static formAssociated = true;
   static override styles = [resetStyles, focusRingStyles, fileUploadStyles];
+
+  private readonly internals = attachFormInternals(this);
 
   /** Primary prompt displayed inside the dropzone. */
   @property({ type: String })
   label = 'Drop files here or click to browse';
+
+  /** Native form field name. */
+  @property({ type: String })
+  name?: string;
 
   /** Secondary helper text (e.g., accepted formats or max file size). */
   @property({ type: String })
@@ -41,6 +55,10 @@ export class CrFileUpload extends LitElement {
   /** Allows selecting multiple files. */
   @property({ type: Boolean, reflect: true })
   multiple = false;
+
+  /** Marks at least one file as required for form validation. */
+  @property({ type: Boolean, reflect: true })
+  required = false;
 
   /** Disables file selection and drag-and-drop. */
   @property({ type: Boolean, reflect: true })
@@ -62,6 +80,74 @@ export class CrFileUpload extends LitElement {
 
   @query('input[type="file"]')
   private inputEl!: HTMLInputElement;
+
+  @query('[part="dropzone"]')
+  private dropzoneEl?: HTMLElement;
+
+  /** Validates the file upload against form constraints. */
+  checkValidity(): boolean {
+    return checkControlValidity(this.internals, {
+      anchor: this.dropzoneEl,
+      required: this.required,
+      valueMissing: this.files.length === 0,
+    });
+  }
+
+  /** Reports constraint validation status to the user. */
+  reportValidity(): boolean {
+    return reportControlValidity(this.internals, {
+      anchor: this.dropzoneEl,
+      required: this.required,
+      valueMissing: this.files.length === 0,
+    });
+  }
+
+  protected override firstUpdated() {
+    this.syncFormState();
+  }
+
+  protected override updated(changed: Map<string, unknown>) {
+    if (
+      changed.has('files') ||
+      changed.has('disabled') ||
+      changed.has('required') ||
+      changed.has('name')
+    ) {
+      this.syncFormState();
+    }
+  }
+
+  protected formResetCallback() {
+    this.files = [];
+    this.errorMessage = '';
+    if (this.inputEl) this.inputEl.value = '';
+    this.syncFormState();
+  }
+
+  protected formDisabledCallback(disabled: boolean) {
+    this.disabled = disabled;
+  }
+
+  private syncFormState() {
+    if (this.disabled || this.files.length === 0) {
+      setFormValue(this.internals, null);
+    } else if (this.files.length === 1) {
+      setFormValue(this.internals, this.files[0]);
+    } else {
+      const data = new FormData();
+      const fieldName = this.name || 'files';
+      for (const file of this.files) {
+        data.append(fieldName, file);
+      }
+      setFormValue(this.internals, data);
+    }
+
+    syncFormValidity(this.internals, {
+      anchor: this.dropzoneEl,
+      required: this.required,
+      valueMissing: this.files.length === 0,
+    });
+  }
 
   /** Clears all selected files and error state. */
   clear() {

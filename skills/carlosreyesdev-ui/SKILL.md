@@ -107,8 +107,8 @@ Reuse existing `<cr-*>` components instead of hand-building equivalent HTML/CSS 
 ### Feedback & Overlays
 - `@carlosreyesdev/ui/alert` — `<cr-alert>` (`info`, `success`, `warning`, `danger`, `dismissible`)
 - `@carlosreyesdev/ui/toast` — `<cr-toast>` + `<cr-toaster>` + `toast()` helper (auto-dismiss notification & fixed viewport toast stack; `placement`, `max`, `notify()`, `dismiss()`, `clear()`)
-- `@carlosreyesdev/ui/dialog` — `<cr-dialog>` (native `<dialog>` modal; `heading`, `open`, `show()`, `hide()`, `footer` slot)
-- `@carlosreyesdev/ui/drawer` — `<cr-drawer>` (`right`, `left`, `bottom`; `heading`, `open`, `footer` slot)
+- `@carlosreyesdev/ui/dialog` — `<cr-dialog>` + `confirm()` helper (native `<dialog>` modal with scroll lock & imperative `confirm(options) -> Promise<boolean>`)
+- `@carlosreyesdev/ui/drawer` — `<cr-drawer>` (native top-layer `<dialog>` slide-over panel: `right`, `left`, `bottom`; scroll lock & focus restore)
 - `@carlosreyesdev/ui/popover` — `<cr-popover>` (`trigger` slot + rich default slot; `placement`, `align`)
 - `@carlosreyesdev/ui/tooltip` — `<cr-tooltip>` (hover/focus tooltip wrapping a trigger)
 - `@carlosreyesdev/ui/progress` — `<cr-progress>` (determinate or indeterminate progress bar)

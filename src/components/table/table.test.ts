@@ -1,3 +1,4 @@
+import { html } from 'lit';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, mount } from '../../test/fixture.js';
 import './table.js';
@@ -54,5 +55,39 @@ describe('cr-table', () => {
     const slot = el.shadowRoot!.querySelector<HTMLSlotElement>('slot[name="empty"]');
     expect(slot).not.toBeNull();
     expect(slot!.assignedElements()[0]?.textContent).toBe('Create your first deployment');
+  });
+
+  it('supports manual-sort without client-side reordering', async () => {
+    const el = await mount<CrTable>('<cr-table manual-sort></cr-table>');
+    el.columns = [{ key: 'name', label: 'Name', sortable: true }];
+    el.rows = [{ name: 'Beta' }, { name: 'Alpha' }];
+    await el.updateComplete;
+
+    const handler = vi.fn();
+    el.addEventListener('cr-sort', handler);
+
+    el.shadowRoot!.querySelector<HTMLButtonElement>('.sort-btn')!.click();
+    await el.updateComplete;
+
+    expect(handler).toHaveBeenCalledTimes(1);
+    expect(el.shadowRoot!.querySelector('tbody tr td')!.textContent).toBe('Beta');
+  });
+
+  it('supports custom cell renderers on TableColumn', async () => {
+    const el = await mount<CrTable>('<cr-table></cr-table>');
+    el.columns = [
+      {
+        key: 'status',
+        label: 'Status',
+        render: (value) => html`<strong data-status=${String(value)}>${String(value).toUpperCase()}</strong>`,
+      },
+    ];
+    el.rows = [{ status: 'ready' }];
+    await el.updateComplete;
+
+    const strong = el.shadowRoot!.querySelector('tbody td strong');
+    expect(strong).not.toBeNull();
+    expect(strong!.getAttribute('data-status')).toBe('ready');
+    expect(strong!.textContent).toBe('READY');
   });
 });

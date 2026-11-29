@@ -1,5 +1,12 @@
 import { LitElement, html, nothing } from 'lit';
-import { customElement, property, state } from 'lit/decorators.js';
+import { customElement, property, query, state } from 'lit/decorators.js';
+import {
+  attachFormInternals,
+  checkControlValidity,
+  reportControlValidity,
+  setFormValue,
+  syncFormValidity,
+} from '../../internal/form.js';
 import { resetStyles } from '../../styles/shared.js';
 import { radioGroupStyles, radioStyles } from './radio.styles.js';
 
@@ -108,11 +115,22 @@ export class CrRadio extends LitElement {
  */
 @customElement('cr-radio-group')
 export class CrRadioGroup extends LitElement {
+  static formAssociated = true;
   static override styles = [resetStyles, radioGroupStyles];
+
+  private readonly internals = attachFormInternals(this);
+  private initialValue = '';
+
+  @query('fieldset')
+  private fieldsetEl?: HTMLFieldSetElement;
 
   /** Group legend label. */
   @property({ type: String })
   label?: string;
+
+  /** Native form field name. */
+  @property({ type: String })
+  name?: string;
 
   /** Currently selected radio value. */
   @property({ type: String, reflect: true })
@@ -122,16 +140,62 @@ export class CrRadioGroup extends LitElement {
   @property({ type: String, reflect: true })
   orientation: RadioOrientation = 'vertical';
 
+  /** Marks selection as required for form validation. */
+  @property({ type: Boolean, reflect: true })
+  required = false;
+
   /** Disables all radios in the group. */
   @property({ type: Boolean, reflect: true })
   disabled = false;
+
+  /** Validates the radio group against form constraints. */
+  checkValidity(): boolean {
+    return checkControlValidity(this.internals, {
+      anchor: this.fieldsetEl,
+      required: this.required,
+      valueMissing: !this.value,
+    });
+  }
+
+  /** Reports constraint validation status to the user. */
+  reportValidity(): boolean {
+    return reportControlValidity(this.internals, {
+      anchor: this.fieldsetEl,
+      required: this.required,
+      valueMissing: !this.value,
+    });
+  }
 
   private getRadios(): CrRadio[] {
     return Array.from(this.querySelectorAll('cr-radio'));
   }
 
+  protected override firstUpdated() {
+    this.initialValue = this.value;
+  }
+
   protected override updated() {
     this.syncRadios();
+    this.syncFormState();
+  }
+
+  protected formResetCallback() {
+    this.value = this.initialValue;
+    this.syncRadios();
+    this.syncFormState();
+  }
+
+  protected formDisabledCallback(disabled: boolean) {
+    this.disabled = disabled;
+  }
+
+  private syncFormState() {
+    setFormValue(this.internals, !this.disabled && this.value ? this.value : null);
+    syncFormValidity(this.internals, {
+      anchor: this.fieldsetEl,
+      required: this.required,
+      valueMissing: !this.value,
+    });
   }
 
   private syncRadios() {

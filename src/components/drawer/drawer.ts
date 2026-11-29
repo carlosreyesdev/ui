@@ -1,16 +1,18 @@
 import { LitElement, html, nothing } from 'lit';
-import { customElement, property, state } from 'lit/decorators.js';
+import { customElement, property, query, state } from 'lit/decorators.js';
+import { lockScroll, unlockScroll } from '../../internal/scroll-lock.js';
 import { focusRingStyles, resetStyles } from '../../styles/shared.js';
 import { drawerStyles } from './drawer.styles.js';
 
 export type DrawerPlacement = 'right' | 'left' | 'bottom';
 
 /**
- * Slide-over drawer panel anchored to the edge of the viewport.
+ * Slide-over drawer panel anchored to the edge of the viewport using the native top-layer `<dialog>`.
  *
  * @tagname cr-drawer
  * @slot - Main drawer body content.
  * @slot footer - Optional footer action bar.
+ * @csspart dialog - Native `<dialog>` top-layer element.
  * @csspart panel - Drawer panel container.
  * @fires cr-open - Fired when the drawer opens.
  * @fires cr-close - Fired when the drawer closes.
@@ -35,8 +37,14 @@ export class CrDrawer extends LitElement {
   @property({ type: Boolean, attribute: 'close-on-backdrop' })
   closeOnBackdrop = true;
 
+  @query('dialog')
+  private dialogEl!: HTMLDialogElement;
+
   @state()
   private hasFooter = false;
+
+  private previousActiveElement: HTMLElement | null = null;
+  private isDialogOpen = false;
 
   override connectedCallback() {
     super.connectedCallback();
@@ -46,14 +54,18 @@ export class CrDrawer extends LitElement {
   override disconnectedCallback() {
     super.disconnectedCallback();
     window.removeEventListener('keydown', this.handleWindowKeydown);
+    unlockScroll(this);
+    this.isDialogOpen = false;
+  }
+
+  protected override firstUpdated() {
+    this.syncFooter();
+    this.syncDrawerState();
   }
 
   protected override updated(changed: Map<string, unknown>) {
     if (changed.has('open')) {
-      if (this.open) {
-        this.syncFooter();
-        this.dispatchEvent(new CustomEvent('cr-open', { bubbles: true, composed: true }));
-      }
+      this.syncDrawerState();
     }
   }
 
@@ -62,11 +74,54 @@ export class CrDrawer extends LitElement {
     this.hasFooter = (slot?.assignedNodes({ flatten: true }).length ?? 0) > 0;
   }
 
+  private syncDrawerState() {
+    if (!this.dialogEl) return;
+
+    if (this.open && !this.isDialogOpen) {
+      this.isDialogOpen = true;
+      this.previousActiveElement =
+        document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      this.syncFooter();
+      lockScroll(this);
+
+      if (!this.dialogEl.open) {
+        if (typeof this.dialogEl.showModal === 'function') {
+          this.dialogEl.showModal();
+        } else {
+          this.dialogEl.setAttribute('open', '');
+        }
+      }
+
+      this.dispatchEvent(new CustomEvent('cr-open', { bubbles: true, composed: true }));
+    } else if (!this.open && this.isDialogOpen) {
+      this.isDialogOpen = false;
+      unlockScroll(this);
+
+      if (this.dialogEl.open) {
+        if (typeof this.dialogEl.close === 'function') {
+          this.dialogEl.close();
+        } else {
+          this.dialogEl.removeAttribute('open');
+        }
+      }
+
+      if (this.previousActiveElement?.isConnected) {
+        this.previousActiveElement.focus();
+      }
+      this.previousActiveElement = null;
+    }
+  }
+
   private handleWindowKeydown = (event: KeyboardEvent) => {
     if (this.open && event.key === 'Escape') {
       this.hide();
     }
   };
+
+  private handleCancel(event: Event) {
+    event.preventDefault();
+    this.hide();
+  }
 
   /** Opens the drawer. */
   show() {
@@ -81,16 +136,20 @@ export class CrDrawer extends LitElement {
   }
 
   private handleBackdropClick(event: MouseEvent) {
-    if (this.closeOnBackdrop && event.target === event.currentTarget) {
+    if (this.closeOnBackdrop && event.target === this.dialogEl) {
       this.hide();
     }
   }
 
   override render() {
-    if (!this.open) return nothing;
-
     return html`
-      <div class="backdrop backdrop--${this.placement}" @click=${this.handleBackdropClick}>
+      <dialog
+        part="dialog"
+        class="dialog dialog--${this.placement}"
+        aria-labelledby=${this.heading ? 'drawer-heading' : nothing}
+        @click=${this.handleBackdropClick}
+        @cancel=${this.handleCancel}
+      >
         <aside
           part="panel"
           class="panel panel--${this.placement}"
@@ -116,7 +175,7 @@ export class CrDrawer extends LitElement {
             <slot name="footer" @slotchange=${this.syncFooter}></slot>
           </div>
         </aside>
-      </div>
+      </dialog>
     `;
   }
 }

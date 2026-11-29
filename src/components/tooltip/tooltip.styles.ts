@@ -12,7 +12,9 @@ export const tooltipStyles = css`
   }
 
   .tooltip {
-    position: absolute;
+    position: fixed;
+    inset: auto;
+    margin: 0;
     z-index: var(--cr-z-tooltip, 700);
     pointer-events: none;
     padding: var(--cr-space-1, 0.25rem) var(--cr-space-2, 0.5rem);
@@ -31,29 +33,5 @@ export const tooltipStyles = css`
 
   .tooltip--open {
     opacity: 1;
-  }
-
-  .tooltip--top {
-    bottom: calc(100% + 6px);
-    left: 50%;
-    transform: translateX(-50%);
-  }
-
-  .tooltip--bottom {
-    top: calc(100% + 6px);
-    left: 50%;
-    transform: translateX(-50%);
-  }
-
-  .tooltip--left {
-    right: calc(100% + 6px);
-    top: 50%;
-    transform: translateY(-50%);
-  }
-
-  .tooltip--right {
-    left: calc(100% + 6px);
-    top: 50%;
-    transform: translateY(-50%);
   }
 `;

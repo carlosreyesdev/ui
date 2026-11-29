@@ -1,5 +1,12 @@
 import { LitElement, html, nothing } from 'lit';
-import { customElement, property, state } from 'lit/decorators.js';
+import { customElement, property, query, state } from 'lit/decorators.js';
+import {
+  attachFormInternals,
+  checkControlValidity,
+  reportControlValidity,
+  setFormValue,
+  syncFormValidity,
+} from '../../internal/form.js';
 import { focusRingStyles, resetStyles } from '../../styles/shared.js';
 import { inputStyles } from './input.styles.js';
 
@@ -23,9 +30,15 @@ let nextInputId = 0;
  */
 @customElement('cr-input')
 export class CrInput extends LitElement {
+  static formAssociated = true;
   static override styles = [resetStyles, focusRingStyles, inputStyles];
 
+  private readonly internals = attachFormInternals(this);
   private readonly inputId = `cr-input-${++nextInputId}`;
+  private initialValue?: string;
+
+  @query('input')
+  private inputEl?: HTMLInputElement;
 
   /** Visible label rendered above the input. */
   @property({ type: String })
@@ -77,6 +90,65 @@ export class CrInput extends LitElement {
 
   @state()
   private showPassword = false;
+
+  /** Validates the control against form constraints. */
+  checkValidity(): boolean {
+    return checkControlValidity(this.internals, {
+      anchor: this.inputEl,
+      customError: this.error,
+      required: this.required,
+      valueMissing: !this.value,
+      nativeControl: this.inputEl,
+    });
+  }
+
+  /** Reports constraint validation status to the user. */
+  reportValidity(): boolean {
+    return reportControlValidity(this.internals, {
+      anchor: this.inputEl,
+      customError: this.error,
+      required: this.required,
+      valueMissing: !this.value,
+      nativeControl: this.inputEl,
+    });
+  }
+
+  protected override firstUpdated() {
+    this.initialValue = this.value;
+    this.syncFormState();
+  }
+
+  protected override updated(changed: Map<string, unknown>) {
+    if (
+      changed.has('value') ||
+      changed.has('disabled') ||
+      changed.has('required') ||
+      changed.has('error') ||
+      changed.has('type')
+    ) {
+      this.syncFormState();
+    }
+  }
+
+  protected formResetCallback() {
+    this.value = this.initialValue ?? '';
+    this.syncFormState();
+  }
+
+  protected formDisabledCallback(disabled: boolean) {
+    this.disabled = disabled;
+  }
+
+  private syncFormState() {
+    setFormValue(this.internals, this.disabled ? null : this.value);
+    syncFormValidity(this.internals, {
+      anchor: this.inputEl,
+      customError: this.error,
+      required: this.required,
+      valueMissing: !this.value,
+      nativeControl: this.inputEl,
+    });
+  }
 
   private handleInput(event: Event) {
     const target = event.target as HTMLInputElement;

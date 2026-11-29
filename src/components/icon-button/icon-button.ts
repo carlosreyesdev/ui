@@ -1,5 +1,6 @@
 import { LitElement, html } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
+import { attachFormInternals, submitOrResetForm } from '../../internal/form.js';
 import { focusRingStyles, resetStyles } from '../../styles/shared.js';
 import type { ButtonSize, ButtonType, ButtonVariant } from '../button/button.js';
 import { iconButtonStyles } from './icon-button.styles.js';
@@ -14,7 +15,10 @@ import { iconButtonStyles } from './icon-button.styles.js';
  */
 @customElement('cr-icon-button')
 export class CrIconButton extends LitElement {
+  static formAssociated = true;
   static override styles = [resetStyles, focusRingStyles, iconButtonStyles];
+
+  private readonly internals = attachFormInternals(this);
 
   /** Accessible name applied to `aria-label` and `title`. */
   @property({ type: String })
@@ -36,6 +40,10 @@ export class CrIconButton extends LitElement {
   @property({ type: Boolean, reflect: true })
   disabled = false;
 
+  protected formDisabledCallback(disabled: boolean) {
+    this.disabled = disabled;
+  }
+
   private handleClick(event: MouseEvent) {
     if (this.disabled) {
       event.preventDefault();
@@ -43,12 +51,16 @@ export class CrIconButton extends LitElement {
       return;
     }
 
-    this.dispatchEvent(
-      new CustomEvent('cr-click', {
-        bubbles: true,
-        composed: true,
-      }),
-    );
+    const clickEvent = new CustomEvent('cr-click', {
+      bubbles: true,
+      composed: true,
+      cancelable: true,
+    });
+    this.dispatchEvent(clickEvent);
+
+    if (!clickEvent.defaultPrevented) {
+      submitOrResetForm(this, this.internals, this.type);
+    }
   }
 
   override render() {

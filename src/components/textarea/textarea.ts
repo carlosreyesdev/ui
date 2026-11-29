@@ -1,5 +1,12 @@
 import { LitElement, html, nothing } from 'lit';
-import { customElement, property } from 'lit/decorators.js';
+import { customElement, property, query } from 'lit/decorators.js';
+import {
+  attachFormInternals,
+  checkControlValidity,
+  reportControlValidity,
+  setFormValue,
+  syncFormValidity,
+} from '../../internal/form.js';
 import { resetStyles } from '../../styles/shared.js';
 import { textareaStyles } from './textarea.styles.js';
 
@@ -18,9 +25,15 @@ let nextTextareaId = 0;
  */
 @customElement('cr-textarea')
 export class CrTextarea extends LitElement {
+  static formAssociated = true;
   static override styles = [resetStyles, textareaStyles];
 
+  private readonly internals = attachFormInternals(this);
   private readonly fieldId = `cr-textarea-${++nextTextareaId}`;
+  private initialValue?: string;
+
+  @query('textarea')
+  private textareaEl?: HTMLTextAreaElement;
 
   /** Visible label rendered above the textarea. */
   @property({ type: String })
@@ -69,6 +82,65 @@ export class CrTextarea extends LitElement {
   /** Prevents editing while keeping text selectable. */
   @property({ type: Boolean, reflect: true })
   readonly = false;
+
+  /** Validates the textarea against form constraints. */
+  checkValidity(): boolean {
+    return checkControlValidity(this.internals, {
+      anchor: this.textareaEl,
+      customError: this.error,
+      required: this.required,
+      valueMissing: !this.value,
+      nativeControl: this.textareaEl,
+    });
+  }
+
+  /** Reports constraint validation status to the user. */
+  reportValidity(): boolean {
+    return reportControlValidity(this.internals, {
+      anchor: this.textareaEl,
+      customError: this.error,
+      required: this.required,
+      valueMissing: !this.value,
+      nativeControl: this.textareaEl,
+    });
+  }
+
+  protected override firstUpdated() {
+    this.initialValue = this.value;
+    this.syncFormState();
+  }
+
+  protected override updated(changed: Map<string, unknown>) {
+    if (
+      changed.has('value') ||
+      changed.has('disabled') ||
+      changed.has('required') ||
+      changed.has('error') ||
+      changed.has('maxlength')
+    ) {
+      this.syncFormState();
+    }
+  }
+
+  protected formResetCallback() {
+    this.value = this.initialValue ?? '';
+    this.syncFormState();
+  }
+
+  protected formDisabledCallback(disabled: boolean) {
+    this.disabled = disabled;
+  }
+
+  private syncFormState() {
+    setFormValue(this.internals, this.disabled ? null : this.value);
+    syncFormValidity(this.internals, {
+      anchor: this.textareaEl,
+      customError: this.error,
+      required: this.required,
+      valueMissing: !this.value,
+      nativeControl: this.textareaEl,
+    });
+  }
 
   private handleInput(event: Event) {
     const target = event.target as HTMLTextAreaElement;

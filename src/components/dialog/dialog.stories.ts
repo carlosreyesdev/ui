@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/web-components-vite';
 import { html } from 'lit';
-import './dialog.js';
+import { confirm } from './dialog.js';
 import '../button/button.js';
 import type { CrDialog } from './dialog.js';
 
@@ -79,4 +79,51 @@ export const WithoutFooter: Story = {
       </cr-dialog>
     </div>
   `,
+};
+
+export const ImperativeConfirm: Story = {
+  render: () => {
+    const runConfirm = (variant: 'primary' | 'danger') => async (e: Event) => {
+      const container = (e.currentTarget as HTMLElement).closest('[data-confirm-demo]');
+      const output = container?.querySelector<HTMLElement>('[data-result]');
+      const accepted = await confirm(
+        variant === 'danger'
+          ? {
+              heading: 'Delete deployment',
+              message: 'This deployment and its build logs will be permanently removed.',
+              confirmLabel: 'Delete',
+              variant: 'danger',
+            }
+          : {
+              heading: 'Promote to production',
+              message: 'Deploy build #142 to production traffic immediately?',
+              confirmLabel: 'Promote',
+              variant: 'primary',
+            },
+      );
+      if (output) {
+        output.textContent = `Last result: ${accepted ? 'confirmed (true)' : 'cancelled (false)'}`;
+      }
+    };
+
+    return html`
+      <div
+        data-confirm-demo
+        style="display: flex; flex-direction: column; gap: 12px; align-items: flex-start;"
+      >
+        <div style="display: flex; gap: 8px;">
+          <cr-button size="sm" @cr-click=${runConfirm('primary')}>confirm() primary</cr-button>
+          <cr-button size="sm" variant="danger" @cr-click=${runConfirm('danger')}>
+            confirm() danger
+          </cr-button>
+        </div>
+        <span
+          data-result
+          style="font-family: var(--cr-font-label); font-size: var(--cr-text-xs); color: var(--cr-text-muted);"
+        >
+          Last result: —
+        </span>
+      </div>
+    `;
+  },
 };

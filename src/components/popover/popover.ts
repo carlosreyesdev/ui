@@ -1,5 +1,11 @@
 import { LitElement, html, nothing } from 'lit';
-import { customElement, property } from 'lit/decorators.js';
+import { customElement, property, query } from 'lit/decorators.js';
+import {
+  hideTopLayer,
+  positionFloating,
+  showTopLayer,
+  startFloatingAutoUpdate,
+} from '../../internal/floating.js';
 import { focusRingStyles, resetStyles } from '../../styles/shared.js';
 import { popoverStyles } from './popover.styles.js';
 
@@ -45,6 +51,14 @@ export class CrPopover extends LitElement {
   @property({ type: String })
   label = 'Popover';
 
+  @query('[part="trigger"]')
+  private triggerEl?: HTMLElement;
+
+  @query('[part="panel"]')
+  private panelEl?: HTMLElement;
+
+  private stopAutoUpdate?: () => void;
+
   override connectedCallback() {
     super.connectedCallback();
     document.addEventListener('click', this.handleOutsideClick);
@@ -53,6 +67,50 @@ export class CrPopover extends LitElement {
   override disconnectedCallback() {
     super.disconnectedCallback();
     document.removeEventListener('click', this.handleOutsideClick);
+    this.cleanupFloating();
+  }
+
+  protected override updated(changed: Map<string, unknown>) {
+    if (changed.has('open')) {
+      if (this.open) {
+        this.activateFloating();
+      } else {
+        this.cleanupFloating();
+      }
+    } else if (this.open && (changed.has('placement') || changed.has('align'))) {
+      if (this.triggerEl && this.panelEl) {
+        positionFloating(this.triggerEl, this.panelEl, {
+          placement: this.placement,
+          align: this.align,
+          offset: 8,
+        });
+      }
+    }
+  }
+
+  private activateFloating() {
+    this.cleanupFloating();
+    if (!this.triggerEl || !this.panelEl) return;
+    showTopLayer(this.panelEl);
+    this.stopAutoUpdate = startFloatingAutoUpdate(this.triggerEl, this.panelEl, () => ({
+      placement: this.placement,
+      align: this.align,
+      offset: 8,
+    }));
+  }
+
+  private cleanupFloating() {
+    this.stopAutoUpdate?.();
+    this.stopAutoUpdate = undefined;
+    hideTopLayer(this.panelEl);
+  }
+
+  private focusTrigger() {
+    const slot = this.renderRoot.querySelector<HTMLSlotElement>('slot[name="trigger"]');
+    const assigned = slot?.assignedElements({ flatten: true })[0];
+    if (assigned instanceof HTMLElement) {
+      assigned.focus();
+    }
   }
 
   /** Programmatically opens the popover. */
@@ -88,6 +146,7 @@ export class CrPopover extends LitElement {
     if (event.key === 'Escape' && this.open) {
       event.preventDefault();
       this.hide();
+      this.focusTrigger();
     }
   }
 
@@ -107,6 +166,7 @@ export class CrPopover extends LitElement {
         ? html`
             <div
               part="panel"
+              popover="manual"
               class="panel panel--${this.placement} panel--${this.align}"
               role="dialog"
               aria-label=${this.label}

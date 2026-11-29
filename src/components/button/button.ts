@@ -1,5 +1,6 @@
 import { LitElement, html, nothing } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
+import { attachFormInternals, submitOrResetForm } from '../../internal/form.js';
 import { focusRingStyles, resetStyles } from '../../styles/shared.js';
 import { buttonStyles } from './button.styles.js';
 
@@ -20,7 +21,10 @@ export type ButtonType = 'button' | 'submit' | 'reset';
  */
 @customElement('cr-button')
 export class CrButton extends LitElement {
+  static formAssociated = true;
   static override styles = [resetStyles, focusRingStyles, buttonStyles];
+
+  private readonly internals = attachFormInternals(this);
 
   /** Visual style variant of the button. */
   @property({ type: String, reflect: true })
@@ -54,6 +58,10 @@ export class CrButton extends LitElement {
   @property({ type: String })
   target?: '_blank' | '_self' | '_parent' | '_top';
 
+  protected formDisabledCallback(disabled: boolean) {
+    this.disabled = disabled;
+  }
+
   private handleClick(event: MouseEvent) {
     if (this.disabled || this.loading) {
       event.preventDefault();
@@ -61,12 +69,16 @@ export class CrButton extends LitElement {
       return;
     }
 
-    this.dispatchEvent(
-      new CustomEvent('cr-click', {
-        bubbles: true,
-        composed: true,
-      }),
-    );
+    const clickEvent = new CustomEvent('cr-click', {
+      bubbles: true,
+      composed: true,
+      cancelable: true,
+    });
+    this.dispatchEvent(clickEvent);
+
+    if (!clickEvent.defaultPrevented && !this.href) {
+      submitOrResetForm(this, this.internals, this.type);
+    }
   }
 
   override render() {
