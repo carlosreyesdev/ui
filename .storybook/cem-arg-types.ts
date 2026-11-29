@@ -35,7 +35,8 @@ interface CemManifest {
 
 const manifest = customElements as CemManifest;
 
-function findDeclaration(tagName: string): CemDeclaration | undefined {
+function findDeclaration(tagName?: string): CemDeclaration | undefined {
+  if (!tagName) return undefined;
   for (const mod of manifest.modules ?? []) {
     for (const decl of mod.declarations ?? []) {
       if (decl.tagName === tagName) return decl;
@@ -80,11 +81,11 @@ function inferControl(typeText?: string): {
   return { control: { type: 'text' } };
 }
 
-export function extractCemComponentDescription(tagName: string): string {
+export function extractCemComponentDescription(tagName?: string): string {
   return findDeclaration(tagName)?.description ?? '';
 }
 
-export function extractCemArgTypes(tagName: string): ArgTypes | null {
+export function extractCemArgTypes(tagName?: string): ArgTypes | null {
   const decl = findDeclaration(tagName);
   if (!decl) return null;
 
