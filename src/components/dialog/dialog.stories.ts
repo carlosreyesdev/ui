@@ -29,7 +29,7 @@ const meta: Meta<DialogArgs> = {
   },
   args: {
     heading: 'Publish package',
-    body: 'Are you sure you want to publish carlosreyesdev-ui@1.0.0 to the npm registry?',
+    body: 'Are you sure you want to publish @carlosreyesdev/ui@1.0.0 to the npm registry?',
     closeOnBackdrop: true,
   },
   render: (args) => html`

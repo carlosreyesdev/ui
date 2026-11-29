@@ -8,7 +8,7 @@ describe('cr-copy-button', () => {
 
   it('switches to copied state and emits cr-copy on click', async () => {
     const el = await mount<CrCopyButton>(
-      '<cr-copy-button value="pnpm add carlosreyesdev-ui"></cr-copy-button>',
+      '<cr-copy-button value="pnpm add @carlosreyesdev/ui"></cr-copy-button>',
     );
     const onCopy = vi.fn();
     el.addEventListener('cr-copy', onCopy);
@@ -23,7 +23,7 @@ describe('cr-copy-button', () => {
     await el.updateComplete;
 
     expect(onCopy).toHaveBeenCalledTimes(1);
-    expect(onCopy.mock.calls[0][0].detail).toEqual({ value: 'pnpm add carlosreyesdev-ui' });
+    expect(onCopy.mock.calls[0][0].detail).toEqual({ value: 'pnpm add @carlosreyesdev/ui' });
     expect(el.shadowRoot!.querySelector('[part="label"]')!.textContent).toBe('Copied');
   });
 

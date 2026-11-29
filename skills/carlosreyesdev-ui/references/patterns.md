@@ -1,6 +1,6 @@
 # Common Composition Patterns
 
-Idiomatic compositions using `<cr-*>` components and `--cr-*` tokens. Always check `node_modules/carlosreyesdev-ui/custom-elements.json` for additional props, slots, and events.
+Idiomatic compositions using `<cr-*>` components and `--cr-*` tokens. Always check `node_modules/@carlosreyesdev/ui/custom-elements.json` for additional props, slots, and events.
 
 ## 1. Settings Form Inside a Card
 
@@ -100,10 +100,10 @@ Listen to `cr-tab-change` (`event.detail.panel`) on `<cr-tabs>` to sync URL stat
 ```
 
 ```ts
-import 'carlosreyesdev-ui/stat';
-import 'carlosreyesdev-ui/table';
-import 'carlosreyesdev-ui/empty-state';
-import 'carlosreyesdev-ui/button';
+import '@carlosreyesdev/ui/stat';
+import '@carlosreyesdev/ui/table';
+import '@carlosreyesdev/ui/empty-state';
+import '@carlosreyesdev/ui/button';
 
 const table = document.querySelector('cr-table')!;
 table.columns = [
@@ -168,8 +168,8 @@ Use `<cr-dropdown>` for action menus (`cr-select` emits `{ value }`), and `<cr-p
 ```
 
 ```ts
-import 'carlosreyesdev-ui/command';
-import 'carlosreyesdev-ui/toast';
+import '@carlosreyesdev/ui/command';
+import '@carlosreyesdev/ui/toast';
 
 const palette = document.getElementById('cmd-palette') as HTMLElement & {
   items: Array<{ id: string; label: string; group?: string; shortcut?: string }>;

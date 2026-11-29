@@ -2,12 +2,12 @@ import { Meta } from '@storybook/addon-docs/blocks';
 
 <Meta title="Introduction/Getting Started" />
 
-# carlosreyesdev-ui
+# @carlosreyesdev/ui
 
 Framework-agnostic Web Components library built with **Lit 3**, **TypeScript**, and **CSS Design Tokens** — designed around the Carlos Reyes visual identity.
 
 - **Standard Web Components:** Encapsulated Shadow DOM custom elements (`<cr-*>`) that work across React 19+, Vue 3, Angular, Svelte, Astro, and Vanilla HTML/JS.
-- **Tree-Shakeable:** Import individual entry points (`carlosreyesdev-ui/button`) or the entire library.
+- **Tree-Shakeable:** Import individual entry points (`@carlosreyesdev/ui/button`) or the entire library.
 - **Dark-First Tokens:** Standalone CSS custom properties with built-in dark (default) and light themes.
 - **Accessible & Typed:** Semantic ARIA patterns, keyboard navigation, TypeScript `.d.ts` declarations, and a `custom-elements.json` manifest.
 
@@ -16,9 +16,9 @@ Framework-agnostic Web Components library built with **Lit 3**, **TypeScript**, 
 ## Installation
 
 ```bash
-pnpm add carlosreyesdev-ui
+pnpm add @carlosreyesdev/ui
 # or
-npm install carlosreyesdev-ui
+npm install @carlosreyesdev/ui
 ```
 
 ### Brand Fonts
@@ -44,10 +44,10 @@ Import `tokens.css` once at the root of your application. `base.css` is optional
 
 ```ts
 // Required for theming — zero global CSS side effects
-import 'carlosreyesdev-ui/tokens.css';
+import '@carlosreyesdev/ui/tokens.css';
 
 // Optional base layer (box-sizing, canvas background, brand typography, focus/selection)
-import 'carlosreyesdev-ui/base.css';
+import '@carlosreyesdev/ui/base.css';
 ```
 
 ---
@@ -58,12 +58,12 @@ Import only the modules you use for minimal bundle size, or import the root pack
 
 ```ts
 // Recommended: per-component entry points
-import 'carlosreyesdev-ui/button';
-import 'carlosreyesdev-ui/card';
-import 'carlosreyesdev-ui/logo';
+import '@carlosreyesdev/ui/button';
+import '@carlosreyesdev/ui/card';
+import '@carlosreyesdev/ui/logo';
 
 // Alternative: register all components
-// import 'carlosreyesdev-ui';
+// import '@carlosreyesdev/ui';
 ```
 
 Then render custom elements directly in your HTML or framework templates:

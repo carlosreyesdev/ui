@@ -40,16 +40,16 @@ const releaseColumns = [
 ];
 
 const releaseRows = [
-  { package: 'carlosreyesdev-ui/button', version: '1.0.0', status: 'Published', size: '2.1 KB' },
-  { package: 'carlosreyesdev-ui/table', version: '1.0.0', status: 'Published', size: '3.4 KB' },
-  { package: 'carlosreyesdev-ui/command', version: '1.0.0', status: 'Published', size: '4.0 KB' },
-  { package: 'carlosreyesdev-ui/tokens.css', version: '1.0.0', status: 'Published', size: '1.2 KB' },
+  { package: '@carlosreyesdev/ui/button', version: '1.0.0', status: 'Published', size: '2.1 KB' },
+  { package: '@carlosreyesdev/ui/table', version: '1.0.0', status: 'Published', size: '3.4 KB' },
+  { package: '@carlosreyesdev/ui/command', version: '1.0.0', status: 'Published', size: '4.0 KB' },
+  { package: '@carlosreyesdev/ui/tokens.css', version: '1.0.0', status: 'Published', size: '1.2 KB' },
 ];
 
-const installSnippet = `import 'carlosreyesdev-ui/tokens.css';
-import 'carlosreyesdev-ui/heading';
-import 'carlosreyesdev-ui/card';
-import 'carlosreyesdev-ui/button';`;
+const installSnippet = `import '@carlosreyesdev/ui/tokens.css';
+import '@carlosreyesdev/ui/heading';
+import '@carlosreyesdev/ui/card';
+import '@carlosreyesdev/ui/button';`;
 
 export const CourseCatalog: Story = {
   render: () => html`

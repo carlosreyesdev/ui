@@ -56,13 +56,13 @@ export const MultipleOpen: Story = {
   render: () => html`
     <cr-accordion multiple style="max-width: 560px;">
       <cr-accordion-item heading="Tokens" open>
-        Import <code>carlosreyesdev-ui/tokens.css</code> once at your application root.
+        Import <code>@carlosreyesdev/ui/tokens.css</code> once at your application root.
       </cr-accordion-item>
       <cr-accordion-item heading="Components" open>
-        Import individual entry points (e.g. <code>carlosreyesdev-ui/button</code>) for optimal tree-shaking.
+        Import individual entry points (e.g. <code>@carlosreyesdev/ui/button</code>) for optimal tree-shaking.
       </cr-accordion-item>
       <cr-accordion-item heading="Base styles">
-        Optionally import <code>carlosreyesdev-ui/base.css</code> wrapped in <code>@layer cr-base</code>.
+        Optionally import <code>@carlosreyesdev/ui/base.css</code> wrapped in <code>@layer cr-base</code>.
       </cr-accordion-item>
     </cr-accordion>
   `,

@@ -35,11 +35,11 @@ function getDeclaredCustomElements() {
   return [...tags].sort();
 }
 
-describe('carlosreyesdev-ui skill sync', () => {
+describe('@carlosreyesdev/ui skill sync', () => {
   it('documents every exported component entry point from package.json', () => {
     const exportedModules = getExportedComponentModules();
     const missing = exportedModules.filter(
-      (name) => !skillContent.includes(`\`carlosreyesdev-ui/${name}\``),
+      (name) => !skillContent.includes(`\`${pkg.name}/${name}\``),
     );
 
     expect(missing).toEqual([]);
@@ -47,9 +47,10 @@ describe('carlosreyesdev-ui skill sync', () => {
 
   it('does not list stale component entry points missing from package.json', () => {
     const validExports = new Set(Object.keys(pkg.exports).map((key) => key.replace(/^\.\//, '')));
-    const documented = [...skillContent.matchAll(/`carlosreyesdev-ui\/([a-z0-9.-]+)`/g)].map(
-      (match) => match[1],
-    );
+    const escapedPkgName = pkg.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const documented = [
+      ...skillContent.matchAll(new RegExp(`\`${escapedPkgName}/([a-z0-9.-]+)\``, 'g')),
+    ].map((match) => match[1]);
     const unknown = [...new Set(documented)].filter((entry) => !validExports.has(entry));
 
     expect(unknown).toEqual([]);

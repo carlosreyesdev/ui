@@ -27,7 +27,7 @@ const meta: Meta<TabsArgs> = {
       <cr-tab slot="tab" panel="legacy" disabled>Legacy</cr-tab>
 
       <cr-tab-panel name="react">
-        Import <code>carlosreyesdev-ui/button</code> directly in React 19+ with native Custom Elements support.
+        Import <code>@carlosreyesdev/ui/button</code> directly in React 19+ with native Custom Elements support.
       </cr-tab-panel>
       <cr-tab-panel name="vue">
         Configure <code>isCustomElement: (tag) =&gt; tag.startsWith('cr-')</code> in Vue.

@@ -1,11 +1,11 @@
 /*
- * Optional, opt-in base stylesheet — carlosreyesdev-ui
+ * Optional, opt-in base stylesheet — @carlosreyesdev/ui
  *
  * Applies the Carlos Reyes canvas, typography defaults, and accessible focus/selection
  * styles for greenfield apps. Wrapped in `@layer cr-base` so host application styles
  * and utility frameworks (e.g. Tailwind) can override any rule without specificity conflicts.
  *
- * Requires `carlosreyesdev-ui/tokens.css` to be loaded first.
+ * Requires `@carlosreyesdev/ui/tokens.css` to be loaded first.
  */
 @layer cr-base {
   *,

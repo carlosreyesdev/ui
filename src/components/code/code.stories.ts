@@ -16,7 +16,7 @@ const meta: Meta<CodeArgs> = {
     text: { control: 'text', table: { category: 'slots' } },
   },
   args: {
-    text: 'pnpm add carlosreyesdev-ui',
+    text: 'pnpm add @carlosreyesdev/ui',
     variant: 'accent',
   },
   render: (args) => html`
@@ -42,8 +42,8 @@ export const AllVariants: Story = {
 export const InlineUsage: Story = {
   render: () => html`
     <p style="margin: 0; max-width: 560px; line-height: 1.7;">
-      Install the package with <cr-code>pnpm add carlosreyesdev-ui</cr-code>, import
-      <cr-code variant="default">carlosreyesdev-ui/tokens.css</cr-code> once at your root,
+      Install the package with <cr-code>pnpm add @carlosreyesdev/ui</cr-code>, import
+      <cr-code variant="default">@carlosreyesdev/ui/tokens.css</cr-code> once at your root,
       and toggle light mode via <cr-code variant="violet">data-theme="light"</cr-code>.
     </p>
   `,

@@ -8,7 +8,7 @@ const fontCode = "'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Co
 
 export const crDarkTheme: ThemeVars = create({
   base: 'dark',
-  brandTitle: 'carlosreyesdev-ui',
+  brandTitle: '@carlosreyesdev/ui',
 
   colorPrimary: '#33dfbd',
   colorSecondary: '#0c7863',
@@ -45,7 +45,7 @@ export const crDarkTheme: ThemeVars = create({
 
 export const crLightTheme: ThemeVars = create({
   base: 'light',
-  brandTitle: 'carlosreyesdev-ui',
+  brandTitle: '@carlosreyesdev/ui',
 
   colorPrimary: '#0c7863',
   colorSecondary: '#0c7863',

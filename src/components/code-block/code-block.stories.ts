@@ -6,7 +6,7 @@ const sample = `// Contact Info
 {
   email: "contact@carlosreyes.me",
   website: "https://carlosreyes.me",
-  library: "carlosreyesdev-ui"
+  library: "@carlosreyesdev/ui"
 }`;
 
 interface CodeBlockArgs {
@@ -51,7 +51,7 @@ export const MinimalWithoutLineNumbers: Story = {
       style="max-width: 560px;"
       language="bash"
       .lineNumbers=${false}
-      .code=${'pnpm add carlosreyesdev-ui'}
+      .code=${'pnpm add @carlosreyesdev/ui'}
     ></cr-code-block>
   `,
 };
@@ -61,7 +61,7 @@ export const ReadOnlyNoHeader: Story = {
     <cr-code-block
       style="max-width: 560px;"
       .copyable=${false}
-      .code=${`import 'carlosreyesdev-ui/tokens.css';\nimport 'carlosreyesdev-ui/button';`}
+      .code=${`import '@carlosreyesdev/ui/tokens.css';\nimport '@carlosreyesdev/ui/button';`}
     ></cr-code-block>
   `,
 };

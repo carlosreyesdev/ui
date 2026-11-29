@@ -1,11 +1,11 @@
 # Component Roadmap & TODO
 
-Tracking implemented and planned components, foundations, and styling primitives for `carlosreyesdev-ui`.
+Tracking implemented and planned components, foundations, and styling primitives for `@carlosreyesdev/ui`.
 
 ## Foundations & Styles
 
-- [x] Design Tokens (`carlosreyesdev-ui/tokens.css` — colors, typography, spacing, dark/light themes)
-- [x] Optional Base Layer (`carlosreyesdev-ui/base.css` — `@layer cr-base`)
+- [x] Design Tokens (`@carlosreyesdev/ui/tokens.css` — colors, typography, spacing, dark/light themes)
+- [x] Optional Base Layer (`@carlosreyesdev/ui/base.css` — `@layer cr-base`)
 - [x] Storybook Foundations (Colors, Typography, Spacing)
 - [x] Custom Elements Manifest (`custom-elements.json`)
 

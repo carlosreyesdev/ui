@@ -1,17 +1,37 @@
-# carlosreyesdev-ui
+# @carlosreyesdev/ui
 
 Framework-agnostic Web Components library built with **Lit 3**, **TypeScript**, and **CSS Design Tokens** — designed around the Carlos Reyes visual identity.
 
 Works natively in **React 19+, Vue 3, Angular, Svelte, Astro, and Vanilla HTML/JS** with tree-shakeable per-component entry points, dark/light theming, Shadow DOM encapsulation, and TypeScript / `custom-elements.json` metadata.
 
+**Storybook:** [ui.carlosreyes.me](https://ui.carlosreyes.me)
+
 ---
 
 ## Installation
 
+`@carlosreyesdev/ui` is published privately on **GitHub Packages**.
+
+### 1. Configure `.npmrc`
+
+Add the registry mapping in your consumer project's `.npmrc`:
+
+```ini
+@carlosreyesdev:registry=https://npm.pkg.github.com
+```
+
+And authenticate using a GitHub Personal Access Token (classic) with the `read:packages` scope — either once in your global `~/.npmrc` (local dev) or via environment variable in CI/Vercel:
+
+```ini
+//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
+```
+
+### 2. Install the package
+
 ```bash
-pnpm add carlosreyesdev-ui
+pnpm add @carlosreyesdev/ui
 # or
-npm install carlosreyesdev-ui
+npm install @carlosreyesdev/ui
 ```
 
 ### Brand Fonts
@@ -35,19 +55,19 @@ Import the design tokens once in your app entry point, then import individual co
 
 ```ts
 // Required for theming — zero global CSS side effects
-import 'carlosreyesdev-ui/tokens.css';
+import '@carlosreyesdev/ui/tokens.css';
 
 // Optional base layer (box-sizing, canvas background, brand typography, focus/selection)
 // Wrapped in `@layer cr-base` so host styles or Tailwind can override it cleanly
-import 'carlosreyesdev-ui/base.css';
+import '@carlosreyesdev/ui/base.css';
 
 // Option A: Import individual components (tree-shakeable)
-import 'carlosreyesdev-ui/button';
-import 'carlosreyesdev-ui/card';
-import 'carlosreyesdev-ui/logo';
+import '@carlosreyesdev/ui/button';
+import '@carlosreyesdev/ui/card';
+import '@carlosreyesdev/ui/logo';
 
 // Option B: Import everything
-// import 'carlosreyesdev-ui';
+// import '@carlosreyesdev/ui';
 ```
 
 ```html
@@ -107,7 +127,7 @@ cr-button::part(base) {
 
 ## Components & API Reference
 
-Every component is exported as its own entry point (`carlosreyesdev-ui/<component>`) and documented via `custom-elements.json` and TypeScript `.d.ts` declarations.
+Every component is exported as its own entry point (`@carlosreyesdev/ui/<component>`) and documented via `custom-elements.json` and TypeScript `.d.ts` declarations.
 
 Browse the interactive catalog, design tokens (`Foundations`), layout examples (`Patterns`), and per-component API tables (props, slots, events, CSS parts, and a11y checks) in **Storybook**:
 
@@ -119,7 +139,7 @@ pnpm dev
 
 ## AI Agent Skill
 
-This repository includes a portable Agent Skill at `skills/carlosreyesdev-ui/` to help coding agents build and style UI consistently with `carlosreyesdev-ui` in consumer projects:
+This repository includes a portable Agent Skill at `skills/carlosreyesdev-ui/` to help coding agents build and style UI consistently with `@carlosreyesdev/ui` in consumer projects:
 
 - **`skills/carlosreyesdev-ui/SKILL.md`** — Setup, tree-shakeable imports, visual identity guidelines, component catalog (42 modules / 48 elements), Web Component gotchas, and instructions to inspect `custom-elements.json` and `dist/tokens.css` as the source of truth.
 - **`skills/carlosreyesdev-ui/references/`** — Focused guides for framework integrations (`frameworks.md`), semantic tokens & Shadow DOM styling (`tokens-and-theming.md`), and multi-component recipes (`patterns.md`).

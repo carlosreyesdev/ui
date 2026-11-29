@@ -14,8 +14,8 @@ All `<cr-*>` components dispatch `cr-*` custom events with `{ bubbles: true, com
 
 ```html
 <script type="module">
-  import 'carlosreyesdev-ui/tokens.css';
-  import 'carlosreyesdev-ui/button';
+  import '@carlosreyesdev/ui/tokens.css';
+  import '@carlosreyesdev/ui/button';
 
   document.querySelector('cr-button').addEventListener('cr-click', () => {
     console.log('Clicked!');
@@ -30,9 +30,9 @@ All `<cr-*>` components dispatch `cr-*` custom events with `{ bubbles: true, com
 React 19 natively supports Custom Elements, properties, and custom events:
 
 ```tsx
-import 'carlosreyesdev-ui/tokens.css';
-import 'carlosreyesdev-ui/button';
-import 'carlosreyesdev-ui/input';
+import '@carlosreyesdev/ui/tokens.css';
+import '@carlosreyesdev/ui/button';
+import '@carlosreyesdev/ui/input';
 
 export function ContactForm() {
   return (
@@ -67,8 +67,8 @@ vue({
 
 ```vue
 <script setup lang="ts">
-import 'carlosreyesdev-ui/tokens.css';
-import 'carlosreyesdev-ui/button';
+import '@carlosreyesdev/ui/tokens.css';
+import '@carlosreyesdev/ui/button';
 </script>
 
 <template>
@@ -82,7 +82,7 @@ Add `CUSTOM_ELEMENTS_SCHEMA` to your standalone component or module:
 
 ```ts
 import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
-import 'carlosreyesdev-ui/button';
+import '@carlosreyesdev/ui/button';
 
 @Component({
   selector: 'app-demo',
@@ -103,8 +103,8 @@ Svelte supports Web Components natively with no extra configuration:
 
 ```svelte
 <script lang="ts">
-  import 'carlosreyesdev-ui/tokens.css';
-  import 'carlosreyesdev-ui/switch';
+  import '@carlosreyesdev/ui/tokens.css';
+  import '@carlosreyesdev/ui/switch';
 </script>
 
 <cr-switch on:cr-change={(e) => console.log(e.detail.checked)}>
@@ -118,7 +118,7 @@ Import styles in the frontmatter and component modules inside a client `<script>
 
 ```astro
 ---
-import 'carlosreyesdev-ui/tokens.css';
+import '@carlosreyesdev/ui/tokens.css';
 ---
 
 <cr-card variant="outlined">
@@ -127,8 +127,8 @@ import 'carlosreyesdev-ui/tokens.css';
 </cr-card>
 
 <script>
-  import 'carlosreyesdev-ui/card';
-  import 'carlosreyesdev-ui/button';
+  import '@carlosreyesdev/ui/card';
+  import '@carlosreyesdev/ui/button';
 </script>
 ```
 

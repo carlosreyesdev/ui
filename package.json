@@ -1,7 +1,18 @@
 {
-  "name": "carlosreyesdev-ui",
+  "name": "@carlosreyesdev/ui",
   "version": "1.0.0",
   "description": "Framework-agnostic Web Components library built with Lit and CSS Design Tokens for the Carlos Reyes visual identity.",
+  "homepage": "https://ui.carlosreyes.me",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/carlosreyesdev/ui.git"
+  },
+  "bugs": {
+    "url": "https://github.com/carlosreyesdev/ui/issues"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -193,6 +204,7 @@
     "build": "vite build && pnpm run build:types && pnpm run build:cem",
     "build:types": "tsc -p tsconfig.build.json",
     "build:cem": "cem analyze --config custom-elements-manifest.config.mjs",
+    "prepublishOnly": "pnpm typecheck && pnpm test && pnpm build",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest"

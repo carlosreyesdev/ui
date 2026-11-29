@@ -19,9 +19,9 @@ import '../components/toast/toast.js';
 import '../components/tooltip/tooltip.js';
 import type { CommandItem } from '../components/command/command.js';
 
-const dialogUsageSnippet = `import 'carlosreyesdev-ui/tokens.css';
-import 'carlosreyesdev-ui/dialog';
-import 'carlosreyesdev-ui/button';
+const dialogUsageSnippet = `import '@carlosreyesdev/ui/tokens.css';
+import '@carlosreyesdev/ui/dialog';
+import '@carlosreyesdev/ui/button';
 
 const dialog = document.querySelector('cr-dialog');
 dialog?.show();
@@ -64,14 +64,14 @@ const docCommands: CommandItem[] = [
     id: 'copy-import',
     group: 'Actions',
     label: 'Copy module import',
-    description: "import 'carlosreyesdev-ui/dialog';",
+    description: "import '@carlosreyesdev/ui/dialog';",
     shortcut: 'C I',
   },
   {
     id: 'copy-install',
     group: 'Actions',
     label: 'Copy install command',
-    description: 'pnpm add carlosreyesdev-ui',
+    description: 'pnpm add @carlosreyesdev/ui',
     shortcut: 'C P',
   },
 ];
@@ -309,9 +309,9 @@ class ShowcaseDeveloperDocs extends LitElement {
       this.scrollToSection('common-questions');
       this.showFeedback('Jumped to Common questions.');
     } else if (id === 'copy-import') {
-      void this.copyText("import 'carlosreyesdev-ui/dialog';", 'Module import copied.');
+      void this.copyText("import '@carlosreyesdev/ui/dialog';", 'Module import copied.');
     } else if (id === 'copy-install') {
-      void this.copyText('pnpm add carlosreyesdev-ui', 'Install command copied.');
+      void this.copyText('pnpm add @carlosreyesdev/ui', 'Install command copied.');
     }
   }
 
@@ -458,14 +458,14 @@ class ShowcaseDeveloperDocs extends LitElement {
             <div class="rail-block">
               <cr-text as="span" size="xs" mono tone="muted">Module entry</cr-text>
               <div class="import-row">
-                <cr-code variant="default">carlosreyesdev-ui/dialog</cr-code>
+                <cr-code variant="default">@carlosreyesdev/ui/dialog</cr-code>
                 <cr-tooltip content="Copy import statement" placement="left">
                   <cr-copy-button
                     size="sm"
                     variant="ghost"
                     icon-only
                     label="Copy import statement"
-                    value="import 'carlosreyesdev-ui/dialog';"
+                    value="import '@carlosreyesdev/ui/dialog';"
                     @cr-copy=${() => this.showFeedback('Module import copied.')}
                   ></cr-copy-button>
                 </cr-tooltip>

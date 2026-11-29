@@ -186,7 +186,7 @@ class ShowcaseWorkspaceSettings extends LitElement {
   @state() private projectName = 'cr-studio';
   @state() private nameError = '';
   @state() private description =
-    'Component sandbox and token preview workspace for carlosreyesdev-ui.';
+    'Component sandbox and token preview workspace for @carlosreyesdev/ui.';
   @state() private visibility = 'team';
   @state() private alerts = {
     failures: true,
@@ -240,7 +240,7 @@ class ShowcaseWorkspaceSettings extends LitElement {
     this.projectName = 'cr-studio';
     this.nameError = '';
     this.description =
-      'Component sandbox and token preview workspace for carlosreyesdev-ui.';
+      'Component sandbox and token preview workspace for @carlosreyesdev/ui.';
     this.visibility = 'team';
     this.alerts = { failures: true, digest: true, members: false };
     this.rateLimit = 250;

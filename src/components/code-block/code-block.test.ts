@@ -17,7 +17,7 @@ describe('cr-code-block', () => {
 
   it('emits composed cr-copy and updates button label on copy click', async () => {
     const el = await mount<CrCodeBlock>('<cr-code-block></cr-code-block>');
-    el.code = 'pnpm add carlosreyesdev-ui';
+    el.code = 'pnpm add @carlosreyesdev/ui';
     await el.updateComplete;
 
     const handler = vi.fn();
@@ -30,7 +30,7 @@ describe('cr-code-block', () => {
 
     expect(handler).toHaveBeenCalledTimes(1);
     const event = handler.mock.calls[0][0] as CustomEvent;
-    expect(event.detail).toEqual({ code: 'pnpm add carlosreyesdev-ui' });
+    expect(event.detail).toEqual({ code: 'pnpm add @carlosreyesdev/ui' });
     expect(event.composed).toBe(true);
     expect(btn.textContent?.trim()).toBe('Copied');
   });

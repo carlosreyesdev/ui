@@ -21,11 +21,11 @@ All `<cr-*>` components dispatch `cr-*` custom events with `{ bubbles: true, com
 React 19 natively sets matching JS properties on Custom Elements and binds custom events via `on<event-name>` (preserve exact casing, e.g. `oncr-input`, `oncr-change`, `oncr-click`).
 
 ```tsx
-import 'carlosreyesdev-ui/tokens.css';
-import 'carlosreyesdev-ui/button';
-import 'carlosreyesdev-ui/input';
-import 'carlosreyesdev-ui/table';
-import type { TableColumn } from 'carlosreyesdev-ui/table';
+import '@carlosreyesdev/ui/tokens.css';
+import '@carlosreyesdev/ui/button';
+import '@carlosreyesdev/ui/input';
+import '@carlosreyesdev/ui/table';
+import type { TableColumn } from '@carlosreyesdev/ui/table';
 
 const columns: TableColumn[] = [
   { key: 'name', label: 'Service', sortable: true },
@@ -53,7 +53,7 @@ export function Example() {
 
 ### TypeScript JSX Intrinsic Elements (React)
 
-`carlosreyesdev-ui` augments `HTMLElementTagNameMap`, which works automatically with `document.querySelector('cr-button')`. If your React TypeScript config reports JSX errors on `<cr-*>`, add a local `src/cr-elements.d.ts`:
+`@carlosreyesdev/ui` augments `HTMLElementTagNameMap`, which works automatically with `document.querySelector('cr-button')`. If your React TypeScript config reports JSX errors on `<cr-*>`, add a local `src/cr-elements.d.ts`:
 
 ```ts
 import type { DetailedHTMLProps, HTMLAttributes } from 'react';
@@ -99,9 +99,9 @@ Use `@cr-*` for events and `.prop` for complex properties (arrays/objects):
 
 ```vue
 <script setup lang="ts">
-import 'carlosreyesdev-ui/tokens.css';
-import 'carlosreyesdev-ui/segmented-control';
-import type { SegmentedOption } from 'carlosreyesdev-ui/segmented-control';
+import '@carlosreyesdev/ui/tokens.css';
+import '@carlosreyesdev/ui/segmented-control';
+import type { SegmentedOption } from '@carlosreyesdev/ui/segmented-control';
 
 const options: SegmentedOption[] = [
   { value: '7d', label: '7d' },
@@ -131,9 +131,9 @@ Add `CUSTOM_ELEMENTS_SCHEMA` to your standalone component or NgModule:
 
 ```ts
 import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
-import 'carlosreyesdev-ui/button';
-import 'carlosreyesdev-ui/select';
-import type { SelectOption } from 'carlosreyesdev-ui/select';
+import '@carlosreyesdev/ui/button';
+import '@carlosreyesdev/ui/select';
+import type { SelectOption } from '@carlosreyesdev/ui/select';
 
 @Component({
   selector: 'app-settings',
@@ -171,8 +171,8 @@ Svelte supports custom elements natively with no extra config:
 
 ```svelte
 <script lang="ts">
-  import 'carlosreyesdev-ui/tokens.css';
-  import 'carlosreyesdev-ui/switch';
+  import '@carlosreyesdev/ui/tokens.css';
+  import '@carlosreyesdev/ui/switch';
 
   let enabled = false;
 </script>
@@ -196,8 +196,8 @@ Import CSS in the frontmatter so Astro bundles it into `<head>`, and import comp
 
 ```astro
 ---
-import 'carlosreyesdev-ui/tokens.css';
-import 'carlosreyesdev-ui/base.css';
+import '@carlosreyesdev/ui/tokens.css';
+import '@carlosreyesdev/ui/base.css';
 ---
 
 <cr-card variant="outlined">
@@ -209,9 +209,9 @@ import 'carlosreyesdev-ui/base.css';
 </cr-card>
 
 <script>
-  import 'carlosreyesdev-ui/card';
-  import 'carlosreyesdev-ui/text';
-  import 'carlosreyesdev-ui/button';
+  import '@carlosreyesdev/ui/card';
+  import '@carlosreyesdev/ui/text';
+  import '@carlosreyesdev/ui/button';
 
   document.getElementById('launch-btn')?.addEventListener('cr-click', () => {
     console.log('Launched');
@@ -225,8 +225,8 @@ import 'carlosreyesdev-ui/base.css';
 
 ```html
 <script type="module">
-  import 'carlosreyesdev-ui/tokens.css';
-  import 'carlosreyesdev-ui/command';
+  import '@carlosreyesdev/ui/tokens.css';
+  import '@carlosreyesdev/ui/command';
 
   const palette = document.querySelector('cr-command');
   palette.items = [

@@ -1,6 +1,6 @@
 # Tokens, Theming & Shadow DOM Customization
 
-Always verify exact token definitions in `node_modules/carlosreyesdev-ui/dist/tokens.css` if your host version differs.
+Always verify exact token definitions in `node_modules/@carlosreyesdev/ui/dist/tokens.css` if your host version differs.
 
 ## Theme Switching (Dark-First)
 
@@ -72,8 +72,8 @@ Prefer semantic tokens over primitive palette tokens so dark and light themes re
 
 ## Coexisting with Tailwind CSS or Existing App Styles
 
-- **`carlosreyesdev-ui/tokens.css`** only declares custom properties on `:root` and `[data-theme='light']` — safe in every app.
-- **`carlosreyesdev-ui/base.css`** is opt-in and wrapped in `@layer cr-base`. Unlayered app CSS and Tailwind utilities naturally override it. In greenfield apps, import `tokens.css` before `base.css`. In apps that already have a global reset (e.g. Tailwind Preflight), you can omit `base.css` and map Tailwind theme colors to `var(--cr-*)`.
+- **`@carlosreyesdev/ui/tokens.css`** only declares custom properties on `:root` and `[data-theme='light']` — safe in every app.
+- **`@carlosreyesdev/ui/base.css`** is opt-in and wrapped in `@layer cr-base`. Unlayered app CSS and Tailwind utilities naturally override it. In greenfield apps, import `tokens.css` before `base.css`. In apps that already have a global reset (e.g. Tailwind Preflight), you can omit `base.css` and map Tailwind theme colors to `var(--cr-*)`.
 
 ## Customizing Components Across Shadow DOM
 

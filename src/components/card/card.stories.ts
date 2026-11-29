@@ -32,7 +32,7 @@ const meta: Meta<CardArgs> = {
         style="display: flex; align-items: center; justify-content: space-between;"
       >
         <span style="font-family: var(--cr-font-mono); font-weight: 700;">
-          carlosreyesdev-ui
+          @carlosreyesdev/ui
         </span>
         <cr-badge variant="mint" size="sm">WC</cr-badge>
       </div>
