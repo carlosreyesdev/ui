@@ -204,9 +204,15 @@ importers:
       '@storybook/web-components-vite':
         specifier: ^10.6.9
         version: 10.6.9(lit@3.3.3)(storybook@10.6.9(@types/react@19.3.3)(react@19.3.1))(vite@8.3.8(@types/node@26.6.11)(esbuild@0.28.2))
+      '@types/react':
+        specifier: 19.3.3
+        version: 19.3.3
       happy-dom:
         specifier: ^21.0.4
         version: 21.0.4
+      react:
+        specifier: 19.3.1
+        version: 19.3.1
       storybook:
         specifier: ^10.6.9
         version: 10.6.9(@types/react@19.3.3)(react@19.3.1)

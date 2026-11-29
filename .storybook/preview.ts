@@ -3,6 +3,8 @@ import { setCustomElementsManifest } from '@storybook/web-components-vite';
 import { withThemeByDataAttribute } from '@storybook/addon-themes';
 import customElements from '../custom-elements.json';
 import { extractCemArgTypes, extractCemComponentDescription } from './cem-arg-types';
+import { CrDocsContainer } from './docs-container';
+import { crDarkTheme } from './theme';
 import '../src/tokens/index.css';
 
 setCustomElementsManifest(customElements);
@@ -20,6 +22,8 @@ const preview: Preview = {
   ],
   parameters: {
     docs: {
+      container: CrDocsContainer,
+      theme: crDarkTheme,
       extractArgTypes: extractCemArgTypes,
       extractComponentDescription: extractCemComponentDescription,
     },
