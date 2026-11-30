@@ -73,6 +73,9 @@ export const codeBlockStyles = css`
     display: flex;
     flex-direction: column;
     flex-shrink: 0;
+    min-width: 2.5rem;
+    padding-right: var(--cr-space-4, 1rem);
+    text-align: right;
     user-select: none;
     font-family: var(--cr-font-mono, 'Roboto Mono', monospace);
     font-size: var(--cr-text-sm, 0.875rem);
@@ -136,6 +139,11 @@ export const codeBlockStyles = css`
     color: var(--cr-neutral-500, #636e79);
     text-align: right;
     padding-right: var(--cr-space-4, 1rem);
+  }
+
+  .gutter .line-num {
+    width: auto;
+    padding-right: 0;
   }
 
   .line-code {

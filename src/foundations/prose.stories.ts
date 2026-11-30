@@ -302,6 +302,13 @@ export const WithWebComponents: Story = {
           <pre><code>${codeSample}</code></pre>
         </cr-code-block>
 
+        <p>
+          Embedded block components (<code>&lt;cr-code-block&gt;</code>, <code>&lt;cr-alert&gt;</code>,
+          <code>&lt;cr-card&gt;</code>, <code>&lt;cr-table&gt;</code>, <code>&lt;cr-divider&gt;</code>)
+          inherit the same vertical rhythm and edge margin trimming as native <code>&lt;pre&gt;</code>,
+          <code>&lt;blockquote&gt;</code>, and <code>&lt;hr&gt;</code> elements.
+        </p>
+
         <cr-divider label="Opt-out subtree"></cr-divider>
 
         <div

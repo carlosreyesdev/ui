@@ -40,12 +40,23 @@ export class CrCodeBlock extends LitElement {
   @property({ type: Boolean, attribute: 'line-numbers' })
   lineNumbers = true;
 
+  /**
+   * Optional SSR hint for the number of slotted lines so zero-padded line numbers
+   * render immediately in Declarative Shadow DOM before client hydration.
+   * Superseded automatically by the actual slotted line count once hydrated.
+   */
+  @property({ type: Number, attribute: 'line-count' })
+  lineCount?: number;
+
   /** Shows a copy-to-clipboard button in the header. */
   @property({ type: Boolean })
   copyable = true;
 
   @state()
   private copied = false;
+
+  @state()
+  private hasSyncedSlot = false;
 
   @state()
   private hasSlottedContent = false;
@@ -125,6 +136,7 @@ export class CrCodeBlock extends LitElement {
 
   private syncSlottedContent() {
     const info = this.extractSlottedInfo();
+    this.hasSyncedSlot = true;
     this.hasSlottedContent = info.hasContent;
     this.hasSlottedPre = info.hasPre;
     this.slottedLineCount = info.lineCount;
@@ -167,6 +179,12 @@ export class CrCodeBlock extends LitElement {
     const useLegacyCode = !this.hasSlottedContent && this.code.length > 0;
     const legacyLines = useLegacyCode ? this.code.replace(/\n$/, '').split('\n') : [];
     const showHeader = Boolean(this.filename || this.language || this.copyable);
+    const ssrLineCount =
+      typeof this.lineCount === 'number' && Number.isFinite(this.lineCount)
+        ? Math.max(0, Math.floor(this.lineCount))
+        : 0;
+    const effectiveLineCount = this.hasSyncedSlot ? this.slottedLineCount : ssrLineCount;
+    const showGutter = this.lineNumbers && (!this.hasSyncedSlot || effectiveLineCount > 0);
 
     return html`
       <div part="base" class="frame">
@@ -204,11 +222,11 @@ export class CrCodeBlock extends LitElement {
               `
             : html`
                 <div class="slotted-layout">
-                  ${this.lineNumbers && this.slottedLineCount > 0
+                  ${showGutter
                     ? html`
                         <div class="gutter" aria-hidden="true">
                           ${Array.from(
-                            { length: this.slottedLineCount },
+                            { length: effectiveLineCount },
                             (_, index) =>
                               html`<span class="line-num">${String(index + 1).padStart(2, '0')}</span>`,
                           )}

@@ -222,7 +222,7 @@ describe('SSR & Declarative Shadow DOM', () => {
     expect(breadcrumbHtml).toContain(':host(:last-of-type) .separator');
   });
 
-  it('keeps slotted cr-code-block content visible in SSR and preserves deprecated code fallback', async () => {
+  it('keeps slotted cr-code-block content visible in SSR, reserves gutter width, and supports line-count SSR hint', async () => {
     const slottedHtml = await renderToString(html`
       <cr-code-block language="ts" filename="app.ts">
         <pre><code>const x = 1;</code></pre>
@@ -231,6 +231,28 @@ describe('SSR & Declarative Shadow DOM', () => {
     expect(slottedHtml).toContain('<slot');
     expect(slottedHtml).not.toContain('<slot hidden');
     expect(slottedHtml).toContain('<pre><code>const x = 1;</code></pre>');
+    // Reserves the line-number gutter width in DSD so client hydration causes zero horizontal shift
+    expect(slottedHtml).toContain('class="gutter"');
+    expect(slottedHtml).toContain('min-width: 2.5rem');
+
+    const noNumbersHtml = await renderToString(html`
+      <cr-code-block language="ts" .lineNumbers=${false}>
+        <pre><code>const x = 1;</code></pre>
+      </cr-code-block>
+    `);
+    expect(noNumbersHtml).not.toContain('class="gutter"');
+
+    const hintedHtml = await renderToString(html`
+      <cr-code-block language="ts" line-count="3">
+        <pre><code>const a = 1;
+const b = 2;
+const c = 3;</code></pre>
+      </cr-code-block>
+    `);
+    const cleanHinted = stripComments(hintedHtml);
+    expect(cleanHinted).toContain('<span class="line-num">01</span>');
+    expect(cleanHinted).toContain('<span class="line-num">02</span>');
+    expect(cleanHinted).toContain('<span class="line-num">03</span>');
 
     const legacyHtml = await renderToString(
       html`<cr-code-block language="ts" code="const y = 2;"></cr-code-block>`,

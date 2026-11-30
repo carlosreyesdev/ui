@@ -150,4 +150,25 @@ describe('cr-code-block', () => {
       code: 'const a = 1;\nconst b = 2;',
     });
   });
+
+  it('replaces an initial line-count SSR hint with the actual slotted line count once hydrated', async () => {
+    const el = await mount<CrCodeBlock>(`
+      <cr-code-block language="ts" line-count="5">
+        <pre><code>const a = 1;\nconst b = 2;</code></pre>
+      </cr-code-block>
+    `);
+    await el.updateComplete;
+
+    const nums = Array.from(el.shadowRoot!.querySelectorAll('.gutter .line-num')).map(
+      (n) => n.textContent,
+    );
+    expect(nums).toEqual(['01', '02']);
+  });
+
+  it('omits the gutter after hydration when no slotted content is provided', async () => {
+    const el = await mount<CrCodeBlock>('<cr-code-block language="ts"></cr-code-block>');
+    await el.updateComplete;
+
+    expect(el.shadowRoot!.querySelector('.gutter')).toBeNull();
+  });
 });

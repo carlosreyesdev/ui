@@ -7,7 +7,10 @@ import '../components/alert/alert.js';
 import '../components/button/button.js';
 import '../components/card/card.js';
 import '../components/code/code.js';
+import '../components/code-block/code-block.js';
+import '../components/divider/divider.js';
 import '../components/heading/heading.js';
+import '../components/table/table.js';
 
 const stylesDir = dirname(fileURLToPath(import.meta.url));
 const repoRoot = resolve(stylesDir, '../..');
@@ -150,5 +153,57 @@ describe('prose.css opt-in stylesheet', () => {
     } finally {
       styleEl.remove();
     }
+  });
+
+  it('applies vertical rhythm and edge margin trimming to embedded <cr-*> block components', () => {
+    const container = document.createElement('div');
+    container.innerHTML = `
+      <article class="cr-prose" id="flow">
+        <cr-code-block id="first-code"><pre><code>const a = 1;</code></pre></cr-code-block>
+        <p>Following paragraph</p>
+        <cr-alert id="mid-alert" variant="info">Notice</cr-alert>
+        <cr-card id="mid-card">Card body</cr-card>
+        <cr-table id="mid-table"></cr-table>
+        <cr-divider id="hr-divider"></cr-divider>
+        <cr-divider id="vr-divider" orientation="vertical"></cr-divider>
+        <cr-code-block id="optout-code" class="not-cr-prose"><pre><code>const b = 2;</code></pre></cr-code-block>
+        <cr-code-block id="last-code"><pre><code>const c = 3;</code></pre></cr-code-block>
+      </article>
+    `;
+    document.body.appendChild(container);
+
+    const blockSelector =
+      '.cr-prose :where(cr-code-block, cr-alert, cr-card, cr-table, cr-accordion, cr-tabs, cr-empty-state):not(:where(.not-cr-prose, .not-cr-prose *, [slot], [slot] *))';
+    const dividerSelector =
+      ".cr-prose :where(cr-divider:not([orientation='vertical'])):not(:where(.not-cr-prose, .not-cr-prose *, [slot], [slot] *))";
+    const firstEdgeSelector =
+      ".cr-prose > :where(h1, h2, h3, h4, h5, h6, p, ul, ol, blockquote, pre, hr, figure, table, dl, details, cr-code-block, cr-alert, cr-card, cr-table, cr-divider:not([orientation='vertical']), cr-accordion, cr-tabs, cr-empty-state):not(.not-cr-prose):first-child";
+    const lastEdgeSelector =
+      ".cr-prose > :where(h1, h2, h3, h4, h5, h6, p, ul, ol, blockquote, pre, hr, figure, table, dl, details, cr-code-block, cr-alert, cr-card, cr-table, cr-divider:not([orientation='vertical']), cr-accordion, cr-tabs, cr-empty-state):not(.not-cr-prose):last-child";
+
+    expect(proseCss).toContain('cr-code-block, cr-alert, cr-card, cr-table, cr-accordion, cr-tabs, cr-empty-state');
+    expect(proseCss).toContain("cr-divider:not([orientation='vertical'])");
+
+    expect(container.querySelector('#first-code')!.matches(blockSelector)).toBe(true);
+    expect(container.querySelector('#mid-alert')!.matches(blockSelector)).toBe(true);
+    expect(container.querySelector('#mid-card')!.matches(blockSelector)).toBe(true);
+    expect(container.querySelector('#mid-table')!.matches(blockSelector)).toBe(true);
+    expect(container.querySelector('#optout-code')!.matches(blockSelector)).toBe(false);
+
+    expect(container.querySelector('#hr-divider')!.matches(dividerSelector)).toBe(true);
+    expect(container.querySelector('#vr-divider')!.matches(dividerSelector)).toBe(false);
+
+    expect(container.querySelector('#first-code')!.matches(firstEdgeSelector)).toBe(true);
+    expect(container.querySelector('#mid-alert')!.matches(firstEdgeSelector)).toBe(false);
+    expect(container.querySelector('#last-code')!.matches(lastEdgeSelector)).toBe(true);
+    expect(container.querySelector('#mid-card')!.matches(lastEdgeSelector)).toBe(false);
+
+    // Container edge-trimming rules must appear after embedded block rhythm rules
+    const embeddedIndex = proseCss.indexOf('cr-code-block, cr-alert, cr-card');
+    const nestedTrimIndex = proseCss.indexOf('blockquote > :last-child');
+    const rootTrimIndex = proseCss.indexOf(':not(.not-cr-prose):last-child');
+    expect(embeddedIndex).toBeGreaterThan(-1);
+    expect(nestedTrimIndex).toBeGreaterThan(embeddedIndex);
+    expect(rootTrimIndex).toBeGreaterThan(nestedTrimIndex);
   });
 });

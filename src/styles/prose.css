@@ -276,14 +276,6 @@
     line-height: var(--cr-leading-relaxed, 1.65);
   }
 
-  .cr-prose :where(blockquote > :first-child):not(:where(.not-cr-prose, .not-cr-prose *, [slot], [slot] *)) {
-    margin-top: var(--cr-space-0, 0);
-  }
-
-  .cr-prose :where(blockquote > :last-child):not(:where(.not-cr-prose, .not-cr-prose *, [slot], [slot] *)) {
-    margin-bottom: var(--cr-space-0, 0);
-  }
-
   .cr-prose :where(blockquote blockquote):not(:where(.not-cr-prose, .not-cr-prose *, [slot], [slot] *)) {
     margin-top: var(--cr-space-3, 0.75rem);
     margin-bottom: var(--cr-space-0, 0);
@@ -476,10 +468,6 @@
     margin-bottom: var(--cr-space-3, 0.75rem);
   }
 
-  .cr-prose :where(details > :last-child):not(:where(.not-cr-prose, .not-cr-prose *, [slot], [slot] *)) {
-    margin-bottom: var(--cr-space-0, 0);
-  }
-
   .cr-prose :where(dl):not(:where(.not-cr-prose, .not-cr-prose *, [slot], [slot] *)) {
     margin: var(--cr-space-4, 1rem) var(--cr-space-0, 0);
   }
@@ -498,12 +486,100 @@
     line-height: var(--cr-leading-relaxed, 1.65);
   }
 
-  /* Trim leading/trailing vertical rhythm on root prose edges */
-  .cr-prose > :where(h1, h2, h3, h4, h5, h6, p, ul, ol, blockquote, pre, hr, figure, table, dl, details):first-child {
+  /* Embedded <cr-*> block components — vertical rhythm aligned with <pre>, <blockquote>, <table>, <hr> */
+  .cr-prose
+    :where(cr-code-block, cr-alert, cr-card, cr-table, cr-accordion, cr-tabs, cr-empty-state):not(
+      :where(.not-cr-prose, .not-cr-prose *, [slot], [slot] *)
+    ) {
+    margin: var(--cr-space-6, 1.5rem) var(--cr-space-0, 0);
+  }
+
+  .cr-prose
+    :where(cr-divider:not([orientation='vertical'])):not(
+      :where(.not-cr-prose, .not-cr-prose *, [slot], [slot] *)
+    ) {
+    margin: var(--cr-space-8, 2rem) var(--cr-space-0, 0);
+  }
+
+  /* Trim leading/trailing vertical rhythm inside nested containers & root prose edges */
+  .cr-prose
+    :where(
+      blockquote > :first-child,
+      cr-alert > :first-child,
+      cr-accordion-item > :first-child,
+      cr-tab-panel > :first-child
+    ):not(:where(.not-cr-prose, .not-cr-prose *, [slot], [slot] *)) {
     margin-top: var(--cr-space-0, 0);
   }
 
-  .cr-prose > :where(h1, h2, h3, h4, h5, h6, p, ul, ol, blockquote, pre, hr, figure, table, dl, details):last-child {
+  .cr-prose
+    :where(
+      blockquote > :last-child,
+      details > :last-child,
+      cr-alert > :last-child,
+      cr-accordion-item > :last-child,
+      cr-tab-panel > :last-child
+    ):not(:where(.not-cr-prose, .not-cr-prose *, [slot], [slot] *)) {
+    margin-bottom: var(--cr-space-0, 0);
+  }
+
+  .cr-prose
+    > :where(
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6,
+      p,
+      ul,
+      ol,
+      blockquote,
+      pre,
+      hr,
+      figure,
+      table,
+      dl,
+      details,
+      cr-code-block,
+      cr-alert,
+      cr-card,
+      cr-table,
+      cr-divider:not([orientation='vertical']),
+      cr-accordion,
+      cr-tabs,
+      cr-empty-state
+    ):not(.not-cr-prose):first-child {
+    margin-top: var(--cr-space-0, 0);
+  }
+
+  .cr-prose
+    > :where(
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6,
+      p,
+      ul,
+      ol,
+      blockquote,
+      pre,
+      hr,
+      figure,
+      table,
+      dl,
+      details,
+      cr-code-block,
+      cr-alert,
+      cr-card,
+      cr-table,
+      cr-divider:not([orientation='vertical']),
+      cr-accordion,
+      cr-tabs,
+      cr-empty-state
+    ):not(.not-cr-prose):last-child {
     margin-bottom: var(--cr-space-0, 0);
   }
 
