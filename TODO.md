@@ -53,7 +53,7 @@ Tracking implemented and planned components, foundations, and styling primitives
 - [x] `<cr-stat>` — Metric/KPI card with trend delta (`up`, `down`, `neutral`)
 - [x] `<cr-table>` — Sortable data table (`striped`, `hoverable`, `compact`)
 - [x] `<cr-code>` — Inline monospace code snippet (`accent`, `default`, `violet`)
-- [x] `<cr-code-block>` — Editor-styled code block with line numbers and copy button
+- [x] `<cr-code-block>` — Editor-styled code block with slotted `<pre><code>` (SSR & syntax highlighting), line numbers, and copy button
 - [x] `<cr-kbd>` — Keyboard shortcut keycap
 
 ### Feedback & Overlays

@@ -5,6 +5,7 @@ interface CemMember {
   kind: 'field' | 'method';
   name: string;
   description?: string;
+  deprecated?: string | boolean;
   default?: string;
   attribute?: string;
   privacy?: string;
@@ -102,10 +103,15 @@ export function extractCemArgTypes(tagName?: string): ArgTypes | null {
       member.attribute && member.attribute !== member.name
         ? ` (attr: \`${member.attribute}\`)`
         : '';
+    const deprecatedNote = member.deprecated
+      ? typeof member.deprecated === 'string'
+        ? `\n\n**Deprecated:** ${member.deprecated}`
+        : '\n\n**Deprecated.**'
+      : '';
 
     argTypes[member.name] = {
       name: member.name,
-      description: `${member.description ?? ''}${attrNote}`.trim(),
+      description: `${member.description ?? ''}${attrNote}${deprecatedNote}`.trim(),
       control,
       ...(options ? { options } : {}),
       table: {
@@ -121,9 +127,14 @@ export function extractCemArgTypes(tagName?: string): ArgTypes | null {
     if (member.kind !== 'method' || member.static || member.privacy === 'private' || member.privacy === 'protected') {
       continue;
     }
+    const deprecatedNote = member.deprecated
+      ? typeof member.deprecated === 'string'
+        ? `\n\n**Deprecated:** ${member.deprecated}`
+        : '\n\n**Deprecated.**'
+      : '';
     argTypes[`method:${member.name}`] = {
       name: `${member.name}()`,
-      description: member.description ?? '',
+      description: `${member.description ?? ''}${deprecatedNote}`.trim(),
       control: false,
       table: {
         category: 'methods',
