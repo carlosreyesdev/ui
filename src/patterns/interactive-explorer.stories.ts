@@ -978,11 +978,9 @@ class ShowcaseInteractiveExplorer extends LitElement {
 
                   <cr-divider label="Runtime logs"></cr-divider>
 
-                  <cr-code-block
-                    language="log"
-                    filename="${active.service}.log"
-                    .code=${active.logs}
-                  ></cr-code-block>
+                  <cr-code-block language="log" filename="${active.service}.log">
+                    <pre><code>${active.logs}</code></pre>
+                  </cr-code-block>
                 </div>
               `
             : nothing}

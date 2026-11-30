@@ -43,7 +43,11 @@ const componentTemplates: Array<{ name: string; template: () => TemplateResult }
   { name: 'cr-code', template: () => html`<cr-code>pnpm build</cr-code>` },
   {
     name: 'cr-code-block',
-    template: () => html`<cr-code-block language="ts" code="const x = 1;"></cr-code-block>`,
+    template: () => html`
+      <cr-code-block language="ts">
+        <pre><code>const x = 1;</code></pre>
+      </cr-code-block>
+    `,
   },
   {
     name: 'cr-command',
@@ -216,6 +220,22 @@ describe('SSR & Declarative Shadow DOM', () => {
       html`<cr-breadcrumb-item>Current</cr-breadcrumb-item>`,
     );
     expect(breadcrumbHtml).toContain(':host(:last-of-type) .separator');
+  });
+
+  it('keeps slotted cr-code-block content visible in SSR and preserves deprecated code fallback', async () => {
+    const slottedHtml = await renderToString(html`
+      <cr-code-block language="ts" filename="app.ts">
+        <pre><code>const x = 1;</code></pre>
+      </cr-code-block>
+    `);
+    expect(slottedHtml).toContain('<slot');
+    expect(slottedHtml).not.toContain('<slot hidden');
+    expect(slottedHtml).toContain('<pre><code>const x = 1;</code></pre>');
+
+    const legacyHtml = await renderToString(
+      html`<cr-code-block language="ts" code="const y = 2;"></cr-code-block>`,
+    );
+    expect(stripComments(legacyHtml)).toContain('const y = 2;');
   });
 
   it('guards imperative browser helpers safely on the server', async () => {

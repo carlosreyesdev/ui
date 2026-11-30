@@ -62,6 +62,61 @@ export const codeBlockStyles = css`
     padding: var(--cr-space-4, 1rem) 0;
   }
 
+  .slotted-layout {
+    display: flex;
+    align-items: flex-start;
+    padding: 0 var(--cr-space-4, 1rem);
+    min-width: max-content;
+  }
+
+  .gutter {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    user-select: none;
+    font-family: var(--cr-font-mono, 'Roboto Mono', monospace);
+    font-size: var(--cr-text-sm, 0.875rem);
+    line-height: var(--cr-leading-relaxed, 1.65);
+  }
+
+  .slotted-code {
+    flex: 1;
+    min-width: 0;
+    font-family: var(--cr-font-mono, 'Roboto Mono', monospace);
+    font-size: var(--cr-text-sm, 0.875rem);
+    line-height: var(--cr-leading-relaxed, 1.65);
+    color: var(--cr-brand-ice, #dbe1e6);
+  }
+
+  .slotted-code--plain {
+    white-space: pre;
+  }
+
+  ::slotted(pre) {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    overflow: visible !important;
+    font-family: var(--cr-font-mono, 'Roboto Mono', monospace) !important;
+    font-size: var(--cr-text-sm, 0.875rem) !important;
+    line-height: var(--cr-leading-relaxed, 1.65) !important;
+    tab-size: 2;
+  }
+
+  ::slotted(code) {
+    display: block;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    font-family: inherit !important;
+    font-size: inherit !important;
+    line-height: inherit !important;
+  }
+
   pre {
     margin: 0;
     font-family: var(--cr-font-mono, 'Roboto Mono', monospace);

@@ -298,11 +298,9 @@ export const WithWebComponents: Story = {
           button, or use <code>.not-cr-prose</code> to opt custom HTML subtrees out of prose rules.
         </p>
 
-        <cr-code-block
-          language="ts"
-          filename="article.ts"
-          .code=${codeSample}
-        ></cr-code-block>
+        <cr-code-block language="ts" filename="article.ts">
+          <pre><code>${codeSample}</code></pre>
+        </cr-code-block>
 
         <cr-divider label="Opt-out subtree"></cr-divider>
 

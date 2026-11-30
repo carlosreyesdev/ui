@@ -375,16 +375,12 @@ class ShowcaseDeveloperDocs extends LitElement {
                 <cr-code>hide()</cr-code> methods. Place action buttons in
                 <cr-code variant="violet">slot="footer"</cr-code>.
               </cr-text>
-              <cr-code-block
-                language="html"
-                filename="publish-dialog.html"
-                .code=${dialogMarkupSnippet}
-              ></cr-code-block>
-              <cr-code-block
-                language="ts"
-                filename="publish-dialog.ts"
-                .code=${dialogUsageSnippet}
-              ></cr-code-block>
+              <cr-code-block language="html" filename="publish-dialog.html">
+                <pre><code>${dialogMarkupSnippet}</code></pre>
+              </cr-code-block>
+              <cr-code-block language="ts" filename="publish-dialog.ts">
+                <pre><code>${dialogUsageSnippet}</code></pre>
+              </cr-code-block>
             </section>
 
             <section id="keyboard-behavior" class="doc-section">

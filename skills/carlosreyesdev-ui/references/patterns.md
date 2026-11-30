@@ -68,7 +68,9 @@ Always place `slot="tab"` on every `<cr-tab>` and match `panel="..."` to `<cr-ta
     <cr-text>Overview content.</cr-text>
   </cr-tab-panel>
   <cr-tab-panel name="logs">
-    <cr-code-block language="bash" code="pnpm build && pnpm test"></cr-code-block>
+    <cr-code-block language="bash">
+      <pre><code>pnpm build &amp;&amp; pnpm test</code></pre>
+    </cr-code-block>
   </cr-tab-panel>
   <cr-tab-panel name="settings">
     <cr-text tone="secondary">Configuration options.</cr-text>

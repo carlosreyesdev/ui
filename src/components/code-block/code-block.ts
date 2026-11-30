@@ -7,7 +7,11 @@ import { codeBlockStyles } from './code-block.styles.js';
  * Editor-styled code block inspired by section 3.1 of the Carlos Reyes brand guidelines,
  * featuring zero-padded line numbers and a built-in copy button.
  *
+ * Pass a `<pre><code>...</code></pre>` element (plain HTML or pre-highlighted with
+ * Shiki/Prism for SSR without FOUC) in the default slot, or plain text directly.
+ *
  * @tagname cr-code-block
+ * @slot - Slotted `<pre><code>...</code></pre>` block (supports syntax-highlighted HTML) or plain code text.
  * @csspart base - Outer code frame.
  * @csspart copy - Copy-to-clipboard button.
  * @fires cr-copy - Fired when the user copies the code with `{ code: string }`.
@@ -16,7 +20,11 @@ import { codeBlockStyles } from './code-block.styles.js';
 export class CrCodeBlock extends LitElement {
   static override styles = [resetStyles, focusRingStyles, codeBlockStyles];
 
-  /** Source code string to display. */
+  /**
+   * Source code string to display.
+   *
+   * @deprecated Prefer slotting `<pre><code>...</code></pre>` in the default slot for SSR and syntax-highlighting compatibility. Kept as a fallback when no slotted content is provided.
+   */
   @property({ type: String })
   code = '';
 
@@ -39,17 +47,104 @@ export class CrCodeBlock extends LitElement {
   @state()
   private copied = false;
 
+  @state()
+  private hasSlottedContent = false;
+
+  @state()
+  private hasSlottedPre = false;
+
+  @state()
+  private slottedLineCount = 0;
+
   private copyTimer?: ReturnType<typeof setTimeout>;
+  private slotObserver?: MutationObserver;
+
+  override connectedCallback() {
+    super.connectedCallback();
+    if (typeof MutationObserver !== 'undefined') {
+      this.slotObserver = new MutationObserver(() => {
+        this.syncSlottedContent();
+      });
+      this.slotObserver.observe(this, {
+        childList: true,
+        subtree: true,
+        characterData: true,
+      });
+    }
+  }
 
   override disconnectedCallback() {
     super.disconnectedCallback();
     if (this.copyTimer !== undefined) clearTimeout(this.copyTimer);
+    this.slotObserver?.disconnect();
+    this.slotObserver = undefined;
+  }
+
+  protected override firstUpdated() {
+    this.syncSlottedContent();
+  }
+
+  private getSlotElement(): HTMLSlotElement | null {
+    return this.renderRoot.querySelector<HTMLSlotElement>('slot');
+  }
+
+  private extractSlottedInfo(): { hasContent: boolean; hasPre: boolean; text: string; lineCount: number } {
+    const slot = this.getSlotElement();
+    if (!slot) {
+      return { hasContent: false, hasPre: false, text: '', lineCount: 0 };
+    }
+
+    const assignedElements = slot.assignedElements({ flatten: true });
+    const preEl = assignedElements.find((el) => el.tagName === 'PRE');
+
+    if (preEl) {
+      const codeEl = preEl.querySelector('code') ?? preEl;
+      const rawText = codeEl.textContent ?? '';
+      const lineEls = codeEl.querySelectorAll('.line');
+
+      if (!rawText.includes('\n') && lineEls.length > 1) {
+        const joined = Array.from(lineEls, (el) => el.textContent ?? '').join('\n');
+        return { hasContent: true, hasPre: true, text: joined, lineCount: lineEls.length };
+      }
+
+      const normalized = rawText.replace(/\n$/, '');
+      const lineCount = normalized.length > 0 ? normalized.split('\n').length : 0;
+      return { hasContent: true, hasPre: true, text: normalized, lineCount };
+    }
+
+    const assignedNodes = slot.assignedNodes({ flatten: true });
+    const raw = assignedNodes.map((node) => node.textContent ?? '').join('');
+    if (assignedElements.length === 0 && raw.trim().length === 0) {
+      return { hasContent: false, hasPre: false, text: '', lineCount: 0 };
+    }
+
+    const normalized = raw.replace(/^\s*\n/, '').replace(/\n\s*$/, '');
+    const lineCount = normalized.length > 0 ? normalized.split('\n').length : 0;
+    return { hasContent: true, hasPre: false, text: normalized, lineCount };
+  }
+
+  private syncSlottedContent() {
+    const info = this.extractSlottedInfo();
+    this.hasSlottedContent = info.hasContent;
+    this.hasSlottedPre = info.hasPre;
+    this.slottedLineCount = info.lineCount;
+  }
+
+  private handleSlotChange() {
+    this.syncSlottedContent();
+  }
+
+  private getCopyText(): string {
+    const info = this.extractSlottedInfo();
+    if (info.hasContent) return info.text;
+    return this.code;
   }
 
   private async handleCopy() {
+    const textToCopy = this.getCopyText();
     try {
       if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(this.code);
+        await navigator.clipboard.writeText(textToCopy);
       }
     } catch {
       // Ignore clipboard permission errors in restricted contexts.
@@ -57,7 +152,7 @@ export class CrCodeBlock extends LitElement {
     this.copied = true;
     this.dispatchEvent(
       new CustomEvent('cr-copy', {
-        detail: { code: this.code },
+        detail: { code: textToCopy },
         bubbles: true,
         composed: true,
       }),
@@ -69,7 +164,8 @@ export class CrCodeBlock extends LitElement {
   }
 
   override render() {
-    const lines = this.code.replace(/\n$/, '').split('\n');
+    const useLegacyCode = !this.hasSlottedContent && this.code.length > 0;
+    const legacyLines = useLegacyCode ? this.code.replace(/\n$/, '').split('\n') : [];
     const showHeader = Boolean(this.filename || this.language || this.copyable);
 
     return html`
@@ -97,11 +193,35 @@ export class CrCodeBlock extends LitElement {
             `
           : nothing}
         <div class="body">
-          <pre><code>${lines.map(
-            (line, index) => html`<span class="line">${this.lineNumbers
-              ? html`<span class="line-num" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span>`
-              : nothing}<span class="line-code">${line || ' '}</span></span>`,
-          )}</code></pre>
+          ${useLegacyCode
+            ? html`
+                <slot hidden @slotchange=${this.handleSlotChange}></slot>
+                <pre><code>${legacyLines.map(
+                  (line, index) => html`<span class="line">${this.lineNumbers
+                    ? html`<span class="line-num" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span>`
+                    : nothing}<span class="line-code">${line || ' '}</span></span>`,
+                )}</code></pre>
+              `
+            : html`
+                <div class="slotted-layout">
+                  ${this.lineNumbers && this.slottedLineCount > 0
+                    ? html`
+                        <div class="gutter" aria-hidden="true">
+                          ${Array.from(
+                            { length: this.slottedLineCount },
+                            (_, index) =>
+                              html`<span class="line-num">${String(index + 1).padStart(2, '0')}</span>`,
+                          )}
+                        </div>
+                      `
+                    : nothing}
+                  <div
+                    class="slotted-code ${this.hasSlottedContent && !this.hasSlottedPre ? 'slotted-code--plain' : ''}"
+                  >
+                    <slot @slotchange=${this.handleSlotChange}></slot>
+                  </div>
+                </div>
+              `}
         </div>
       </div>
     `;

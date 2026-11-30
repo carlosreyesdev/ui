@@ -105,7 +105,7 @@ Reuse existing `<cr-*>` components instead of hand-building equivalent HTML/CSS 
 - `@carlosreyesdev/ui/stat` — `<cr-stat>` (KPI/metric card with `label`, `value`, `delta`, `trend`)
 - `@carlosreyesdev/ui/table` — `<cr-table>` (sortable table; JS `columns`/`rows` props, `empty` slot)
 - `@carlosreyesdev/ui/code` — `<cr-code>` (inline monospace snippet: `accent`, `default`, `violet`)
-- `@carlosreyesdev/ui/code-block` — `<cr-code-block>` (code frame with line numbers and copy button)
+- `@carlosreyesdev/ui/code-block` — `<cr-code-block>` (code frame with line numbers and copy button; slot `<pre><code>...</code></pre>` for SSR & Shiki/Prism highlighting; `code` prop deprecated)
 - `@carlosreyesdev/ui/kbd` — `<cr-kbd>` (keyboard shortcut keycap)
 
 ### Feedback & Overlays

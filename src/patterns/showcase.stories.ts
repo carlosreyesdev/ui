@@ -167,11 +167,9 @@ export const ReleaseConsole: Story = {
             .columns=${releaseColumns}
             .rows=${releaseRows}
           ></cr-table>
-          <cr-code-block
-            language="ts"
-            filename="main.ts"
-            .code=${installSnippet}
-          ></cr-code-block>
+          <cr-code-block language="ts" filename="main.ts">
+            <pre><code>${installSnippet}</code></pre>
+          </cr-code-block>
         </div>
 
         <cr-card variant="default" padding="md">
