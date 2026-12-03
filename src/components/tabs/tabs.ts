@@ -11,6 +11,10 @@ import { tabPanelStyles, tabsStyles, tabStyles } from './tabs.styles.js';
  */
 @customElement('cr-tab')
 export class CrTab extends LitElement {
+  static override shadowRootOptions: ShadowRootInit = {
+    ...LitElement.shadowRootOptions,
+    delegatesFocus: true,
+  };
   static override styles = [resetStyles, focusRingStyles, tabStyles];
 
   /** Panel identifier linked to a matching `<cr-tab-panel name="...">`. */
@@ -25,8 +29,13 @@ export class CrTab extends LitElement {
   @property({ type: Boolean, reflect: true })
   disabled = false;
 
+  /** Focuses the internal tab button. */
+  override focus(options?: FocusOptions) {
+    this.renderRoot.querySelector('button')?.focus(options);
+  }
+
   focusButton() {
-    this.renderRoot.querySelector('button')?.focus();
+    this.focus();
   }
 
   private handleClick() {

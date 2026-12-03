@@ -1,6 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, mount } from '../../test/fixture.js';
+import '../button/button.js';
 import './drawer.js';
+import type { CrButton } from '../button/button.js';
 import type { CrDrawer } from './drawer.js';
 
 describe('cr-drawer', () => {
@@ -18,7 +20,12 @@ describe('cr-drawer', () => {
 
     el.show();
     await el.updateComplete;
-    expect(el.shadowRoot!.querySelector('[role="dialog"]')).not.toBeNull();
+    const panel = el.shadowRoot!.querySelector('[part="panel"]')!;
+    expect(panel.tagName).toBe('DIV');
+    expect(panel.hasAttribute('role')).toBe(false);
+    expect(panel.hasAttribute('aria-modal')).toBe(false);
+    expect(panel.hasAttribute('aria-labelledby')).toBe(false);
+    expect(el.shadowRoot!.querySelector('[role="dialog"]')).toBeNull();
     expect(el.shadowRoot!.querySelector('dialog')?.open).toBe(true);
     expect(openHandler).toHaveBeenCalledTimes(1);
 
@@ -61,6 +68,27 @@ describe('cr-drawer', () => {
     dialog.dispatchEvent(new MouseEvent('click', { bubbles: true }));
     await el.updateComplete;
     expect(el.open).toBe(false);
+  });
+
+  it('supports custom close-label and restores focus to a cr-button trigger on close', async () => {
+    const trigger = await mount<CrButton>('<cr-button>Abrir filtros</cr-button>');
+    trigger.focus();
+    expect(document.activeElement).toBe(trigger);
+
+    const el = await mount<CrDrawer>(
+      '<cr-drawer heading="Filtros" close-label="Cerrar panel">Contenido</cr-drawer>',
+    );
+    const closeBtn = el.shadowRoot!.querySelector<HTMLButtonElement>('.close')!;
+    expect(closeBtn.getAttribute('aria-label')).toBe('Cerrar panel');
+
+    el.show();
+    await el.updateComplete;
+    closeBtn.click();
+    await el.updateComplete;
+
+    expect(el.open).toBe(false);
+    expect(document.activeElement).toBe(trigger);
+    expect(trigger.shadowRoot!.activeElement).toBe(trigger.shadowRoot!.querySelector('button'));
   });
 
   it('releases scroll lock when disconnected while open', async () => {

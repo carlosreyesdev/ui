@@ -105,7 +105,7 @@ export const commandStyles = css`
   }
 
   .item--active {
-    background-color: var(--cr-surface-elevated, #2b2b2b);
+    background-color: var(--cr-surface-elevated, #1b1b1b);
     color: var(--cr-accent-text, #33dfbd);
   }
 

@@ -13,6 +13,8 @@ import { inputStyles } from './input.styles.js';
 
 export type InputSize = 'sm' | 'md' | 'lg';
 export type InputType = 'text' | 'email' | 'password' | 'search' | 'number' | 'url' | 'tel';
+export type InputInputMode = 'none' | 'text' | 'tel' | 'url' | 'email' | 'numeric' | 'decimal' | 'search';
+export type InputEnterKeyHint = 'enter' | 'done' | 'go' | 'next' | 'previous' | 'search' | 'send';
 
 /**
  * Accessible text input with optional label, hint, error message, clear action, and password toggle.
@@ -30,6 +32,10 @@ export type InputType = 'text' | 'email' | 'password' | 'search' | 'number' | 'u
 @customElement('cr-input')
 export class CrInput extends LitElement {
   static formAssociated = true;
+  static override shadowRootOptions: ShadowRootInit = {
+    ...LitElement.shadowRootOptions,
+    delegatesFocus: true,
+  };
   static override styles = [resetStyles, focusRingStyles, inputStyles];
 
   private readonly internals = attachFormInternals(this);
@@ -87,8 +93,53 @@ export class CrInput extends LitElement {
   @property({ type: Boolean, reflect: true })
   clearable = false;
 
+  /** Virtual keyboard hint forwarded to the native `<input inputmode="...">`. */
+  @property({
+    type: String,
+    attribute: 'inputmode',
+    reflect: true,
+    converter: {
+      fromAttribute: (value) => (value ?? '') as InputInputMode | '',
+      toAttribute: (value) => (value ? String(value) : null),
+    },
+  })
+  override inputMode: InputInputMode | '' = '';
+
+  /** Virtual keyboard action key label forwarded to the native `<input enterkeyhint="...">`. */
+  @property({
+    type: String,
+    attribute: 'enterkeyhint',
+    reflect: true,
+    converter: {
+      fromAttribute: (value) => (value ?? '') as InputEnterKeyHint | '',
+      toAttribute: (value) => (value ? String(value) : null),
+    },
+  })
+  override enterKeyHint: InputEnterKeyHint | '' = '';
+
+  /** Browser autofill hint forwarded to the native `<input autocomplete="...">`. */
+  @property({ type: String })
+  autocomplete?: string;
+
+  /** Accessible label for the clear button when `clearable` is true. */
+  @property({ type: String, attribute: 'clear-label' })
+  clearLabel = 'Clear input';
+
+  /** Accessible label for the password visibility toggle when the password is hidden. */
+  @property({ type: String, attribute: 'show-password-label' })
+  showPasswordLabel = 'Show password';
+
+  /** Accessible label for the password visibility toggle when the password is visible. */
+  @property({ type: String, attribute: 'hide-password-label' })
+  hidePasswordLabel = 'Hide password';
+
   @state()
   private showPassword = false;
+
+  /** Focuses the internal native `<input>` element. */
+  override focus(options?: FocusOptions) {
+    this.inputEl?.focus(options);
+  }
 
   /** Validates the control against form constraints. */
   checkValidity(): boolean {
@@ -221,6 +272,9 @@ export class CrInput extends LitElement {
             id=${this.inputId}
             type=${resolvedType}
             name=${this.name ?? nothing}
+            inputmode=${this.inputMode || nothing}
+            enterkeyhint=${this.enterKeyHint || nothing}
+            autocomplete=${this.autocomplete || nothing}
             value=${this.value}
             .value=${live(this.value)}
             placeholder=${this.placeholder}
@@ -237,7 +291,7 @@ export class CrInput extends LitElement {
                 <button
                   type="button"
                   class="action-btn"
-                  aria-label="Clear input"
+                  aria-label=${this.clearLabel}
                   @click=${this.handleClear}
                 >
                   ×
@@ -249,7 +303,7 @@ export class CrInput extends LitElement {
                 <button
                   type="button"
                   class="action-btn"
-                  aria-label=${this.showPassword ? 'Hide password' : 'Show password'}
+                  aria-label=${this.showPassword ? this.hidePasswordLabel : this.showPasswordLabel}
                   @click=${() => {
                     this.showPassword = !this.showPassword;
                   }}

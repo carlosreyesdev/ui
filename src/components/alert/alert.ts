@@ -4,6 +4,7 @@ import { focusRingStyles, resetStyles } from '../../styles/shared.js';
 import { alertStyles } from './alert.styles.js';
 
 export type AlertVariant = 'info' | 'success' | 'warning' | 'danger';
+export type AlertLive = 'auto' | 'polite' | 'assertive' | 'off';
 
 const VARIANT_GLYPHS: Record<AlertVariant, string> = {
   info: '[i]',
@@ -42,6 +43,18 @@ export class CrAlert extends LitElement {
   @property({ type: Boolean, reflect: true })
   open = true;
 
+  /**
+   * Controls the ARIA live-region role announced to assistive technologies.
+   * `'auto'` uses `role="alert"` for `warning`/`danger` and `role="status"` for `info`/`success`;
+   * `'off'` omits the live-region role for static notices or rapidly updating callouts.
+   */
+  @property({ type: String, reflect: true })
+  live: AlertLive = 'auto';
+
+  /** Accessible label for the dismiss button when `dismissible` is true. */
+  @property({ type: String, attribute: 'dismiss-label' })
+  dismissLabel = 'Dismiss alert';
+
   private handleDismiss() {
     this.open = false;
     this.dispatchEvent(
@@ -55,10 +68,17 @@ export class CrAlert extends LitElement {
   override render() {
     if (!this.open) return nothing;
 
-    const role = this.variant === 'danger' || this.variant === 'warning' ? 'alert' : 'status';
+    let role: 'alert' | 'status' | undefined;
+    if (this.live === 'assertive') {
+      role = 'alert';
+    } else if (this.live === 'polite') {
+      role = 'status';
+    } else if (this.live === 'auto') {
+      role = this.variant === 'danger' || this.variant === 'warning' ? 'alert' : 'status';
+    }
 
     return html`
-      <div part="base" class="alert alert--${this.variant}" role=${role}>
+      <div part="base" class="alert alert--${this.variant}" role=${role ?? nothing}>
         <span class="prefix" aria-hidden="true">${VARIANT_GLYPHS[this.variant]}</span>
         <div class="content">
           ${this.heading ? html`<div part="title" class="title">${this.heading}</div>` : nothing}
@@ -70,7 +90,7 @@ export class CrAlert extends LitElement {
                 part="close"
                 class="close"
                 type="button"
-                aria-label="Dismiss alert"
+                aria-label=${this.dismissLabel}
                 @click=${this.handleDismiss}
               >
                 ×

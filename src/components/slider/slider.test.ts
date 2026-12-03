@@ -38,4 +38,11 @@ describe('cr-slider', () => {
     expect(onInput.mock.calls[0][0].detail).toEqual({ value: 60 });
     expect(onChange.mock.calls[0][0].detail).toEqual({ value: 60 });
   });
+
+  it('delegates focus to the internal range input', async () => {
+    const el = await mount<CrSlider>('<cr-slider label="Volume"></cr-slider>');
+    el.focus();
+    expect(document.activeElement).toBe(el);
+    expect(el.shadowRoot!.activeElement).toBe(el.shadowRoot!.querySelector('input[type="range"]'));
+  });
 });

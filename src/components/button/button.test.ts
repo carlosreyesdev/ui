@@ -83,4 +83,16 @@ describe('cr-button', () => {
     resetBtn.shadowRoot!.querySelector('button')!.click();
     expect(nativeInput.value).toBe('initial@carlosreyes.me');
   });
+
+  it('delegates focus to the internal button or anchor', async () => {
+    const btn = await mount<CrButton>('<cr-button>Save</cr-button>');
+    btn.focus();
+    expect(document.activeElement).toBe(btn);
+    expect(btn.shadowRoot!.activeElement).toBe(btn.shadowRoot!.querySelector('button'));
+
+    const link = await mount<CrButton>('<cr-button href="/docs">Docs</cr-button>');
+    link.focus();
+    expect(document.activeElement).toBe(link);
+    expect(link.shadowRoot!.activeElement).toBe(link.shadowRoot!.querySelector('a'));
+  });
 });

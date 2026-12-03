@@ -1,13 +1,16 @@
 import type { Meta, StoryObj } from '@storybook/web-components-vite';
 import { html } from 'lit';
 import './input.js';
-import type { InputSize, InputType } from './input.js';
+import type { InputEnterKeyHint, InputInputMode, InputSize, InputType } from './input.js';
 
 interface InputArgs {
   label: string;
   placeholder: string;
   type: InputType;
   size: InputSize;
+  inputMode: InputInputMode | '';
+  enterKeyHint: InputEnterKeyHint | '';
+  autocomplete: string;
   hint: string;
   error: string;
   required: boolean;
@@ -24,6 +27,9 @@ const meta: Meta<InputArgs> = {
     placeholder: 'contact@carlosreyes.me',
     type: 'email',
     size: 'md',
+    inputMode: 'email',
+    enterKeyHint: 'next',
+    autocomplete: 'email',
     hint: 'Used for account notifications only.',
     error: '',
     required: true,
@@ -37,6 +43,9 @@ const meta: Meta<InputArgs> = {
       placeholder=${args.placeholder}
       type=${args.type}
       size=${args.size}
+      .inputMode=${args.inputMode}
+      .enterKeyHint=${args.enterKeyHint}
+      autocomplete=${args.autocomplete}
       hint=${args.hint}
       error=${args.error}
       ?required=${args.required}
@@ -72,6 +81,27 @@ export const Sizes: Story = {
       <cr-input label="Small" size="sm" placeholder="Small input"></cr-input>
       <cr-input label="Medium" size="md" placeholder="Medium input"></cr-input>
       <cr-input label="Large" size="lg" placeholder="Large input"></cr-input>
+    </div>
+  `,
+};
+
+export const MobileKeyboards: Story = {
+  render: () => html`
+    <div style="display: flex; flex-direction: column; gap: 16px; max-width: 360px;">
+      <cr-input
+        label="Amount (USD)"
+        placeholder="0.00"
+        inputmode="decimal"
+        enterkeyhint="done"
+        autocomplete="off"
+      ></cr-input>
+      <cr-input
+        label="One-time code"
+        placeholder="123456"
+        inputmode="numeric"
+        enterkeyhint="go"
+        autocomplete="one-time-code"
+      ></cr-input>
     </div>
   `,
 };

@@ -11,7 +11,7 @@ export const avatarStyles = css`
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background-color: var(--cr-surface-elevated, #2b2b2b);
+    background-color: var(--cr-surface-elevated, #1b1b1b);
     border: var(--cr-border-width, 1px) solid var(--cr-border-strong, #464d54);
     color: var(--cr-accent-text, #33dfbd);
     font-family: var(--cr-font-sans, 'Roboto', sans-serif);

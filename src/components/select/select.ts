@@ -29,6 +29,10 @@ export interface SelectOption {
 @customElement('cr-select')
 export class CrSelect extends LitElement {
   static formAssociated = true;
+  static override shadowRootOptions: ShadowRootInit = {
+    ...LitElement.shadowRootOptions,
+    delegatesFocus: true,
+  };
   static override styles = [resetStyles, selectStyles];
 
   private readonly internals = attachFormInternals(this);
@@ -77,6 +81,11 @@ export class CrSelect extends LitElement {
   /** Disables user interaction. */
   @property({ type: Boolean, reflect: true })
   disabled = false;
+
+  /** Focuses the internal native `<select>` element. */
+  override focus(options?: FocusOptions) {
+    this.selectEl?.focus(options);
+  }
 
   /** Validates the select against form constraints. */
   checkValidity(): boolean {

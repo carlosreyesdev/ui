@@ -212,7 +212,44 @@ describe('SSR & Declarative Shadow DOM', () => {
 
     expect(checkboxHtml).not.toMatch(/part="label"[^>]*\bhidden\b/);
     expect(switchHtml).not.toMatch(/part="label"[^>]*\bhidden\b/);
+    expect(switchHtml).toContain('id="switch-label"');
+    expect(switchHtml).toContain('aria-labelledby="switch-label"');
     expect(radioHtml).not.toMatch(/part="label"[^>]*\bhidden\b/);
+  });
+
+  it('emits accessible SSR markup for popover, dropdown, drawer, alert live modes, input mobile hints, and delegatesFocus', async () => {
+    const popoverHtml = await renderToString(html`
+      <cr-popover><button slot="trigger">Info</button>Details</cr-popover>
+    `);
+    expect(popoverHtml).not.toMatch(/class="trigger"[^>]*aria-(?:haspopup|expanded)/);
+
+    const dropdownHtml = await renderToString(html`
+      <cr-dropdown><button slot="trigger">Menu</button><cr-menu-item value="a">A</cr-menu-item></cr-dropdown>
+    `);
+    expect(dropdownHtml).not.toMatch(/class="trigger"[^>]*aria-(?:haspopup|expanded)/);
+
+    const drawerHtml = await renderToString(
+      html`<cr-drawer heading="Filters" close-label="Cerrar">Body</cr-drawer>`,
+    );
+    expect(drawerHtml).toContain('<div part="panel"');
+    expect(drawerHtml).not.toContain('role="dialog"');
+    expect(drawerHtml).not.toContain('aria-modal="true"');
+    expect(drawerHtml).toContain('aria-label="Cerrar"');
+
+    const silentAlertHtml = await renderToString(
+      html`<cr-alert variant="warning" live="off">Disclaimer</cr-alert>`,
+    );
+    expect(silentAlertHtml).not.toMatch(/part="base"[^>]*role=/);
+
+    const mobileInputHtml = await renderToString(
+      html`<cr-input label="Price" inputmode="decimal" enterkeyhint="done" autocomplete="off"></cr-input>`,
+    );
+    expect(mobileInputHtml).toContain('inputmode="decimal"');
+    expect(mobileInputHtml).toContain('enterkeyhint="done"');
+    expect(mobileInputHtml).toContain('autocomplete="off"');
+
+    const buttonHtml = await renderToString(html`<cr-button>Save</cr-button>`);
+    expect(buttonHtml).toContain('shadowrootdelegatesfocus');
   });
 
   it('hides the trailing breadcrumb separator via CSS for SSR', async () => {

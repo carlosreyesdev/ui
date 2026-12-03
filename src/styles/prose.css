@@ -291,7 +291,7 @@
     border-style: solid;
     border-width: var(--cr-border-width, 1px);
     border-radius: var(--cr-radius-control, 0px);
-    background-color: var(--cr-surface-elevated, #2b2b2b);
+    background-color: var(--cr-surface-elevated, #1b1b1b);
     border-color: var(--cr-border-strong, #464d54);
     color: var(--cr-accent-text, #33dfbd);
     box-decoration-break: clone;
@@ -354,7 +354,7 @@
     font-weight: var(--cr-font-medium, 500);
     line-height: var(--cr-leading-tight, 1.25);
     color: var(--cr-text, #ffffff);
-    background-color: var(--cr-surface-elevated, #2b2b2b);
+    background-color: var(--cr-surface-elevated, #1b1b1b);
     border: var(--cr-border-width, 1px) solid var(--cr-border-strong, #464d54);
     border-bottom-width: var(--cr-border-width-strong, 2px);
     border-radius: var(--cr-radius-control, 0px);
@@ -432,7 +432,7 @@
   }
 
   .cr-prose :where(tbody tr:hover):not(:where(.not-cr-prose, .not-cr-prose *, [slot], [slot] *)) {
-    background-color: var(--cr-surface-elevated, #2b2b2b);
+    background-color: var(--cr-surface-elevated, #1b1b1b);
   }
 
   .cr-prose :where(tbody tr:last-child td):not(:where(.not-cr-prose, .not-cr-prose *, [slot], [slot] *)) {

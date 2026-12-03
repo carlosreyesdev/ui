@@ -1,6 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, mount } from '../../test/fixture.js';
+import '../button/button.js';
 import './dropdown.js';
+import type { CrButton } from '../button/button.js';
 import type { CrDropdown, CrMenuItem } from './dropdown.js';
 
 describe('cr-dropdown', () => {
@@ -61,5 +63,51 @@ describe('cr-dropdown', () => {
 
     expect(el.open).toBe(false);
     expect(document.activeElement).toBe(triggerBtn);
+  });
+
+  it('syncs aria-haspopup=menu and aria-expanded onto the slotted trigger rather than the wrapper div', async () => {
+    const el = await mount<CrDropdown>(`
+      <cr-dropdown>
+        <button slot="trigger">Actions</button>
+        <cr-menu-item value="edit">Edit</cr-menu-item>
+      </cr-dropdown>
+    `);
+
+    const wrapper = el.shadowRoot!.querySelector<HTMLElement>('.trigger')!;
+    const triggerBtn = el.querySelector<HTMLButtonElement>('button[slot="trigger"]')!;
+
+    expect(wrapper.hasAttribute('aria-haspopup')).toBe(false);
+    expect(wrapper.hasAttribute('aria-expanded')).toBe(false);
+    expect(triggerBtn.getAttribute('aria-haspopup')).toBe('menu');
+    expect(triggerBtn.getAttribute('aria-expanded')).toBe('false');
+
+    el.open = true;
+    await el.updateComplete;
+    expect(triggerBtn.getAttribute('aria-expanded')).toBe('true');
+
+    el.open = false;
+    await el.updateComplete;
+    expect(triggerBtn.getAttribute('aria-expanded')).toBe('false');
+  });
+
+  it('syncs ARIA trigger attributes onto the inner button of a slotted cr-button', async () => {
+    const el = await mount<CrDropdown>(`
+      <cr-dropdown>
+        <cr-button slot="trigger">Actions</cr-button>
+        <cr-menu-item value="edit">Edit</cr-menu-item>
+      </cr-dropdown>
+    `);
+    const crBtn = el.querySelector<CrButton>('cr-button[slot="trigger"]')!;
+    await crBtn.updateComplete;
+    await el.updateComplete;
+
+    const nativeBtn = crBtn.shadowRoot!.querySelector('button')!;
+    expect(crBtn.hasAttribute('aria-expanded')).toBe(false);
+    expect(nativeBtn.getAttribute('aria-haspopup')).toBe('menu');
+    expect(nativeBtn.getAttribute('aria-expanded')).toBe('false');
+
+    el.open = true;
+    await el.updateComplete;
+    expect(nativeBtn.getAttribute('aria-expanded')).toBe('true');
   });
 });

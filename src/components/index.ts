@@ -1,7 +1,7 @@
 export { CrAccordion, CrAccordionItem } from './accordion/accordion.js';
 
 export { CrAlert } from './alert/alert.js';
-export type { AlertVariant } from './alert/alert.js';
+export type { AlertLive, AlertVariant } from './alert/alert.js';
 
 export { CrAvatar } from './avatar/avatar.js';
 export type { AvatarShape, AvatarSize, AvatarStatus } from './avatar/avatar.js';
@@ -52,7 +52,7 @@ export type { HeadingAlign, HeadingLevel, HeadingSize, HeadingTone } from './hea
 export { CrIconButton } from './icon-button/icon-button.js';
 
 export { CrInput } from './input/input.js';
-export type { InputSize, InputType } from './input/input.js';
+export type { InputEnterKeyHint, InputInputMode, InputSize, InputType } from './input/input.js';
 
 export { CrKbd } from './kbd/kbd.js';
 

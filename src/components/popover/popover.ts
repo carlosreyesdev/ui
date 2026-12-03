@@ -58,6 +58,7 @@ export class CrPopover extends LitElement {
   private panelEl?: HTMLElement;
 
   private stopAutoUpdate?: () => void;
+  private syncedTrigger: HTMLElement | null = null;
 
   override connectedCallback() {
     super.connectedCallback();
@@ -74,8 +75,13 @@ export class CrPopover extends LitElement {
     this.cleanupFloating();
   }
 
+  protected override firstUpdated() {
+    this.syncTriggerAria();
+  }
+
   protected override updated(changed: Map<string, unknown>) {
     if (changed.has('open')) {
+      this.syncTriggerAria();
       if (this.open) {
         this.activateFloating();
       } else {
@@ -109,12 +115,46 @@ export class CrPopover extends LitElement {
     hideTopLayer(this.panelEl);
   }
 
-  private focusTrigger() {
+  private getAssignedTrigger(): HTMLElement | null {
     const slot = this.renderRoot.querySelector<HTMLSlotElement>('slot[name="trigger"]');
     const assigned = slot?.assignedElements({ flatten: true })[0];
-    if (assigned instanceof HTMLElement) {
-      assigned.focus();
+    return assigned instanceof HTMLElement ? assigned : null;
+  }
+
+  private resolveTriggerAriaTarget(assigned: HTMLElement): HTMLElement | null {
+    if (assigned.shadowRoot) {
+      const inner = assigned.shadowRoot.querySelector<HTMLElement>(
+        'button, a[href], [role="button"], [role="combobox"], [role="menuitem"]',
+      );
+      if (inner) return inner;
+      if ('updateComplete' in assigned && assigned.updateComplete instanceof Promise) {
+        void assigned.updateComplete.then(() => this.syncTriggerAria());
+        return null;
+      }
     }
+    return assigned;
+  }
+
+  private syncTriggerAria() {
+    const assigned = this.getAssignedTrigger();
+    const target = assigned ? this.resolveTriggerAriaTarget(assigned) : null;
+    if (this.syncedTrigger && this.syncedTrigger !== target) {
+      this.syncedTrigger.removeAttribute('aria-expanded');
+    }
+    this.syncedTrigger = target;
+    if (!target || !assigned) return;
+    if (!target.hasAttribute('aria-haspopup') && !assigned.hasAttribute('aria-haspopup')) {
+      target.setAttribute('aria-haspopup', 'dialog');
+    }
+    target.setAttribute('aria-expanded', this.open ? 'true' : 'false');
+  }
+
+  private handleTriggerSlotChange() {
+    this.syncTriggerAria();
+  }
+
+  private focusTrigger() {
+    this.getAssignedTrigger()?.focus();
   }
 
   /** Programmatically opens the popover. */
@@ -159,12 +199,10 @@ export class CrPopover extends LitElement {
       <div
         part="trigger"
         class="trigger"
-        aria-haspopup="dialog"
-        aria-expanded=${this.open ? 'true' : 'false'}
         @click=${this.toggle}
         @keydown=${this.handleKeydown}
       >
-        <slot name="trigger"></slot>
+        <slot name="trigger" @slotchange=${this.handleTriggerSlotChange}></slot>
       </div>
       ${this.open
         ? html`

@@ -37,6 +37,10 @@ export class CrDrawer extends LitElement {
   @property({ type: Boolean, attribute: 'close-on-backdrop' })
   closeOnBackdrop = true;
 
+  /** Accessible label for the close button. */
+  @property({ type: String, attribute: 'close-label' })
+  closeLabel = 'Close drawer';
+
   @query('dialog')
   private dialogEl!: HTMLDialogElement;
 
@@ -154,19 +158,13 @@ export class CrDrawer extends LitElement {
         @click=${this.handleBackdropClick}
         @cancel=${this.handleCancel}
       >
-        <aside
-          part="panel"
-          class="panel panel--${this.placement}"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby=${this.heading ? 'drawer-heading' : nothing}
-        >
+        <div part="panel" class="panel panel--${this.placement}">
           <div class="header">
             <h2 id="drawer-heading" class="heading">${this.heading}</h2>
             <button
               type="button"
               class="close"
-              aria-label="Close drawer"
+              aria-label=${this.closeLabel}
               @click=${this.hide}
             >
               ×
@@ -178,7 +176,7 @@ export class CrDrawer extends LitElement {
           <div class="footer ${this.hasFooter ? '' : 'hidden'}">
             <slot name="footer" @slotchange=${this.syncFooter}></slot>
           </div>
-        </aside>
+        </div>
       </dialog>
     `;
   }

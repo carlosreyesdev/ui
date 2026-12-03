@@ -18,7 +18,7 @@ export const tooltipStyles = css`
     z-index: var(--cr-z-tooltip, 700);
     pointer-events: none;
     padding: var(--cr-space-1, 0.25rem) var(--cr-space-2, 0.5rem);
-    background-color: var(--cr-surface-elevated, #2b2b2b);
+    background-color: var(--cr-surface-elevated, #1b1b1b);
     border: var(--cr-border-width, 1px) solid var(--cr-border-strong, #464d54);
     border-radius: var(--cr-radius-overlay, 0px);
     color: var(--cr-text, #ffffff);

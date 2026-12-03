@@ -23,6 +23,10 @@ export type RadioOrientation = 'vertical' | 'horizontal';
  */
 @customElement('cr-radio')
 export class CrRadio extends LitElement {
+  static override shadowRootOptions: ShadowRootInit = {
+    ...LitElement.shadowRootOptions,
+    delegatesFocus: true,
+  };
   static override styles = [resetStyles, radioStyles];
 
   /** Option value reported when selected. */
@@ -61,8 +65,13 @@ export class CrRadio extends LitElement {
     this.syncLabel(event.target as HTMLSlotElement);
   }
 
+  /** Focuses the internal radio control. */
+  override focus(options?: FocusOptions) {
+    this.renderRoot.querySelector<HTMLElement>('[role="radio"]')?.focus(options);
+  }
+
   focusControl() {
-    this.renderRoot.querySelector<HTMLElement>('[role="radio"]')?.focus();
+    this.focus();
   }
 
   private select() {

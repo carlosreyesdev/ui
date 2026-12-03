@@ -1,4 +1,4 @@
-import { LitElement, html } from 'lit';
+import { LitElement, html, nothing } from 'lit';
 import { customElement, property, query, state } from 'lit/decorators.js';
 import {
   attachFormInternals,
@@ -26,6 +26,10 @@ export type SwitchSize = 'sm' | 'md';
 @customElement('cr-switch')
 export class CrSwitch extends LitElement {
   static formAssociated = true;
+  static override shadowRootOptions: ShadowRootInit = {
+    ...LitElement.shadowRootOptions,
+    delegatesFocus: true,
+  };
   static override styles = [resetStyles, focusRingStyles, switchStyles];
 
   private readonly internals = attachFormInternals(this);
@@ -58,8 +62,17 @@ export class CrSwitch extends LitElement {
   @property({ type: String })
   value = 'on';
 
+  /** Accessible label used when no slotted label content is provided. */
+  @property({ type: String })
+  label?: string;
+
   @state()
   private hasLabel = true;
+
+  /** Focuses the internal switch control. */
+  override focus(options?: FocusOptions) {
+    this.trackEl?.focus(options);
+  }
 
   /** Validates the switch against form constraints. */
   checkValidity(): boolean {
@@ -152,6 +165,8 @@ export class CrSwitch extends LitElement {
           role="switch"
           class="track track--${this.size} ${this.checked ? 'track--checked' : ''}"
           aria-checked=${this.checked ? 'true' : 'false'}
+          aria-labelledby=${this.hasLabel ? 'switch-label' : nothing}
+          aria-label=${!this.hasLabel && this.label ? this.label : nothing}
           ?disabled=${this.disabled}
           @click=${(e: MouseEvent) => {
             e.stopPropagation();
@@ -160,7 +175,7 @@ export class CrSwitch extends LitElement {
         >
           <span part="thumb" class="thumb"></span>
         </button>
-        <span part="label" class="label" ?hidden=${!this.hasLabel}>
+        <span id="switch-label" part="label" class="label" ?hidden=${!this.hasLabel}>
           <slot @slotchange=${this.handleSlotChange}></slot>
         </span>
       </span>

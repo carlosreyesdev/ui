@@ -38,7 +38,7 @@ export const tagStyles = css`
 
   /* Variants */
   .tag--default {
-    background-color: var(--cr-surface-elevated, #2b2b2b);
+    background-color: var(--cr-surface-elevated, #1b1b1b);
     border-color: var(--cr-border-strong, #464d54);
     color: var(--cr-text-secondary, #dbe1e6);
   }

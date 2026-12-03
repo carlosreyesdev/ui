@@ -28,4 +28,11 @@ describe('cr-icon-button', () => {
     el.shadowRoot!.querySelector('button')!.click();
     expect(handler).not.toHaveBeenCalled();
   });
+
+  it('delegates focus to the internal button', async () => {
+    const el = await mount<CrIconButton>('<cr-icon-button label="Close">×</cr-icon-button>');
+    el.focus();
+    expect(document.activeElement).toBe(el);
+    expect(el.shadowRoot!.activeElement).toBe(el.shadowRoot!.querySelector('button'));
+  });
 });

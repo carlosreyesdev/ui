@@ -28,12 +28,12 @@ Tracking implemented and planned components, foundations, and styling primitives
 - [x] `<cr-command>` — Keyboard-driven command palette (`⌘K`)
 
 ### Forms & Inputs
-- [x] `<cr-input>` — Text input with label, hint, error, clearable, and prefix/suffix slots
+- [x] `<cr-input>` — Text input with label, hint, error, clearable, mobile keyboard hints (`inputmode`, `enterkeyhint`, `autocomplete`), i18n labels, and prefix/suffix slots
 - [x] `<cr-textarea>` — Multiline textarea with character counter and resize controls
 - [x] `<cr-select>` — Native select styled with brand tokens
 - [x] `<cr-checkbox>` — Geometric checkbox with `checked`, `indeterminate`, and `invalid` states
 - [x] `<cr-radio-group>` + `<cr-radio>` — Accessible radio group with roving tabindex and arrow keys
-- [x] `<cr-switch>` — Toggle switch (`role="switch"`)
+- [x] `<cr-switch>` — Accessible toggle switch (`role="switch"`, `aria-labelledby` / `label` prop, focus delegation)
 - [x] `<cr-slider>` — Range slider input (`min`, `max`, `step`, value readout)
 - [x] `<cr-file-upload>` — Drag-and-drop file upload dropzone
 
@@ -57,7 +57,7 @@ Tracking implemented and planned components, foundations, and styling primitives
 - [x] `<cr-kbd>` — Keyboard shortcut keycap
 
 ### Feedback & Overlays
-- [x] `<cr-alert>` — Status banner (`info`, `success`, `warning`, `danger`, `dismissible`)
+- [x] `<cr-alert>` — Status banner (`info`, `success`, `warning`, `danger`, `dismissible`, `live`, `dismiss-label`)
 - [x] `<cr-toast>` + `<cr-toaster>` — Auto-dismissible status notification, fixed viewport stack (`placement`, `max`), and imperative `toast()` helper
 - [x] `<cr-dialog>` — Modal dialog with backdrop and Escape handling
 - [x] `<cr-drawer>` — Slide-over side panel (`left`, `right`, `bottom`)

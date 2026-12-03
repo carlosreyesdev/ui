@@ -68,7 +68,7 @@ export const copyButtonStyles = css`
   }
 
   .btn--secondary {
-    background-color: var(--cr-surface-elevated, #2b2b2b);
+    background-color: var(--cr-surface-elevated, #1b1b1b);
     border-color: var(--cr-border-strong, #464d54);
     color: var(--cr-text, #ffffff);
   }
@@ -85,7 +85,7 @@ export const copyButtonStyles = css`
   }
 
   .btn--ghost:hover:not(:disabled) {
-    background-color: var(--cr-surface-elevated, #2b2b2b);
+    background-color: var(--cr-surface-elevated, #1b1b1b);
     color: var(--cr-text, #ffffff);
   }
 

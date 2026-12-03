@@ -45,4 +45,19 @@ describe('cr-segmented-control', () => {
 
     expect(el.value).toBe('board');
   });
+
+  it('delegates focus to the active segment button', async () => {
+    const el = await mount<CrSegmentedControl>('<cr-segmented-control></cr-segmented-control>');
+    el.options = [
+      { value: 'list', label: 'List' },
+      { value: 'board', label: 'Board' },
+    ];
+    el.value = 'board';
+    await el.updateComplete;
+
+    const buttons = el.shadowRoot!.querySelectorAll<HTMLButtonElement>('button[role="radio"]');
+    el.focus();
+    expect(document.activeElement).toBe(el);
+    expect(el.shadowRoot!.activeElement).toBe(buttons[1]);
+  });
 });

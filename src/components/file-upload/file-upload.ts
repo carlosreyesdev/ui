@@ -32,6 +32,10 @@ function formatBytes(bytes: number): string {
 @customElement('cr-file-upload')
 export class CrFileUpload extends LitElement {
   static formAssociated = true;
+  static override shadowRootOptions: ShadowRootInit = {
+    ...LitElement.shadowRootOptions,
+    delegatesFocus: true,
+  };
   static override styles = [resetStyles, focusRingStyles, fileUploadStyles];
 
   private readonly internals = attachFormInternals(this);
@@ -83,6 +87,11 @@ export class CrFileUpload extends LitElement {
 
   @query('[part="dropzone"]')
   private dropzoneEl?: HTMLElement;
+
+  /** Focuses the interactive dropzone element. */
+  override focus(options?: FocusOptions) {
+    this.dropzoneEl?.focus(options);
+  }
 
   /** Validates the file upload against form constraints. */
   checkValidity(): boolean {

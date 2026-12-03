@@ -23,4 +23,11 @@ describe('cr-link', () => {
     expect(anchor.getAttribute('rel')).toBeNull();
     expect(el.shadowRoot!.querySelector('.external-icon')).toBeNull();
   });
+
+  it('delegates focus to the internal anchor', async () => {
+    const el = await mount<CrLink>('<cr-link href="/docs">Docs</cr-link>');
+    el.focus();
+    expect(document.activeElement).toBe(el);
+    expect(el.shadowRoot!.activeElement).toBe(el.shadowRoot!.querySelector('a'));
+  });
 });

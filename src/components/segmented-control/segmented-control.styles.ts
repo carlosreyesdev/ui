@@ -63,7 +63,7 @@ export const segmentedControlStyles = css`
 
   .option:hover:not(:disabled):not(.option--active) {
     color: var(--cr-text, #ffffff);
-    background-color: var(--cr-surface-elevated, #2b2b2b);
+    background-color: var(--cr-surface-elevated, #1b1b1b);
   }
 
   .option--active {

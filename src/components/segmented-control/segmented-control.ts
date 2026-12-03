@@ -22,6 +22,10 @@ export interface SegmentedOption {
  */
 @customElement('cr-segmented-control')
 export class CrSegmentedControl extends LitElement {
+  static override shadowRootOptions: ShadowRootInit = {
+    ...LitElement.shadowRootOptions,
+    delegatesFocus: true,
+  };
   static override styles = [resetStyles, focusRingStyles, segmentedControlStyles];
 
   /** Available segment options. */
@@ -47,6 +51,14 @@ export class CrSegmentedControl extends LitElement {
   /** Accessible label for the control group. */
   @property({ type: String })
   label = 'Options';
+
+  /** Focuses the active (or first enabled) segment button. */
+  override focus(options?: FocusOptions) {
+    const target =
+      this.renderRoot.querySelector<HTMLButtonElement>('button[role="radio"][tabindex="0"]:not(:disabled)') ??
+      this.renderRoot.querySelector<HTMLButtonElement>('button[role="radio"]:not(:disabled)');
+    target?.focus(options);
+  }
 
   private selectValue(nextValue: string) {
     if (this.disabled || nextValue === this.value) return;

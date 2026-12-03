@@ -1,13 +1,15 @@
 import type { Meta, StoryObj } from '@storybook/web-components-vite';
 import { html } from 'lit';
 import './alert.js';
-import type { AlertVariant } from './alert.js';
+import type { AlertLive, AlertVariant } from './alert.js';
 
 interface AlertArgs {
   variant: AlertVariant;
+  live: AlertLive;
   heading: string;
   message: string;
   dismissible: boolean;
+  dismissLabel: string;
 }
 
 const meta: Meta<AlertArgs> = {
@@ -19,15 +21,19 @@ const meta: Meta<AlertArgs> = {
   },
   args: {
     variant: 'success',
+    live: 'auto',
     heading: 'Deployment complete',
     message: 'Your Web Components bundle is live and ready to consume.',
     dismissible: true,
+    dismissLabel: 'Dismiss alert',
   },
   render: (args) => html`
     <cr-alert
       style="max-width: 540px;"
       variant=${args.variant}
+      live=${args.live}
       heading=${args.heading}
+      dismiss-label=${args.dismissLabel}
       ?dismissible=${args.dismissible}
     >
       ${args.message}
@@ -54,6 +60,9 @@ export const AllVariants: Story = {
       </cr-alert>
       <cr-alert variant="danger" heading="Error">
         Unable to connect to the package registry.
+      </cr-alert>
+      <cr-alert variant="info" live="off" heading="Static disclaimer (live=off)">
+        Omits the live-region role so static callouts do not interrupt screen readers.
       </cr-alert>
     </div>
   `,

@@ -39,4 +39,11 @@ describe('cr-textarea', () => {
       value: 'Updated text',
     });
   });
+
+  it('delegates focus to the internal textarea', async () => {
+    const el = await mount<CrTextarea>('<cr-textarea label="Notes"></cr-textarea>');
+    el.focus();
+    expect(document.activeElement).toBe(el);
+    expect(el.shadowRoot!.activeElement).toBe(el.shadowRoot!.querySelector('textarea'));
+  });
 });

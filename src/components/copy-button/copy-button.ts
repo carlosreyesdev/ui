@@ -17,6 +17,10 @@ export type CopyButtonSize = 'sm' | 'md';
  */
 @customElement('cr-copy-button')
 export class CrCopyButton extends LitElement {
+  static override shadowRootOptions: ShadowRootInit = {
+    ...LitElement.shadowRootOptions,
+    delegatesFocus: true,
+  };
   static override styles = [resetStyles, focusRingStyles, copyButtonStyles];
 
   /** Text value written to the clipboard when clicked. */
@@ -55,6 +59,11 @@ export class CrCopyButton extends LitElement {
   private copied = false;
 
   private timer?: ReturnType<typeof setTimeout>;
+
+  /** Focuses the internal copy button element. */
+  override focus(options?: FocusOptions) {
+    this.renderRoot.querySelector<HTMLElement>('[part="base"]')?.focus(options);
+  }
 
   override disconnectedCallback() {
     super.disconnectedCallback();

@@ -16,6 +16,10 @@ import { iconButtonStyles } from './icon-button.styles.js';
 @customElement('cr-icon-button')
 export class CrIconButton extends LitElement {
   static formAssociated = true;
+  static override shadowRootOptions: ShadowRootInit = {
+    ...LitElement.shadowRootOptions,
+    delegatesFocus: true,
+  };
   static override styles = [resetStyles, focusRingStyles, iconButtonStyles];
 
   private readonly internals = attachFormInternals(this);
@@ -39,6 +43,11 @@ export class CrIconButton extends LitElement {
   /** Disables user interaction. */
   @property({ type: Boolean, reflect: true })
   disabled = false;
+
+  /** Focuses the internal icon button element. */
+  override focus(options?: FocusOptions) {
+    this.renderRoot.querySelector<HTMLElement>('[part="base"]')?.focus(options);
+  }
 
   protected formDisabledCallback(disabled: boolean) {
     this.disabled = disabled;

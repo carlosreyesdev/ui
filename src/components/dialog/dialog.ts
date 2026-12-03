@@ -19,6 +19,8 @@ export interface ConfirmOptions {
   variant?: ConfirmVariant;
   /** Closes and resolves `false` when clicking the backdrop. Defaults to `true`. */
   closeOnBackdrop?: boolean;
+  /** Accessible label for the close button. Defaults to `'Close dialog'`. */
+  closeLabel?: string;
 }
 
 /**
@@ -49,6 +51,10 @@ export class CrDialog extends LitElement {
   /** Closes the dialog when clicking on the backdrop. */
   @property({ type: Boolean, attribute: 'close-on-backdrop' })
   closeOnBackdrop = true;
+
+  /** Accessible label for the close button. */
+  @property({ type: String, attribute: 'close-label' })
+  closeLabel = 'Close dialog';
 
   @query('dialog')
   private dialogEl!: HTMLDialogElement;
@@ -150,7 +156,7 @@ export class CrDialog extends LitElement {
             <button
               type="button"
               class="close"
-              aria-label="Close dialog"
+              aria-label=${this.closeLabel}
               @click=${this.hide}
             >
               ×
@@ -179,6 +185,7 @@ export function confirm(options: ConfirmOptions): Promise<boolean> {
     const dialog = document.createElement('cr-dialog');
     dialog.heading = options.heading ?? 'Confirm action';
     dialog.closeOnBackdrop = options.closeOnBackdrop ?? true;
+    if (options.closeLabel) dialog.closeLabel = options.closeLabel;
 
     const messageEl = document.createElement('p');
     messageEl.setAttribute('data-cr-confirm-message', '');

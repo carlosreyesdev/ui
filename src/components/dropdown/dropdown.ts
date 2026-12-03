@@ -21,6 +21,10 @@ export type DropdownAlign = 'start' | 'end';
  */
 @customElement('cr-menu-item')
 export class CrMenuItem extends LitElement {
+  static override shadowRootOptions: ShadowRootInit = {
+    ...LitElement.shadowRootOptions,
+    delegatesFocus: true,
+  };
   static override styles = [resetStyles, menuItemStyles];
 
   /** Value emitted in `cr-select` when clicked. */
@@ -35,8 +39,13 @@ export class CrMenuItem extends LitElement {
   @property({ type: Boolean, reflect: true })
   disabled = false;
 
+  /** Focuses the internal menu item button. */
+  override focus(options?: FocusOptions) {
+    this.renderRoot.querySelector('button')?.focus(options);
+  }
+
   focusItem() {
-    this.renderRoot.querySelector('button')?.focus();
+    this.focus();
   }
 
   private handleClick() {
@@ -94,6 +103,7 @@ export class CrDropdown extends LitElement {
   private menuEl?: HTMLElement;
 
   private stopAutoUpdate?: () => void;
+  private syncedTrigger: HTMLElement | null = null;
 
   override connectedCallback() {
     super.connectedCallback();
@@ -112,8 +122,13 @@ export class CrDropdown extends LitElement {
     this.cleanupFloating();
   }
 
+  protected override firstUpdated() {
+    this.syncTriggerAria();
+  }
+
   protected override updated(changed: Map<string, unknown>) {
     if (changed.has('open')) {
+      this.syncTriggerAria();
       if (this.open) {
         this.activateFloating();
       } else {
@@ -147,12 +162,46 @@ export class CrDropdown extends LitElement {
     hideTopLayer(this.menuEl);
   }
 
-  private focusTrigger() {
+  private getAssignedTrigger(): HTMLElement | null {
     const slot = this.renderRoot.querySelector<HTMLSlotElement>('slot[name="trigger"]');
     const assigned = slot?.assignedElements({ flatten: true })[0];
-    if (assigned instanceof HTMLElement) {
-      assigned.focus();
+    return assigned instanceof HTMLElement ? assigned : null;
+  }
+
+  private resolveTriggerAriaTarget(assigned: HTMLElement): HTMLElement | null {
+    if (assigned.shadowRoot) {
+      const inner = assigned.shadowRoot.querySelector<HTMLElement>(
+        'button, a[href], [role="button"], [role="combobox"], [role="menuitem"]',
+      );
+      if (inner) return inner;
+      if ('updateComplete' in assigned && assigned.updateComplete instanceof Promise) {
+        void assigned.updateComplete.then(() => this.syncTriggerAria());
+        return null;
+      }
     }
+    return assigned;
+  }
+
+  private syncTriggerAria() {
+    const assigned = this.getAssignedTrigger();
+    const target = assigned ? this.resolveTriggerAriaTarget(assigned) : null;
+    if (this.syncedTrigger && this.syncedTrigger !== target) {
+      this.syncedTrigger.removeAttribute('aria-expanded');
+    }
+    this.syncedTrigger = target;
+    if (!target || !assigned) return;
+    if (!target.hasAttribute('aria-haspopup') && !assigned.hasAttribute('aria-haspopup')) {
+      target.setAttribute('aria-haspopup', 'menu');
+    }
+    target.setAttribute('aria-expanded', this.open ? 'true' : 'false');
+  }
+
+  private handleTriggerSlotChange() {
+    this.syncTriggerAria();
+  }
+
+  private focusTrigger() {
+    this.getAssignedTrigger()?.focus();
   }
 
   private handleOutsideClick = (event: MouseEvent) => {
@@ -203,12 +252,10 @@ export class CrDropdown extends LitElement {
     return html`
       <div
         class="trigger"
-        aria-haspopup="menu"
-        aria-expanded=${this.open ? 'true' : 'false'}
         @click=${this.toggle}
         @keydown=${this.handleKeydown}
       >
-        <slot name="trigger"></slot>
+        <slot name="trigger" @slotchange=${this.handleTriggerSlotChange}></slot>
       </div>
       ${this.open
         ? html`

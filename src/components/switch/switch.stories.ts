@@ -4,6 +4,7 @@ import './switch.js';
 import type { SwitchSize } from './switch.js';
 
 interface SwitchArgs {
+  text: string;
   label: string;
   checked: boolean;
   size: SwitchSize;
@@ -15,10 +16,11 @@ const meta: Meta<SwitchArgs> = {
   component: 'cr-switch',
   tags: ['autodocs'],
   argTypes: {
-    label: { control: 'text', table: { category: 'slots' } },
+    text: { control: 'text', table: { category: 'slots' } },
   },
   args: {
-    label: 'Enable telemetry',
+    text: 'Enable telemetry',
+    label: '',
     checked: true,
     size: 'md',
     disabled: false,
@@ -26,10 +28,11 @@ const meta: Meta<SwitchArgs> = {
   render: (args) => html`
     <cr-switch
       size=${args.size}
+      label=${args.label}
       ?checked=${args.checked}
       ?disabled=${args.disabled}
     >
-      ${args.label}
+      ${args.text}
     </cr-switch>
   `,
 };
@@ -55,6 +58,7 @@ export const States: Story = {
       <cr-switch checked>On</cr-switch>
       <cr-switch disabled>Disabled off</cr-switch>
       <cr-switch disabled checked>Disabled on</cr-switch>
+      <cr-switch label="Compact unlabeled switch"></cr-switch>
     </div>
   `,
 };

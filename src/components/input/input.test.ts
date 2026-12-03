@@ -63,4 +63,63 @@ describe('cr-input', () => {
     await el.updateComplete;
     expect(native.type).toBe('text');
   });
+
+  it('forwards inputmode (attribute & inputMode property), enterkeyhint, and autocomplete to native input', async () => {
+    const el = await mount<CrInput>(
+      '<cr-input label="Amount" enterkeyhint="done" autocomplete="transaction-amount"></cr-input>',
+    );
+    const native = el.shadowRoot!.querySelector('input')!;
+
+    expect(native.getAttribute('enterkeyhint')).toBe('done');
+    expect(native.getAttribute('autocomplete')).toBe('transaction-amount');
+    expect(native.hasAttribute('inputmode')).toBe(false);
+
+    // Attribute path
+    el.setAttribute('inputmode', 'decimal');
+    await el.updateComplete;
+    expect(el.inputMode).toBe('decimal');
+    expect(native.getAttribute('inputmode')).toBe('decimal');
+
+    // Property path (used by React 19 JSX inputMode="numeric")
+    el.inputMode = 'numeric';
+    await el.updateComplete;
+    expect(el.getAttribute('inputmode')).toBe('numeric');
+    expect(native.getAttribute('inputmode')).toBe('numeric');
+
+    el.enterKeyHint = 'search';
+    await el.updateComplete;
+    expect(el.getAttribute('enterkeyhint')).toBe('search');
+    expect(native.getAttribute('enterkeyhint')).toBe('search');
+
+    // Clearing removes the attribute cleanly
+    el.inputMode = '';
+    await el.updateComplete;
+    expect(el.hasAttribute('inputmode')).toBe(false);
+    expect(native.hasAttribute('inputmode')).toBe(false);
+  });
+
+  it('supports custom clear-label, show-password-label, and hide-password-label', async () => {
+    const el = await mount<CrInput>(
+      '<cr-input type="password" value="secret" clearable clear-label="Borrar" show-password-label="Mostrar contraseña" hide-password-label="Ocultar contraseña"></cr-input>',
+    );
+
+    expect(el.shadowRoot!.querySelector('[aria-label="Borrar"]')).not.toBeNull();
+    const toggle = el.shadowRoot!.querySelector<HTMLButtonElement>(
+      '[aria-label="Mostrar contraseña"]',
+    )!;
+    expect(toggle).not.toBeNull();
+
+    toggle.click();
+    await el.updateComplete;
+    expect(el.shadowRoot!.querySelector('[aria-label="Ocultar contraseña"]')).not.toBeNull();
+  });
+
+  it('delegates focus to the internal native input', async () => {
+    const el = await mount<CrInput>('<cr-input label="Email"></cr-input>');
+    const native = el.shadowRoot!.querySelector('input')!;
+
+    el.focus();
+    expect(document.activeElement).toBe(el);
+    expect(el.shadowRoot!.activeElement).toBe(native);
+  });
 });

@@ -31,7 +31,7 @@ export const progressStyles = css`
     position: relative;
     width: 100%;
     height: 6px;
-    background-color: var(--cr-surface-elevated, #2b2b2b);
+    background-color: var(--cr-surface-elevated, #1b1b1b);
     border-radius: var(--cr-radius-control, 0px);
     overflow: hidden;
   }

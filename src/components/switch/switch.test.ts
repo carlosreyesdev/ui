@@ -37,13 +37,30 @@ describe('cr-switch', () => {
     expect(handler).not.toHaveBeenCalled();
   });
 
-  it('shows the label part only when slot content is provided', async () => {
+  it('links button[role="switch"] to slotted label via aria-labelledby and falls back to label prop', async () => {
     const withLabel = await mount<CrSwitch>('<cr-switch>Dark mode</cr-switch>');
-    expect(withLabel.shadowRoot!.querySelector('[part="label"]')!.hasAttribute('hidden')).toBe(
-      false,
-    );
+    const track = withLabel.shadowRoot!.querySelector<HTMLButtonElement>('[role="switch"]')!;
+    const labelEl = withLabel.shadowRoot!.querySelector('[part="label"]')!;
+    expect(labelEl.hasAttribute('hidden')).toBe(false);
+    expect(labelEl.id).toBe('switch-label');
+    expect(track.getAttribute('aria-labelledby')).toBe('switch-label');
+    expect(track.hasAttribute('aria-label')).toBe(false);
 
-    const empty = await mount<CrSwitch>('<cr-switch aria-label="Toggle"></cr-switch>');
-    expect(empty.shadowRoot!.querySelector('[part="label"]')!.hasAttribute('hidden')).toBe(true);
+    const propOnly = await mount<CrSwitch>('<cr-switch label="Toggle telemetry"></cr-switch>');
+    const propTrack = propOnly.shadowRoot!.querySelector<HTMLButtonElement>('[role="switch"]')!;
+    expect(propOnly.shadowRoot!.querySelector('[part="label"]')!.hasAttribute('hidden')).toBe(
+      true,
+    );
+    expect(propTrack.hasAttribute('aria-labelledby')).toBe(false);
+    expect(propTrack.getAttribute('aria-label')).toBe('Toggle telemetry');
+  });
+
+  it('delegates focus to the internal switch button', async () => {
+    const el = await mount<CrSwitch>('<cr-switch>Notifications</cr-switch>');
+    const track = el.shadowRoot!.querySelector<HTMLButtonElement>('[role="switch"]')!;
+
+    el.focus();
+    expect(document.activeElement).toBe(el);
+    expect(el.shadowRoot!.activeElement).toBe(track);
   });
 });

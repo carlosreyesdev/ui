@@ -36,4 +36,11 @@ describe('cr-select', () => {
     expect(select.getAttribute('aria-invalid')).toBe('true');
     expect(select.getAttribute('aria-describedby')).toBe(error.id);
   });
+
+  it('delegates focus to the internal select element', async () => {
+    const el = await mount<CrSelect>('<cr-select label="Region"></cr-select>');
+    el.focus();
+    expect(document.activeElement).toBe(el);
+    expect(el.shadowRoot!.activeElement).toBe(el.shadowRoot!.querySelector('select'));
+  });
 });

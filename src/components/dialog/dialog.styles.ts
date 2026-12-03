@@ -119,24 +119,24 @@ export const dialogStyles = css`
   }
 
   ::slotted(button[data-cr-confirm-action='cancel']:hover) {
-    background-color: var(--cr-surface-elevated, #2b2b2b);
+    background-color: var(--cr-surface-elevated, #1b1b1b);
   }
 
   ::slotted(button[data-cr-confirm-action='confirm'][data-variant='primary']) {
     background-color: var(--cr-accent, #33dfbd);
     border-color: var(--cr-accent, #33dfbd);
-    color: var(--cr-accent-contrast, #0a0a0a);
+    color: var(--cr-on-accent, #0a0a0a);
   }
 
   ::slotted(button[data-cr-confirm-action='confirm'][data-variant='primary']:hover) {
-    background-color: var(--cr-accent-hover, #2cc8a9);
-    border-color: var(--cr-accent-hover, #2cc8a9);
+    background-color: var(--cr-accent-hover, #6be9d0);
+    border-color: var(--cr-accent-hover, #6be9d0);
   }
 
   ::slotted(button[data-cr-confirm-action='confirm'][data-variant='danger']) {
     background-color: var(--cr-danger, #f05252);
     border-color: var(--cr-danger, #f05252);
-    color: #ffffff;
+    color: var(--cr-on-danger, #0a0a0a);
   }
 
   ::slotted(button[data-cr-confirm-action='confirm'][data-variant='danger']:hover) {

@@ -9,7 +9,7 @@
   /* Surfaces */
   --cr-bg: var(--cr-brand-black);
   --cr-surface: var(--cr-neutral-900);
-  --cr-surface-elevated: var(--cr-brand-charcoal);
+  --cr-surface-elevated: var(--cr-neutral-800);
   --cr-surface-hover: #353535;
   --cr-surface-stripe: rgb(255 255 255 / 0.025);
   --cr-backdrop: rgb(10 10 10 / 0.72);
@@ -46,7 +46,7 @@
   --cr-danger: var(--cr-status-danger);
   --cr-danger-hover: var(--cr-status-danger-hover);
   --cr-danger-surface: rgb(240 82 82 / 0.14);
-  --cr-on-danger: var(--cr-neutral-0);
+  --cr-on-danger: var(--cr-brand-black);
 
   /* Shadows */
   --cr-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.28);
@@ -63,7 +63,7 @@
   /* Surfaces */
   --cr-bg: var(--cr-neutral-0);
   --cr-surface: var(--cr-neutral-50);
-  --cr-surface-elevated: var(--cr-brand-ice);
+  --cr-surface-elevated: var(--cr-neutral-100);
   --cr-surface-hover: #cfd7de;
   --cr-surface-stripe: rgb(10 10 10 / 0.03);
   --cr-backdrop: rgb(10 10 10 / 0.45);

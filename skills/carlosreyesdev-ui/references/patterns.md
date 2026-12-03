@@ -16,7 +16,17 @@ Idiomatic compositions using `<cr-*>` components and `--cr-*` tokens. Always che
       label="Workspace name"
       name="workspace"
       placeholder="carlosreyesdev"
+      autocomplete="organization"
+      enterkeyhint="next"
       required
+    ></cr-input>
+
+    <cr-input
+      label="Monthly budget"
+      name="budget"
+      placeholder="0.00"
+      inputmode="decimal"
+      enterkeyhint="done"
     ></cr-input>
 
     <cr-textarea
@@ -135,7 +145,7 @@ Both `<cr-dialog>` and `<cr-drawer>` use `heading`, `open` (plus `.show()` / `.h
 </cr-dialog>
 ```
 
-Keep controlled state in sync by listening to `cr-close` (fired on Escape, backdrop click, close button, or `.hide()`).
+Keep controlled state in sync by listening to `cr-close` (fired on Escape, backdrop click, close button, or `.hide()`). Focus automatically restores to `<cr-button>` triggers on close via Shadow DOM `delegatesFocus`. Pass `close-label` to localize the built-in close button.
 
 ## 5. Dropdown Menu & Floating Popover
 

@@ -80,12 +80,12 @@ Reuse existing `<cr-*>` components instead of hand-building equivalent HTML/CSS 
 - `@carlosreyesdev/ui/command` — `<cr-command>` (`⌘K` / `Ctrl+K` command palette; JS `items` prop)
 
 ### Forms & Inputs
-- `@carlosreyesdev/ui/input` — `<cr-input>` (`label`, `hint`, `error`, `clearable`, `prefix`/`suffix` slots)
+- `@carlosreyesdev/ui/input` — `<cr-input>` (`label`, `hint`, `error`, `clearable`, `inputmode`/`enterkeyhint`/`autocomplete`, `clear-label`/`show-password-label`/`hide-password-label`, `prefix`/`suffix` slots)
 - `@carlosreyesdev/ui/textarea` — `<cr-textarea>` (multiline input with counter and resize presets)
 - `@carlosreyesdev/ui/select` — `<cr-select>` (native-backed select; JS `options` prop)
 - `@carlosreyesdev/ui/checkbox` — `<cr-checkbox>` (`checked`, `indeterminate`, `invalid`)
 - `@carlosreyesdev/ui/radio` — `<cr-radio-group>` + `<cr-radio>` (roving tabindex + arrow keys)
-- `@carlosreyesdev/ui/switch` — `<cr-switch>` (`role="switch"` toggle)
+- `@carlosreyesdev/ui/switch` — `<cr-switch>` (`role="switch"` toggle linked via `aria-labelledby` to slotted label, or optional `label` prop when unlabeled)
 - `@carlosreyesdev/ui/slider` — `<cr-slider>` (range input with `min`, `max`, `step`, readout)
 - `@carlosreyesdev/ui/file-upload` — `<cr-file-upload>` (drag-and-drop dropzone with `max-size` validation)
 
@@ -109,10 +109,10 @@ Reuse existing `<cr-*>` components instead of hand-building equivalent HTML/CSS 
 - `@carlosreyesdev/ui/kbd` — `<cr-kbd>` (keyboard shortcut keycap)
 
 ### Feedback & Overlays
-- `@carlosreyesdev/ui/alert` — `<cr-alert>` (`info`, `success`, `warning`, `danger`, `dismissible`)
+- `@carlosreyesdev/ui/alert` — `<cr-alert>` (`info`, `success`, `warning`, `danger`, `dismissible`, `live="auto|polite|assertive|off"`, `dismiss-label`)
 - `@carlosreyesdev/ui/toast` — `<cr-toast>` + `<cr-toaster>` + `toast()` helper (auto-dismiss notification & fixed viewport toast stack; `placement`, `max`, `notify()`, `dismiss()`, `clear()`)
-- `@carlosreyesdev/ui/dialog` — `<cr-dialog>` + `confirm()` helper (native `<dialog>` modal with scroll lock & imperative `confirm(options) -> Promise<boolean>`)
-- `@carlosreyesdev/ui/drawer` — `<cr-drawer>` (native top-layer `<dialog>` slide-over panel: `right`, `left`, `bottom`; scroll lock & focus restore)
+- `@carlosreyesdev/ui/dialog` — `<cr-dialog>` + `confirm()` helper (native `<dialog>` modal with scroll lock, `close-label`, focus restore, & imperative `confirm(options) -> Promise<boolean>`)
+- `@carlosreyesdev/ui/drawer` — `<cr-drawer>` (native top-layer `<dialog>` slide-over panel: `right`, `left`, `bottom`; `close-label`, scroll lock & focus restore)
 - `@carlosreyesdev/ui/popover` — `<cr-popover>` (`trigger` slot + rich default slot; `placement`, `align`)
 - `@carlosreyesdev/ui/tooltip` — `<cr-tooltip>` (hover/focus tooltip wrapping a trigger)
 - `@carlosreyesdev/ui/progress` — `<cr-progress>` (determinate or indeterminate progress bar)
@@ -143,7 +143,13 @@ Stay faithful to the Carlos Reyes design language when writing host-level layout
    - `<cr-tabs>` requires `slot="tab"` on `<cr-tab panel="...">` and matching `name="..."` on `<cr-tab-panel>`.
    - `<cr-dropdown>` and `<cr-popover>` require `slot="trigger"` on the trigger element.
    - `<cr-dialog>` and `<cr-drawer>` use `heading="..."` (not `title`) and `slot="footer"` for actions.
-5. **SSR & Declarative Shadow DOM:**
+5. **Accessibility, Focus Delegation & Localization:**
+   - Interactive controls (`<cr-button>`, `<cr-icon-button>`, `<cr-input>`, `<cr-textarea>`, `<cr-switch>`, `<cr-link>`, `<cr-segmented-control>`, `<cr-checkbox>`, `<cr-select>`, `<cr-slider>`, etc.) enable Shadow DOM `delegatesFocus` and forward `.focus()` to their internal native control.
+   - `<cr-popover>` and `<cr-dropdown>` sync `aria-haspopup` and `aria-expanded` directly onto the interactive trigger element assigned to `slot="trigger"` (never on a roleless wrapper `<div>`).
+   - Use `live="off"` on `<cr-alert>` for static legal notices or live-updating numeric callouts so screen readers are not interrupted on every update.
+   - Localize built-in button labels via `close-label` (`<cr-dialog>`, `<cr-drawer>`), `dismiss-label` (`<cr-alert>`), and `clear-label` / `show-password-label` / `hide-password-label` (`<cr-input>`).
+   - For `<cr-switch>` without slotted text, set `label="..."` so `button[role="switch"]` has a valid accessible name.
+6. **SSR & Declarative Shadow DOM:**
    - All components are Node-safe (deterministic Shadow DOM IDs, guarded browser APIs, and `confirm()`/`toast()` no-op cleanly on the server).
    - Always load `@carlosreyesdev/ui/tokens.css` (and optional `base.css` / `prose.css`) on the server/layout so themes and prose styles apply before hydration.
    - When using `@lit-labs/ssr` (Declarative Shadow DOM), load `@lit-labs/ssr-client/lit-element-hydrate-support.js` **before** importing `lit` or any component entry point on the client.

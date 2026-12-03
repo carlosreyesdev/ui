@@ -26,7 +26,7 @@ Prefer semantic tokens over primitive palette tokens so dark and light themes re
 ### Surfaces & Canvas
 - `--cr-bg` — Page canvas (`#0a0a0a` dark / `#ffffff` light)
 - `--cr-surface` — Primary surface / cards (`#121212` dark / `#f6f8f9` light)
-- `--cr-surface-elevated` — Elevated panels / popovers (`#2b2b2b` dark / `#dbe1e6` light)
+- `--cr-surface-elevated` — Elevated panels / popovers (`#1b1b1b` dark / `#eef1f4` light; WCAG AA ≥ 4.5:1 with muted, accent, and danger text in both themes)
 - `--cr-surface-hover` — Hover fill for rows/items
 - `--cr-surface-stripe` — Subtle alternating row shading
 - `--cr-backdrop` — Modal/drawer overlay scrim
@@ -47,7 +47,7 @@ Prefer semantic tokens over primitive palette tokens so dark and light themes re
 - `--cr-on-accent` — Foreground on `--cr-accent` (`#0a0a0a`)
 - `--cr-secondary` / `--cr-secondary-hover` / `--cr-secondary-text` / `--cr-on-secondary` — Secondary Violet accent (use sparingly for support details, never primary CTAs)
 - `--cr-warning` / `--cr-warning-text` / `--cr-warning-surface` — Warning status
-- `--cr-danger` / `--cr-danger-hover` / `--cr-danger-surface` / `--cr-on-danger` — Danger / destructive status
+- `--cr-danger` / `--cr-danger-hover` / `--cr-danger-surface` / `--cr-on-danger` — Danger / destructive status (`--cr-on-danger` is `#0a0a0a` dark / `#ffffff` light for ≥ 5.6:1 WCAG AA contrast)
 
 ### Typography
 - `--cr-font-sans` — `Roboto` (body prose and controls)

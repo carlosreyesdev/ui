@@ -38,6 +38,9 @@ export function Example() {
       <cr-input
         label="Email"
         type="email"
+        inputMode="email"
+        enterKeyHint="next"
+        autoComplete="email"
         oncr-input={(e: CustomEvent<{ value: string }>) => {
           console.log(e.detail.value);
         }}

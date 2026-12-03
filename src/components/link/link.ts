@@ -15,6 +15,10 @@ export type LinkUnderline = 'hover' | 'always' | 'none';
  */
 @customElement('cr-link')
 export class CrLink extends LitElement {
+  static override shadowRootOptions: ShadowRootInit = {
+    ...LitElement.shadowRootOptions,
+    delegatesFocus: true,
+  };
   static override styles = [resetStyles, focusRingStyles, linkStyles];
 
   /** Destination URL. */
@@ -32,6 +36,11 @@ export class CrLink extends LitElement {
   /** Opens the link in a new tab with safe `rel` attributes and an external indicator. */
   @property({ type: Boolean, reflect: true })
   external = false;
+
+  /** Focuses the internal anchor element. */
+  override focus(options?: FocusOptions) {
+    this.renderRoot.querySelector<HTMLElement>('[part="base"]')?.focus(options);
+  }
 
   override render() {
     return html`

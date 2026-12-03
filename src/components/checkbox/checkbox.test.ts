@@ -38,4 +38,11 @@ describe('cr-checkbox', () => {
     const empty = await mount<CrCheckbox>('<cr-checkbox aria-label="Select row"></cr-checkbox>');
     expect(empty.shadowRoot!.querySelector('[part="label"]')!.hasAttribute('hidden')).toBe(true);
   });
+
+  it('delegates focus to the internal checkbox input', async () => {
+    const el = await mount<CrCheckbox>('<cr-checkbox>Accept</cr-checkbox>');
+    el.focus();
+    expect(document.activeElement).toBe(el);
+    expect(el.shadowRoot!.activeElement).toBe(el.shadowRoot!.querySelector('input'));
+  });
 });

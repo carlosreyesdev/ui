@@ -61,7 +61,7 @@ export const iconButtonStyles = css`
   }
 
   .icon-btn--secondary {
-    background-color: var(--cr-surface-elevated, #2b2b2b);
+    background-color: var(--cr-surface-elevated, #1b1b1b);
     border-color: var(--cr-border-strong, #464d54);
     color: var(--cr-text, #ffffff);
   }
@@ -89,18 +89,18 @@ export const iconButtonStyles = css`
   }
 
   .icon-btn--ghost:hover:not(:disabled) {
-    background-color: var(--cr-surface-elevated, #2b2b2b);
+    background-color: var(--cr-surface-elevated, #1b1b1b);
   }
 
   .icon-btn--danger {
     background-color: var(--cr-danger, #f05252);
     border-color: var(--cr-danger, #f05252);
-    color: var(--cr-on-danger, #ffffff);
+    color: var(--cr-on-danger, #0a0a0a);
   }
 
   .icon-btn--danger:hover:not(:disabled) {
-    background-color: var(--cr-danger-hover, #d93838);
-    border-color: var(--cr-danger-hover, #d93838);
+    background-color: var(--cr-danger-hover, #f47272);
+    border-color: var(--cr-danger-hover, #f47272);
   }
 
   .icon-btn:disabled {

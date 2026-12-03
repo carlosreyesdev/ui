@@ -26,6 +26,10 @@ import { sliderStyles } from './slider.styles.js';
 @customElement('cr-slider')
 export class CrSlider extends LitElement {
   static formAssociated = true;
+  static override shadowRootOptions: ShadowRootInit = {
+    ...LitElement.shadowRootOptions,
+    delegatesFocus: true,
+  };
   static override styles = [resetStyles, focusRingStyles, sliderStyles];
 
   private readonly internals = attachFormInternals(this);
@@ -74,6 +78,11 @@ export class CrSlider extends LitElement {
   /** Optional form field name. */
   @property({ type: String })
   name?: string;
+
+  /** Focuses the internal native range input. */
+  override focus(options?: FocusOptions) {
+    this.inputEl?.focus(options);
+  }
 
   /** Validates the slider against form constraints. */
   checkValidity(): boolean {

@@ -24,6 +24,10 @@ import { checkboxStyles } from './checkbox.styles.js';
 @customElement('cr-checkbox')
 export class CrCheckbox extends LitElement {
   static formAssociated = true;
+  static override shadowRootOptions: ShadowRootInit = {
+    ...LitElement.shadowRootOptions,
+    delegatesFocus: true,
+  };
   static override styles = [resetStyles, checkboxStyles];
 
   private readonly internals = attachFormInternals(this);
@@ -62,6 +66,11 @@ export class CrCheckbox extends LitElement {
 
   @state()
   private hasLabel = true;
+
+  /** Focuses the internal native checkbox input. */
+  override focus(options?: FocusOptions) {
+    this.inputEl?.focus(options);
+  }
 
   /** Validates the checkbox against form constraints. */
   checkValidity(): boolean {

@@ -47,7 +47,7 @@ export const menuItemStyles = css`
 
   button:hover:not(:disabled),
   button:focus-visible:not(:disabled) {
-    background-color: var(--cr-surface-elevated, #2b2b2b);
+    background-color: var(--cr-surface-elevated, #1b1b1b);
     color: var(--cr-accent-text, #33dfbd);
     outline: none;
   }

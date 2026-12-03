@@ -29,7 +29,7 @@ export const cardStyles = css`
   }
 
   .card--elevated {
-    background-color: var(--cr-surface-elevated, #2b2b2b);
+    background-color: var(--cr-surface-elevated, #1b1b1b);
     border-color: var(--cr-border-strong, #464d54);
     box-shadow: var(--cr-shadow-md);
   }

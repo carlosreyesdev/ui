@@ -22,6 +22,10 @@ export type ButtonType = 'button' | 'submit' | 'reset';
 @customElement('cr-button')
 export class CrButton extends LitElement {
   static formAssociated = true;
+  static override shadowRootOptions: ShadowRootInit = {
+    ...LitElement.shadowRootOptions,
+    delegatesFocus: true,
+  };
   static override styles = [resetStyles, focusRingStyles, buttonStyles];
 
   private readonly internals = attachFormInternals(this);
@@ -57,6 +61,11 @@ export class CrButton extends LitElement {
   /** Anchor `target` attribute when `href` is used. */
   @property({ type: String })
   target?: '_blank' | '_self' | '_parent' | '_top';
+
+  /** Focuses the internal button or anchor element. */
+  override focus(options?: FocusOptions) {
+    this.renderRoot.querySelector<HTMLElement>('[part="base"]')?.focus(options);
+  }
 
   protected formDisabledCallback(disabled: boolean) {
     this.disabled = disabled;

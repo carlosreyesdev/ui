@@ -12,7 +12,7 @@ export const toastStyles = css`
     min-width: 260px;
     max-width: 420px;
     padding: var(--cr-space-3, 0.75rem) var(--cr-space-4, 1rem);
-    background-color: var(--cr-surface-elevated, #2b2b2b);
+    background-color: var(--cr-surface-elevated, #1b1b1b);
     border: var(--cr-border-width, 1px) solid var(--cr-border-strong, #464d54);
     border-left-width: 3px;
     border-radius: var(--cr-radius-overlay, 0px);

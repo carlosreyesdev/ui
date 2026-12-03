@@ -79,7 +79,7 @@ export const buttonStyles = css`
 
   /* Secondary variant (Elevated surface + crisp border) */
   .button--secondary {
-    background-color: var(--cr-surface-elevated, #2b2b2b);
+    background-color: var(--cr-surface-elevated, #1b1b1b);
     border-color: var(--cr-border-strong, #464d54);
     color: var(--cr-text, #ffffff);
   }
@@ -109,19 +109,19 @@ export const buttonStyles = css`
   }
 
   .button--ghost:hover:not(:disabled):not([aria-disabled='true']) {
-    background-color: var(--cr-surface-elevated, #2b2b2b);
+    background-color: var(--cr-surface-elevated, #1b1b1b);
   }
 
   /* Danger variant */
   .button--danger {
     background-color: var(--cr-danger, #f05252);
     border-color: var(--cr-danger, #f05252);
-    color: var(--cr-on-danger, #ffffff);
+    color: var(--cr-on-danger, #0a0a0a);
   }
 
   .button--danger:hover:not(:disabled):not([aria-disabled='true']) {
-    background-color: var(--cr-danger-hover, #d93838);
-    border-color: var(--cr-danger-hover, #d93838);
+    background-color: var(--cr-danger-hover, #f47272);
+    border-color: var(--cr-danger-hover, #f47272);
   }
 
   /* Disabled & Loading states */

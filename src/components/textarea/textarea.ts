@@ -25,6 +25,10 @@ export type TextareaResize = 'vertical' | 'none' | 'both';
 @customElement('cr-textarea')
 export class CrTextarea extends LitElement {
   static formAssociated = true;
+  static override shadowRootOptions: ShadowRootInit = {
+    ...LitElement.shadowRootOptions,
+    delegatesFocus: true,
+  };
   static override styles = [resetStyles, textareaStyles];
 
   private readonly internals = attachFormInternals(this);
@@ -81,6 +85,11 @@ export class CrTextarea extends LitElement {
   /** Prevents editing while keeping text selectable. */
   @property({ type: Boolean, reflect: true })
   readonly = false;
+
+  /** Focuses the internal native `<textarea>` element. */
+  override focus(options?: FocusOptions) {
+    this.textareaEl?.focus(options);
+  }
 
   /** Validates the textarea against form constraints. */
   checkValidity(): boolean {

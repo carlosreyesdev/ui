@@ -1,6 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, mount } from '../../test/fixture.js';
+import '../button/button.js';
 import { confirm } from './dialog.js';
+import type { CrButton } from '../button/button.js';
 import type { CrDialog } from './dialog.js';
 
 describe('cr-dialog', () => {
@@ -83,5 +85,25 @@ describe('cr-dialog', () => {
     d2.shadowRoot!.querySelector('dialog')!.dispatchEvent(new Event('cancel', { cancelable: true }));
     expect(await p2).toBe(false);
     expect(document.querySelector('cr-dialog')).toBeNull();
+  });
+
+  it('supports custom close-label and restores focus to a cr-button trigger on close', async () => {
+    const trigger = await mount<CrButton>('<cr-button>Open</cr-button>');
+    trigger.focus();
+
+    const el = await mount<CrDialog>(
+      '<cr-dialog heading="Confirmar" close-label="Cerrar diálogo">Contenido</cr-dialog>',
+    );
+    const closeBtn = el.shadowRoot!.querySelector<HTMLButtonElement>('.close')!;
+    expect(closeBtn.getAttribute('aria-label')).toBe('Cerrar diálogo');
+
+    el.show();
+    await el.updateComplete;
+    closeBtn.click();
+    await el.updateComplete;
+
+    expect(el.open).toBe(false);
+    expect(document.activeElement).toBe(trigger);
+    expect(trigger.shadowRoot!.activeElement).toBe(trigger.shadowRoot!.querySelector('button'));
   });
 });

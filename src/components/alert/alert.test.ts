@@ -27,4 +27,28 @@ describe('cr-alert', () => {
     expect(handler).toHaveBeenCalledTimes(1);
     expect((handler.mock.calls[0][0] as CustomEvent).composed).toBe(true);
   });
+
+  it('respects live mode overrides (auto, polite, assertive, off) and custom dismiss-label', async () => {
+    const politeDanger = await mount<CrAlert>(
+      '<cr-alert variant="danger" live="polite">Non-blocking notice</cr-alert>',
+    );
+    expect(politeDanger.shadowRoot!.querySelector('[part="base"]')!.getAttribute('role')).toBe(
+      'status',
+    );
+
+    const assertiveInfo = await mount<CrAlert>(
+      '<cr-alert variant="info" live="assertive">Immediate update</cr-alert>',
+    );
+    expect(assertiveInfo.shadowRoot!.querySelector('[part="base"]')!.getAttribute('role')).toBe(
+      'alert',
+    );
+
+    const silent = await mount<CrAlert>(
+      '<cr-alert variant="warning" live="off" dismissible dismiss-label="Cerrar aviso">Static disclaimer</cr-alert>',
+    );
+    expect(silent.shadowRoot!.querySelector('[part="base"]')!.hasAttribute('role')).toBe(false);
+    expect(silent.shadowRoot!.querySelector('[part="close"]')!.getAttribute('aria-label')).toBe(
+      'Cerrar aviso',
+    );
+  });
 });

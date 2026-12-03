@@ -111,6 +111,15 @@ See **Introduction → Frameworks & Theming** in Storybook for copy-paste exampl
 
 ---
 
+## Accessibility & Ergonomics
+
+- **WCAG 2.1 AA contrast:** All semantic foreground/background pairs — including `danger` controls and `--cr-surface-elevated` surfaces — meet ≥ 4.5:1 contrast in both dark and light themes.
+- **Focus delegation:** Interactive controls enable Shadow DOM `delegatesFocus` and forward `.focus()` to their internal native control so focus restoration (e.g., closing `<cr-dialog>` or `<cr-drawer>`) lands cleanly on custom element triggers.
+- **Configurable i18n labels:** Internal button labels can be localized via `close-label` (`<cr-dialog>`, `<cr-drawer>`), `dismiss-label` (`<cr-alert>`), and `clear-label` / `show-password-label` / `hide-password-label` (`<cr-input>`).
+- **Restrained live regions & mobile keyboards:** `<cr-alert>` supports `live="auto" | "polite" | "assertive" | "off"`, and `<cr-input>` forwards `inputmode` (plus React 19 `inputMode`), `enterkeyhint`, and `autocomplete` to its native `<input>`.
+
+---
+
 ## Theming & Customization
 
 Dark mode is the default (`:root`). Activate light mode via `data-theme="light"` on `<html>` or any container:

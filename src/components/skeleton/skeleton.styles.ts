@@ -7,7 +7,7 @@ export const skeletonStyles = css`
 
   .skeleton {
     display: block;
-    background-color: var(--cr-surface-elevated, #2b2b2b);
+    background-color: var(--cr-surface-elevated, #1b1b1b);
     border-radius: var(--cr-radius-control, 0px);
   }
 
